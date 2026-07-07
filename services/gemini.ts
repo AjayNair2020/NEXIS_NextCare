@@ -40,7 +40,7 @@ export const startMedicalAnimationGeneration = async (prompt: string) => {
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   let operation = await ai.models.generateVideos({
     model: 'veo-3.1-fast-generate-preview',
-    prompt: `A professional 3D medical animation of: ${prompt}. Cinematic lighting, smooth motion, high anatomical detail, educational style, clean background.`,
+    prompt: `A professional 3D medical animation of: ${prompt}. Cinematic lighting, smooth motion, high anatomical detail, educational style, clean background, accurate biology.`,
     config: {
       numberOfVideos: 1,
       resolution: '720p',
@@ -92,7 +92,8 @@ export const getHealthAssistantResponse = async (
         Guidelines:
         1. Be professional, clinical yet empathetic.
         2. Use search grounding for up-to-date facts.
-        3. Provide clear, bulleted information for complex topics.`,
+        3. Provide clear, bulleted information for complex topics.
+        4. If a user asks how something works or for a visual procedure, mention you can generate a "Clinical Animation" using the tool button or the /animate command.`,
         tools: [{ googleSearch: {} }],
         temperature: 0.2,
       },
@@ -311,5 +312,26 @@ export const analyzeFullSystemLineage = async (node: any, relatedNodes: any[]) =
   } catch (error) {
     console.error("Error analyzing system lineage:", error);
     return "Analysis currently unavailable.";
+  }
+};
+
+export const getMarineCareAdvisory = async (topic: string, crewDetails?: any): Promise<string> => {
+  try {
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: `Provide an expert clinical and wellness recommendation for a marine crew member.
+      Topic of inquiry: ${topic}.
+      Crew context: ${crewDetails ? JSON.stringify(crewDetails) : "Standard offshore watchstander"}.
+      Address treatment protocols, fatigue management, psychological well-being, or preventive care if relevant. Keep it highly practical, structured, and adapted for offshore conditions at sea.`,
+      config: {
+        systemInstruction: "You are NEXIS MarineCARE Advisor, a specialized maritime clinical and health intelligence agent.",
+        temperature: 0.5,
+      }
+    });
+    return response.text || "Advisory unavailable.";
+  } catch (error) {
+    console.error("Error in getMarineCareAdvisory:", error);
+    return "NEXIS MarineCARE Engine is offline. Refer to standard shipboard medical guides.";
   }
 };

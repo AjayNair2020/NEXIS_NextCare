@@ -236,12 +236,12 @@ const OperationsManager: React.FC = () => {
                   )}
 
                   <div>
-                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></div>Telemetry Coordinates</h4>
+                    <div className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></div>Telemetry Coordinates</div>
                     <div className="bg-slate-900 text-emerald-400 p-5 rounded-3xl font-mono text-sm shadow-inner flex justify-between"><span>LAT: {selectedVehicle.lat.toFixed(6)}</span><span>LNG: {selectedVehicle.lng.toFixed(6)}</span></div>
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div>Fleet Maintenance History</h4>
+                    <div className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div>Fleet Maintenance History</div>
                     <div className="space-y-3">
                       {selectedVehicle.maintenanceLogs?.map((log, i) => (
                         <div key={i} className="flex gap-4 p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">

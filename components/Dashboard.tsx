@@ -5,6 +5,7 @@ import { MOCK_HEALTH_METRICS, MOCK_APPOINTMENTS, MOCK_DOCTORS, MOCK_PROGRAMS, MO
 import HealthMap from './HealthMap';
 import { getDailyBriefing } from '../services/gemini';
 import AISafetyIntelligence from './AISafetyIntelligence';
+import GoogleMaritimeMap from './GoogleMaritimeMap';
 
 interface DashboardProps {
   isDarkMode?: boolean;
@@ -15,6 +16,7 @@ const Dashboard: React.FC<DashboardProps> = ({ isDarkMode }) => {
   const [briefing, setBriefing] = useState<string | null>(null);
   const [isBriefingLoading, setIsBriefingLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'clinical' | 'safety'>('clinical');
+  const [isPlannerExpanded, setIsPlannerExpanded] = useState(false);
 
   useEffect(() => {
     const fetchBriefing = async () => {
@@ -211,109 +213,129 @@ const Dashboard: React.FC<DashboardProps> = ({ isDarkMode }) => {
               </div>
             </div>
           </div>
+          
+          {/* Google Maritime Map Control */}
+          <GoogleMaritimeMap isDarkMode={isDarkMode} />
 
           {/* Program Lifecycle Planner */}
           <section className={`rounded-[2.5rem] border overflow-hidden transition-all duration-500 ${isDarkMode ? 'bg-[#23324a] border-blue-800 shadow-[0_20px_50px_rgba(0,0,0,0.3)]' : 'bg-white border-slate-100 shadow-sm'}`}>
             <div className={`p-8 border-b flex justify-between items-center ${isDarkMode ? 'border-blue-800' : 'border-slate-50'}`}>
-              <div>
-                  <h3 className={`text-xl font-bold flex items-center gap-3 transition-colors ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>
+              <div className="flex-1">
+                  <div className="flex items-center gap-3">
                     <div className={`p-2 rounded-lg ${isDarkMode ? 'bg-amber-500/20 text-amber-500 border border-amber-500/20' : 'bg-amber-50 text-amber-500'}`}>
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" /></svg>
                     </div>
-                    NEXIS Program Lifecycle Planner
-                  </h3>
+                    <h3 className={`text-xl font-bold transition-colors ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>
+                      NEXIS Program Lifecycle Planner
+                    </h3>
+                    <button 
+                      onClick={() => setIsPlannerExpanded(!isPlannerExpanded)}
+                      className={`ml-2 p-1.5 rounded-lg transition-all ${isDarkMode ? 'hover:bg-blue-800/50 text-blue-300' : 'hover:bg-slate-100 text-slate-400'}`}
+                      title={isPlannerExpanded ? 'Collapse Planner' : 'Expand Planner'}
+                    >
+                      <svg className={`w-5 h-5 transition-transform duration-300 ${isPlannerExpanded ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                  </div>
                   <p className={`text-sm font-medium mt-1 ${isDarkMode ? 'text-blue-300/40' : 'text-slate-500'}`}>Strategic roadmap with RACI assignees and deadline tracking</p>
               </div>
-              <div className="flex gap-4">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-amber-500"></div>
-                    <span className={`text-[10px] font-bold uppercase tracking-widest ${isDarkMode ? 'text-blue-300' : 'text-slate-400'}`}>Active</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className={`w-2 h-2 rounded-full ${isDarkMode ? 'bg-blue-700' : 'bg-slate-300'}`}></div>
-                    <span className={`text-[10px] font-bold uppercase tracking-widest ${isDarkMode ? 'text-blue-300' : 'text-slate-400'}`}>Scheduled</span>
-                  </div>
-              </div>
-            </div>
-
-            <div className="p-8 overflow-x-auto custom-scrollbar">
-              <div className="min-w-[900px]">
-                  {/* Timeline Header */}
-                  <div className={`grid grid-cols-[300px_1fr] border-b pb-4 mb-4 ${isDarkMode ? 'border-blue-800' : 'border-slate-100'}`}>
-                    <div className={`text-[10px] font-black uppercase tracking-widest ${isDarkMode ? 'text-blue-400/60' : 'text-slate-400'}`}>Strategic Unit / RACI Assignees</div>
-                    <div className="grid grid-cols-7 gap-1 text-center">
-                        {daysOfWeek.map((day, i) => (
-                          <div key={i} className={`text-[10px] font-black uppercase tracking-widest ${i === 1 ? 'text-amber-500' : (isDarkMode ? 'text-blue-400/60' : 'text-slate-400')}`}>
-                              {day}
-                              {i === 1 && <div className="text-[8px] mt-0.5 font-black uppercase">Current</div>}
-                          </div>
-                        ))}
+              {isPlannerExpanded && (
+                <div className="flex gap-4 animate-in fade-in duration-300">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full bg-amber-500"></div>
+                      <span className={`text-[10px] font-bold uppercase tracking-widest ${isDarkMode ? 'text-blue-300' : 'text-slate-400'}`}>Active</span>
                     </div>
-                  </div>
+                    <div className="flex items-center gap-2">
+                      <div className={`w-2 h-2 rounded-full ${isDarkMode ? 'bg-blue-700' : 'bg-slate-300'}`}></div>
+                      <span className={`text-[10px] font-bold uppercase tracking-widest ${isDarkMode ? 'text-blue-300' : 'text-slate-400'}`}>Scheduled</span>
+                    </div>
+                </div>
+              )}
+            </div>
 
-                  {/* Task Rows */}
-                  <div className="space-y-6">
-                    {MOCK_PROGRAMS.map((task) => (
-                        <div key={task.id} className="grid grid-cols-[300px_1fr] items-start group">
-                          <div className="pr-4">
-                              <div className="flex items-center justify-between">
-                                <h4 className={`text-xs font-bold transition-colors ${isDarkMode ? 'text-blue-100' : 'text-slate-700'} group-hover:text-amber-500`}>{task.name}</h4>
-                                {task.status === 'completed' && task.completionDate && (
-                                  <span className="text-[8px] font-black uppercase text-emerald-500 border border-emerald-500/20 px-1.5 py-0.5 rounded-lg shrink-0 ml-2">Done {task.completionDate.split('-').slice(1).join('/')}</span>
-                                )}
+            {isPlannerExpanded && (
+              <div className="animate-in slide-in-from-top-4 duration-500 overflow-hidden">
+                <div className="p-8 overflow-x-auto custom-scrollbar">
+                  <div className="min-w-[900px]">
+                      {/* Timeline Header */}
+                      <div className={`grid grid-cols-[300px_1fr] border-b pb-4 mb-4 ${isDarkMode ? 'border-blue-800' : 'border-slate-100'}`}>
+                        <div className={`text-[10px] font-black uppercase tracking-widest ${isDarkMode ? 'text-blue-400/60' : 'text-slate-400'}`}>Strategic Unit / RACI Assignees</div>
+                        <div className="grid grid-cols-7 gap-1 text-center">
+                            {daysOfWeek.map((day, i) => (
+                              <div key={i} className={`text-[10px] font-black uppercase tracking-widest ${i === 1 ? 'text-amber-500' : (isDarkMode ? 'text-blue-400/60' : 'text-slate-400')}`}>
+                                  {day}
+                                  {i === 1 && <div className="text-[8px] mt-0.5 font-black uppercase">Current</div>}
                               </div>
-                              <p className={`text-[9px] font-medium uppercase tracking-tighter mt-1 ${isDarkMode ? 'text-blue-400/50' : 'text-slate-400'}`}>Lead: {task.owner} • <span className="text-amber-500">Due: {task.dueDate}</span></p>
-                              <div className="flex flex-wrap gap-1 mt-2">
-                                {task.assignees.map((assignee, idx) => (
-                                  <span key={idx} className={`text-[8px] font-bold px-1.5 py-0.5 rounded-md border ${isDarkMode ? 'bg-blue-900/20 border-blue-800 text-blue-300' : 'bg-slate-100 border-slate-200 text-slate-500'}`}>
-                                    {assignee}
-                                  </span>
-                                ))}
-                              </div>
-                          </div>
-                          <div className="grid grid-cols-7 gap-1 h-12 relative">
-                              <div className="absolute inset-0 grid grid-cols-7 gap-1 pointer-events-none opacity-20">
-                                {[...Array(7)].map((_, i) => (
-                                    <div key={i} className={`border-r h-full ${i === 6 ? 'border-r-0' : ''} ${isDarkMode ? 'border-blue-700' : 'border-slate-300'}`}></div>
-                                ))}
-                              </div>
-
-                              <div 
-                                className={`h-full rounded-xl absolute transition-all duration-500 ease-out group-hover:shadow-xl group-hover:scale-[1.01] flex flex-col justify-center px-4 overflow-hidden border ${
-                                    task.status === 'completed' ? (isDarkMode ? 'bg-emerald-600/20 border-emerald-500/30' : 'bg-emerald-600 border-emerald-500') :
-                                    task.status === 'in-progress' ? (isDarkMode ? 'bg-amber-600/30 border-amber-500/40 shadow-amber-900/50' : 'bg-amber-600 border-amber-500 shadow-md') :
-                                    (isDarkMode ? 'bg-blue-900/10 opacity-30 border border-blue-800' : 'bg-slate-200 border-slate-300 opacity-60')
-                                }`}
-                                style={{
-                                    left: `calc(${(task.startDay / 7) * 100}% + 2px)`,
-                                    width: `calc(${(task.durationDays / 7) * 100}% - 4px)`
-                                }}
-                              >
-                                {task.progress > 0 && (
-                                    <div className={`absolute left-0 top-0 bottom-0 transition-all duration-1000 ${isDarkMode ? 'bg-white/5' : 'bg-black/10'}`} style={{ width: `${task.progress}%` }}></div>
-                                )}
-                                <div className="relative z-10">
-                                    <span className={`text-[9px] font-black uppercase tracking-widest ${task.status === 'completed' && isDarkMode ? 'text-emerald-400' : 'text-white'}`}>
-                                      {task.status === 'in-progress' ? `${task.progress}% Synchronized` : task.status}
-                                    </span>
-                                    {task.status === 'in-progress' && (
-                                      <div className="w-full h-1 bg-white/20 rounded-full mt-1 overflow-hidden">
-                                        <div className="h-full bg-white transition-all duration-1000" style={{ width: `${task.progress}%` }}></div>
-                                      </div>
-                                    )}
-                                </div>
-                              </div>
-                          </div>
+                            ))}
                         </div>
-                    ))}
+                      </div>
+
+                      {/* Task Rows */}
+                      <div className="space-y-6">
+                        {MOCK_PROGRAMS.map((task) => (
+                            <div key={task.id} className="grid grid-cols-[300px_1fr] items-start group">
+                              <div className="pr-4">
+                                  <div className="flex items-center justify-between">
+                                    <h4 className={`text-xs font-bold transition-colors ${isDarkMode ? 'text-blue-100' : 'text-slate-700'} group-hover:text-amber-500`}>{task.name}</h4>
+                                    {task.status === 'completed' && task.completionDate && (
+                                      <span className="text-[8px] font-black uppercase text-emerald-500 border border-emerald-500/20 px-1.5 py-0.5 rounded-lg shrink-0 ml-2">Done {task.completionDate.split('-').slice(1).join('/')}</span>
+                                    )}
+                                  </div>
+                                  <p className={`text-[9px] font-medium uppercase tracking-tighter mt-1 ${isDarkMode ? 'text-blue-400/50' : 'text-slate-400'}`}>Lead: {task.owner} • <span className="text-amber-500">Due: {task.dueDate}</span></p>
+                                  <div className="flex flex-wrap gap-1 mt-2">
+                                    {task.assignees.map((assignee, idx) => (
+                                      <span key={idx} className={`text-[8px] font-bold px-1.5 py-0.5 rounded-md border ${isDarkMode ? 'bg-blue-900/20 border-blue-800 text-blue-300' : 'bg-slate-100 border-slate-200 text-slate-500'}`}>
+                                        {assignee}
+                                      </span>
+                                    ))}
+                                  </div>
+                              </div>
+                              <div className="grid grid-cols-7 gap-1 h-12 relative">
+                                  <div className="absolute inset-0 grid grid-cols-7 gap-1 pointer-events-none opacity-20">
+                                    {[...Array(7)].map((_, i) => (
+                                        <div key={i} className={`border-r h-full ${i === 6 ? 'border-r-0' : ''} ${isDarkMode ? 'border-blue-700' : 'border-slate-300'}`}></div>
+                                    ))}
+                                  </div>
+
+                                  <div 
+                                    className={`h-full rounded-xl absolute transition-all duration-500 ease-out group-hover:shadow-xl group-hover:scale-[1.01] flex flex-col justify-center px-4 overflow-hidden border ${
+                                        task.status === 'completed' ? (isDarkMode ? 'bg-emerald-600/20 border-emerald-500/30' : 'bg-emerald-600 border-emerald-500') :
+                                        task.status === 'in-progress' ? (isDarkMode ? 'bg-amber-600/30 border-amber-500/40 shadow-amber-900/50' : 'bg-amber-600 border-amber-500 shadow-md') :
+                                        (isDarkMode ? 'bg-blue-900/10 opacity-30 border border-blue-800' : 'bg-slate-200 border-slate-300 opacity-60')
+                                    }`}
+                                    style={{
+                                        left: `calc(${(task.startDay / 7) * 100}% + 2px)`,
+                                        width: `calc(${(task.durationDays / 7) * 100}% - 4px)`
+                                    }}
+                                  >
+                                    {task.progress > 0 && (
+                                        <div className={`absolute left-0 top-0 bottom-0 transition-all duration-1000 ${isDarkMode ? 'bg-white/5' : 'bg-black/10'}`} style={{ width: `${task.progress}%` }}></div>
+                                    )}
+                                    <div className="relative z-10">
+                                        <span className={`text-[9px] font-black uppercase tracking-widest ${task.status === 'completed' && isDarkMode ? 'text-emerald-400' : 'text-white'}`}>
+                                          {task.status === 'in-progress' ? `${task.progress}% Synchronized` : task.status}
+                                        </span>
+                                        {task.status === 'in-progress' && (
+                                          <div className="w-full h-1 bg-white/20 rounded-full mt-1 overflow-hidden">
+                                            <div className="h-full bg-white transition-all duration-1000" style={{ width: `${task.progress}%` }}></div>
+                                          </div>
+                                        )}
+                                    </div>
+                                  </div>
+                              </div>
+                            </div>
+                        ))}
+                      </div>
                   </div>
+                </div>
+                
+                <div className={`px-8 py-4 border-t flex justify-between items-center ${isDarkMode ? 'bg-blue-950/20 border-blue-800' : 'bg-slate-50/50 border-slate-100'}`}>
+                  <p className={`text-[9px] font-bold uppercase tracking-widest italic ${isDarkMode ? 'text-blue-400/50' : 'text-slate-400'}`}>Strategic accountability matrix verified. 8 cross-functional teams reporting 100% telemetry status.</p>
+                  <button className="text-[9px] font-black text-amber-500 hover:underline uppercase tracking-widest">Global Master Schedule</button>
+                </div>
               </div>
-            </div>
-            
-            <div className={`px-8 py-4 border-t flex justify-between items-center ${isDarkMode ? 'bg-blue-950/20 border-blue-800' : 'bg-slate-50/50 border-slate-100'}`}>
-              <p className={`text-[9px] font-bold uppercase tracking-widest italic ${isDarkMode ? 'text-blue-400/50' : 'text-slate-400'}`}>Strategic accountability matrix verified. 8 cross-functional teams reporting 100% telemetry status.</p>
-              <button className="text-[9px] font-black text-amber-500 hover:underline uppercase tracking-widest">Global Master Schedule</button>
-            </div>
+            )}
           </section>
 
           {/* Clinical Schedule Section */}

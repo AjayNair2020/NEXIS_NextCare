@@ -65,15 +65,17 @@ const HealthAssistant: React.FC = () => {
     return true;
   };
 
-  const handleVideoGeneration = async () => {
-    if (!input.trim() || isGeneratingVideo) return;
+  const handleVideoGeneration = async (forcedPrompt?: string) => {
+    const promptToUse = forcedPrompt || input.trim();
+    if (!promptToUse || isGeneratingVideo) return;
+    
     await ensureApiKey();
 
     setIsGeneratingVideo(true);
     setVideoProgress('Initializing Veo Synthesis Engine...');
     
     try {
-      let operation = await startMedicalAnimationGeneration(input);
+      let operation = await startMedicalAnimationGeneration(promptToUse);
       
       const statusMessages = [
         'Mapping anatomical vectors...',
@@ -87,7 +89,7 @@ const HealthAssistant: React.FC = () => {
       while (!operation.done) {
         setVideoProgress(statusMessages[msgIdx % statusMessages.length]);
         msgIdx++;
-        await new Promise(resolve => setTimeout(resolve, 8000));
+        await new Promise(resolve => setTimeout(resolve, 10000));
         operation = await pollVideoOperation(operation);
       }
 
@@ -99,7 +101,7 @@ const HealthAssistant: React.FC = () => {
       const assistantMessage: EnhancedMessage = {
         id: Date.now().toString(),
         role: 'assistant',
-        content: `I've generated a clinical animation of ${input} to help you understand the process better.`,
+        content: `I've generated a clinical animation of "${promptToUse}" to help you understand the process better.`,
         timestamp: new Date(),
         videoUrl: videoUrl
       };
@@ -134,6 +136,11 @@ const HealthAssistant: React.FC = () => {
     if (textToProcess.startsWith('/anatomy ')) {
       textToProcess = textToProcess.replace('/anatomy ', '');
       isForcedIllustration = true;
+    } else if (textToProcess.startsWith('/animate ')) {
+      const animationPrompt = textToProcess.replace('/animate ', '');
+      setInput('');
+      handleVideoGeneration(animationPrompt);
+      return;
     }
 
     if ((!textToProcess && !attachedFile) || isLoading) return;
@@ -402,7 +409,7 @@ const HealthAssistant: React.FC = () => {
 
            <button 
             type="button"
-            onClick={handleVideoGeneration}
+            onClick={() => handleVideoGeneration()}
             disabled={!input.trim() || isGeneratingVideo}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl border text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap disabled:opacity-50 ${isDark ? 'bg-purple-500/10 text-purple-400 border-purple-500/20 hover:bg-purple-600 hover:text-white' : 'bg-purple-50 text-purple-600 border-purple-100 hover:bg-purple-600 hover:text-white'}`}
            >
@@ -439,7 +446,7 @@ const HealthAssistant: React.FC = () => {
           <input 
             value={input}
             onChange={e => setInput(e.target.value)}
-            placeholder="Type symptoms or use '/anatomy [symptom]'..." 
+            placeholder="Type symptoms or use '/animate [procedure]'..." 
             className={`flex-1 border-none focus:ring-2 rounded-2xl py-4 px-6 text-sm font-medium outline-none transition-all shadow-inner ${isDark ? 'bg-[#020617] text-white placeholder:text-blue-900/50 focus:ring-blue-500/20' : 'bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:ring-amber-500/20'}`}
           />
           <div className="flex gap-2">

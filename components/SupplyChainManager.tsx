@@ -353,7 +353,7 @@ const SupplyChainManager: React.FC<SupplyChainManagerProps> = ({ isDarkMode }) =
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>Geospatial Vector</h4>
+                    <div className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>Geospatial Vector</div>
                     <div className="bg-slate-900 text-emerald-400 p-6 rounded-3xl font-mono text-sm shadow-inner flex justify-between">
                        <span>LAT: {selectedVehicle.lat.toFixed(6)}</span>
                        <span>LNG: {selectedVehicle.lng.toFixed(6)}</span>
@@ -368,7 +368,7 @@ const SupplyChainManager: React.FC<SupplyChainManagerProps> = ({ isDarkMode }) =
                   )}
 
                   <div>
-                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><div className="w-1.5 h-1.5 bg-amber-500 rounded-full"></div>Maintenance History</h4>
+                    <div className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><div className="w-1.5 h-1.5 bg-amber-500 rounded-full"></div>Maintenance History</div>
                     <div className="space-y-3">
                       {selectedVehicle.maintenanceLogs?.map((log, i) => (
                         <div key={i} className={`p-5 rounded-2xl border flex items-center gap-4 ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-sm'}`}>

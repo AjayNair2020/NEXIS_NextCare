@@ -4,6 +4,7 @@ import { PatientProfile, EmergencyContact, Medication, SecurityProtocol, EHRReco
 import { MOCK_PATIENTS, MOCK_MEDICATIONS, MOCK_SECURITY_PROTOCOLS, MOCK_EHR_RECORDS } from '../constants';
 import { GoogleGenAI } from "@google/genai";
 import { getMedicationSafetyReview, optimizeClinicalNote } from '../services/gemini';
+import { UniversalPaymentGateway } from './UniversalPaymentGateway';
 
 const ProfileManager: React.FC = () => {
   const [profiles, setProfiles] = useState<PatientProfile[]>(MOCK_PATIENTS);
@@ -11,7 +12,7 @@ const ProfileManager: React.FC = () => {
   const [ehrRecords, setEhrRecords] = useState<EHRRecord[]>(MOCK_EHR_RECORDS);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isAdding, setIsAdding] = useState(false);
-  const [activeView, setActiveView] = useState<'profiles' | 'meds' | 'records' | 'security'>('profiles');
+  const [activeView, setActiveView] = useState<'profiles' | 'meds' | 'records' | 'security' | 'subscription'>('profiles');
   const [isSyncingEHR, setIsSyncingEHR] = useState(false);
   const [aiSummary, setAiSummary] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -20,6 +21,10 @@ const ProfileManager: React.FC = () => {
   const [safetyReview, setSafetyReview] = useState<string | null>(null);
   const [isReviewingMeds, setIsReviewingMeds] = useState(false);
   const [isOptimizingNoteId, setIsOptimizingNoteId] = useState<string | null>(null);
+
+  // Subscription / Plan states with India UPI integrations
+  const [currentPlan, setCurrentPlan] = useState<string>('foundation');
+  const [activeUpgradePlan, setActiveUpgradePlan] = useState<{ id: string; name: string; price: number } | null>(null);
 
   const initialFormState: PatientProfile = {
     id: '',
@@ -168,13 +173,13 @@ const ProfileManager: React.FC = () => {
           <p className="text-slate-500">Clinical records, medication adherence, and security protocols.</p>
         </div>
         <div className="flex bg-white/10 backdrop-blur-md p-1 rounded-2xl shadow-xl border border-blue-800/30 overflow-x-auto">
-          {['profiles', 'meds', 'records', 'security'].map(view => (
+          {['profiles', 'meds', 'records', 'subscription', 'security'].map(view => (
             <button 
               key={view}
               onClick={() => setActiveView(view as any)}
               className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeView === view ? 'bg-amber-500 text-white shadow-lg' : 'text-blue-300/60 hover:text-amber-400'}`}
             >
-              {view === 'records' ? 'Medical Records' : view}
+              {view === 'records' ? 'Medical Records' : view === 'subscription' ? 'Subscription Plans' : view}
             </button>
           ))}
         </div>
@@ -422,6 +427,148 @@ const ProfileManager: React.FC = () => {
                 <p className="text-amber-50 text-xs leading-relaxed font-medium">Excellent consistency, Alex. Your recovery timeline is 12% faster than baseline predictions due to high adherence.</p>
              </div>
           </div>
+        </div>
+      )}
+
+      {activeView === 'subscription' && (
+        <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
+          {activeUpgradePlan ? (
+            <div className="max-w-xl mx-auto bg-[#1b263b] p-8 rounded-[2.5rem] border border-blue-800 shadow-2xl relative">
+              <div className="flex justify-between items-center mb-6">
+                <h3 className="text-lg font-black text-blue-50 uppercase tracking-wider">UPGRADE SECURE HANDSHAKE</h3>
+                <button 
+                  onClick={() => setActiveUpgradePlan(null)}
+                  className="text-xs text-blue-400 hover:text-white uppercase font-black"
+                >
+                  Back to plans
+                </button>
+              </div>
+              <UniversalPaymentGateway
+                amountUsd={activeUpgradePlan.price}
+                planName={activeUpgradePlan.name}
+                onSuccess={() => {
+                  setCurrentPlan(activeUpgradePlan.id);
+                  setActiveUpgradePlan(null);
+                }}
+                onCancel={() => setActiveUpgradePlan(null)}
+              />
+            </div>
+          ) : (
+            <div className="space-y-8">
+              {/* Current Active Plan Status Banner */}
+              <div className="bg-gradient-to-r from-blue-950 via-[#131f37] to-slate-950 border border-amber-500/30 p-8 rounded-[2.5rem] flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-2xl">
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                    <h3 className="text-xs font-black text-emerald-400 uppercase tracking-[0.2em]">Active Subscriptions Found</h3>
+                  </div>
+                  <h4 className="text-2xl font-black text-white uppercase italic">
+                    NEXIS TIER: {currentPlan.toUpperCase()}
+                  </h4>
+                  <p className="text-xs text-blue-300/60 mt-1">Sovereign clinical license activated for Alex Care. Billed via secure UPI ledger.</p>
+                </div>
+                <div className="bg-[#23324a] px-6 py-3 rounded-2xl border border-blue-800/80 text-center md:text-right">
+                  <p className="text-[10px] text-blue-400 font-black uppercase mb-0.5">Next Renewal Date</p>
+                  <p className="text-sm font-bold text-blue-50">August 06, 2026</p>
+                </div>
+              </div>
+
+              {/* Tiers Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  {
+                    id: 'foundation',
+                    name: 'Foundation',
+                    price: 2499,
+                    features: ['Core Clinical Telemetry', 'Secure AI Diagnosis', 'Electronic Health Records (EHR)', 'Basic Adherence Tracking'],
+                    desc: 'Essential seafarer health monitors and smart AI medical assistant pipelines.',
+                    color: 'from-blue-900/40 to-slate-900'
+                  },
+                  {
+                    id: 'regional',
+                    name: 'Regional License',
+                    price: 8999,
+                    features: ['All Foundation Core', 'Interactive GIS Health Map', 'Field Operations & Dispatch', 'Emergency Roster Planning'],
+                    desc: 'Comprehensive fleet monitoring and field logistics management for regional operators.',
+                    color: 'from-amber-950/20 to-slate-900 border-amber-500/20'
+                  },
+                  {
+                    id: 'enterprise',
+                    name: 'Enterprise Sovereign',
+                    price: 24500,
+                    features: ['All Regional Features', 'Pharma MES/ERP Access', 'ORC.HITA Compliance Audits', 'Agentic PLM Automation', 'Sovereign SAM/HAM Orchestration'],
+                    desc: 'Ultimate sovereign enterprise suite including custom ledger compliance, PLM validation, and complete command.',
+                    color: 'from-emerald-950/20 to-slate-900 border-emerald-500/20'
+                  }
+                ].map(tier => {
+                  const isCurrent = currentPlan === tier.id;
+                  return (
+                    <div 
+                      key={tier.id} 
+                      className={`bg-gradient-to-b ${tier.color} p-8 rounded-[2.5rem] border shadow-xl flex flex-col justify-between group transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl ${isCurrent ? 'border-emerald-500 ring-2 ring-emerald-500/10' : 'border-blue-900/40'}`}
+                    >
+                      <div>
+                        <div className="flex justify-between items-start mb-4">
+                          <span className="text-xs font-black uppercase tracking-widest text-slate-400 group-hover:text-amber-500 transition-colors">{tier.name}</span>
+                          {isCurrent && (
+                            <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider animate-pulse">ACTIVE PLAN</span>
+                          )}
+                        </div>
+                        <div className="flex items-baseline gap-1 mb-4">
+                          <span className="text-3xl font-black text-white">${tier.price.toLocaleString()}</span>
+                          <span className="text-xs text-slate-400 font-medium">/ month</span>
+                        </div>
+                        <p className="text-xs text-blue-200/60 leading-relaxed mb-6 font-medium">{tier.desc}</p>
+                        
+                        <div className="space-y-3 pt-6 border-t border-blue-900/40">
+                          <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-2">Capabilities Included:</p>
+                          {tier.features.map((feat, idx) => (
+                            <div key={idx} className="flex items-center gap-2 text-xs text-blue-100/80">
+                              <svg className="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                              </svg>
+                              <span className="font-medium">{feat}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-8">
+                        {isCurrent ? (
+                          <div className="w-full text-center py-3.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-2xl text-xs font-black uppercase tracking-widest">
+                            Licensed active
+                          </div>
+                        ) : (
+                          <button
+                            onClick={() => setActiveUpgradePlan({ id: tier.id, name: tier.name, price: tier.price })}
+                            className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-2xl text-xs font-black uppercase tracking-[0.15em] transition-all shadow-xl shadow-amber-500/5 group-hover:shadow-amber-500/15"
+                          >
+                            Upgrade via UPI
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Secure certification footer banner */}
+              <div className="bg-[#1b263b] border border-blue-900/30 p-6 rounded-3xl flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-slate-400">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-blue-950 flex items-center justify-center text-amber-500 font-black">₹</div>
+                  <div>
+                    <p className="font-bold text-blue-100">Localized Billing for India</p>
+                    <p className="text-[10px] text-slate-500">Supports all major banks, UPI handles, and real-time QR payments.</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-widest">
+                  <span>NPCI certified</span>
+                  <span className="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>
+                  <span>AES-256 encrypted</span>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

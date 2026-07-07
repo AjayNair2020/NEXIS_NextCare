@@ -28,6 +28,12 @@ export interface RACIMapping {
   preventiveHealth: Role[];
   pharmaIndustry: Role[];
   priceModel: Role[];
+  healthOpsHub: Role[];
+  healthGovernance: Role[];
+  orcHita: Role[];
+  agenticPlm: Role[];
+  agenticAssets: Role[];
+  marineCare: Role[];
 }
 
 export interface ProgramTask {
@@ -46,13 +52,37 @@ export interface ProgramTask {
 
 export interface ComplianceKPI {
   id: string;
-  category: 'EHS' | 'ESG' | 'ISO' | 'HIPAA' | 'GDPR' | 'GRI';
+  category: 'EHS' | 'ESG' | 'ISO' | 'HIPAA' | 'GDPR' | 'GRI' | 'DEMOCRATIC' | 'URBAN' | 'AGENTIC';
   name: string;
   value: string | number;
   status: 'compliant' | 'warning' | 'critical';
   trend: 'up' | 'down' | 'stable';
   lastAudit: string;
   description: string;
+}
+
+export interface AgentConfig {
+  id: string;
+  name: string;
+  type: 'clinical' | 'logistics' | 'safety' | 'optimizer';
+  status: 'active' | 'idle' | 'closed';
+  scope: string[];
+  mcpContexts: string[];
+  apiEndpoint: string;
+  safetyScore: number;
+  lastAction: string;
+}
+
+export interface AIAssset {
+  id: string;
+  name: string;
+  type: 'HARDWARE' | 'SOFTWARE';
+  provider: string;
+  status: 'online' | 'offline' | 'maintenance';
+  costMonthly: number;
+  healthScore: number;
+  certified: boolean;
+  installDate: string;
 }
 
 export interface SIEMEvent {
@@ -125,7 +155,7 @@ export interface SecurityProtocol {
   name: string;
   status: 'active' | 'certified' | 'monitoring';
   description: string;
-  standard: 'HIPAA' | 'PII' | 'AES-256' | 'GDPR' | 'SOC2';
+  standard: 'HIPAA' | 'PII' | 'AES-256' | 'GDPR' | 'SOC2' | 'A-GOV';
 }
 
 export interface ReminderSettings {

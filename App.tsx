@@ -15,11 +15,17 @@ import PharmaIndustryManager from './components/PharmaIndustryManager';
 import PreventiveHealthManager from './components/PreventiveHealthManager';
 import RBACManager from './components/RBACManager';
 import PriceModelManager from './components/PriceModelManager';
+import OrcHitaGovernance from './components/OrcHitaGovernance';
+import AgenticAiPLM from './components/AgenticAiPLM';
+import AgenticAiAssetManagement from './components/AgenticAiAssetManagement';
+import MarineCareManager from './components/MarineCareManager';
 import RightPanel from './components/RightPanel';
 import LandingPage from './components/LandingPage';
 import FloatingChatBot from './components/FloatingChatBot';
 import { User, DynamicRACI } from './types';
 import { INITIAL_RACI } from './constants';
+// @ts-ignore
+import maritimeBg from './src/assets/images/maritime_collage_bg_1783251133035.jpg';
 
 const App: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
@@ -27,6 +33,7 @@ const App: React.FC = () => {
   const [raciConfig, setRaciConfig] = useState<DynamicRACI>(INITIAL_RACI);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isRightPanelCollapsed, setIsRightPanelCollapsed] = useState(false);
   const [isGISBotOpen, setIsGISBotOpen] = useState(false);
   const mainScrollRef = useRef<HTMLElement | null>(null);
   const [isAlertActive, setIsAlertActive] = useState(false);
@@ -36,8 +43,11 @@ const App: React.FC = () => {
     setTimeout(() => setIsAlertActive(false), 5000);
   };
 
-  const handleLogin = (u: User) => {
+  const handleLogin = (u: User, customRaci?: DynamicRACI) => {
     setUser(u);
+    if (customRaci) {
+      setRaciConfig(customRaci);
+    }
     setActiveTab('dashboard');
   };
 
@@ -99,7 +109,7 @@ const App: React.FC = () => {
                </div>
                <button 
                 onClick={toggleGISBot}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg ${isGISBotOpen ? 'bg-amber-600 text-white shadow-amber-600/30' : 'bg-amber-500 text-white shadow-amber-500/20 hover:bg-amber-600'}`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg ${isGISBotOpen ? 'bg-amber-600 text-white shadow-amber-600/30' : 'bg-amber-50 text-white shadow-amber-500/20 hover:bg-amber-600'}`}
                >
                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
                  {isGISBotOpen ? 'Minimize GeoBot' : 'Launch GeoBot Analyzer'}
@@ -125,10 +135,26 @@ const App: React.FC = () => {
         return <HealthMap isAnalyzerOpen={isGISBotOpen} onToggleAnalyzer={toggleGISBot} />;
       case 'taxonomy':
         return <TaxonomyExplorer />;
+      case 'marineCare':
+        return <MarineCareManager />;
       case 'priceModel':
-        return <PriceModelManager />;
+        return (
+          <PriceModelManager 
+            user={user} 
+            setUser={setUser} 
+            raciConfig={raciConfig} 
+            onUpdateRACI={setRaciConfig} 
+            isDarkMode={isDarkMode}
+          />
+        );
       case 'rbac':
         return <RBACManager raciConfig={raciConfig} onUpdateRACI={setRaciConfig} />;
+      case 'orcHita':
+        return <OrcHitaGovernance />;
+      case 'agenticPlm':
+        return <AgenticAiPLM />;
+      case 'agenticAssets':
+        return <AgenticAiAssetManagement />;
       default:
         return <Dashboard isDarkMode={isDarkMode} />;
     }
@@ -150,7 +176,7 @@ const App: React.FC = () => {
       {/* Main Workspace */}
       <main 
         ref={mainScrollRef}
-        className={`flex-1 ${isSidebarCollapsed ? 'ml-20' : 'ml-64'} mr-80 p-8 h-screen overflow-y-auto custom-scrollbar relative transition-all duration-500`}
+        className={`flex-1 ${isSidebarCollapsed ? 'ml-20' : 'ml-64'} ${isRightPanelCollapsed ? 'mr-12' : 'mr-80'} p-8 h-screen overflow-y-auto custom-scrollbar relative transition-all duration-500`}
       >
         {isAlertActive && (
           <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[100] animate-in slide-in-from-top duration-300">
@@ -230,18 +256,101 @@ const App: React.FC = () => {
             </div>
           </div>
 
+          {/* Premium Application Header/Title Banner Area */}
+          <div className={`relative mb-8 rounded-[2rem] overflow-hidden shadow-2xl border transition-all duration-300 h-44 flex flex-col justify-end p-8 group ${
+            isDarkMode ? 'border-blue-950/40 bg-slate-950' : 'border-slate-200/80 bg-slate-900'
+          }`}>
+            {/* Background Collage Image */}
+            <div className="absolute inset-0 z-0 overflow-hidden">
+              <img 
+                src={maritimeBg} 
+                alt="NEXIS Maritime Seafarer Collage Header" 
+                className="w-full h-full object-cover opacity-60 filter contrast-[1.05] brightness-[0.7] group-hover:scale-[1.02] transition-transform duration-700"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+            </div>
+
+            {/* Header Content */}
+            <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-amber-500 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-amber-500/20 ring-4 ring-amber-500/15 shrink-0 transition-transform group-hover:scale-105 duration-300">
+                  <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <h1 className="text-2xl md:text-3xl font-black tracking-tighter uppercase italic text-white mb-1 drop-shadow-md">
+                    NEXIS: {(() => {
+                      switch (activeTab) {
+                        case 'dashboard': return 'Clinical Command';
+                        case 'marineCare': return 'MarineCARE';
+                        case 'assistant': return 'AI Assistant';
+                        case 'operations': return 'Operations';
+                        case 'planning': return 'Planning';
+                        case 'pharmaIndustry': return 'Pharma Control';
+                        case 'orcHita': return 'Governance';
+                        case 'agenticPlm': return 'Agentic PLM';
+                        case 'agenticAssets': return 'Agentic Assets';
+                        case 'strategy': return 'AI Optimizer';
+                        case 'map': return 'Health Map';
+                        case 'supplyChain': return 'Supply Chain';
+                        case 'appointments': return 'Appointments';
+                        case 'taxonomy': return 'Knowledge Hub';
+                        case 'preventiveHealth': return 'Preventive';
+                        case 'profile': return 'Health Profile';
+                        case 'priceModel': return 'Price Modeler';
+                        case 'rbac': return 'RACI Console';
+                        default: return 'Intelligence';
+                      }
+                    })()}
+                  </h1>
+                  <p className="text-[10px] md:text-xs text-amber-400 font-bold uppercase tracking-[0.2em] drop-shadow">
+                    {(() => {
+                      switch (activeTab) {
+                        case 'dashboard': return 'Real-time telemetry, predictive briefings, and seafarer monitoring';
+                        case 'marineCare': return 'Integrated seafarer wellness program and health intelligence pipeline';
+                        case 'assistant': return 'Secure medical diagnostics and automated consultation support';
+                        case 'operations': return 'Global regional logistics and emergency response coordination';
+                        case 'planning': return 'Roster optimizations, system lineage, and long-term forecasts';
+                        case 'pharmaIndustry': return 'Supply-chain integrations, asset compliance, and batch trackers';
+                        case 'orcHita': return 'Decentralized compliance, regulatory audits, and protocol frameworks';
+                        case 'agenticPlm': return 'Clinical product lifecycle management and automated validation';
+                        case 'agenticAssets': return 'Software and Hardware asset management under sovereign orchestration';
+                        case 'strategy': return 'Heuristic-driven resource allocation and clinical latency tuners';
+                        case 'map': return 'Interactive geographic intelligence and medical vessel locations';
+                        case 'supplyChain': return 'Maritime inventory audits and logistics resilience monitoring';
+                        case 'appointments': return 'Manage active patient consultations and clinical rosters';
+                        case 'taxonomy': return 'Medical concept lineages, semantic graphs, and clinical protocols';
+                        case 'preventiveHealth': return 'Risk scoring models, proactive diagnostics, and routine screenings';
+                        case 'profile': return 'Biometric identity keys, EHR records, and credential management';
+                        case 'priceModel': return 'Cost-efficiency projections and clinical service cost structures';
+                        case 'rbac': return 'Sovereign identity role mapping and permission overrides';
+                        default: return 'Operational command console and secure seafarer management';
+                      }
+                    })()}
+                  </p>
+                </div>
+              </div>
+              <div className="bg-slate-950/60 border border-white/10 px-4 py-2 rounded-xl backdrop-blur-md flex items-center gap-2 self-start md:self-auto text-[10px] font-black uppercase tracking-widest text-blue-300">
+                <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></div>
+                <span>Secured Workspace Active</span>
+              </div>
+            </div>
+          </div>
+
           <div className={isDarkMode ? 'dark-theme-content' : ''}>
             {renderContent()}
           </div>
         </div>
 
-        {/* Global GeoBot Analyzer Window - Outside the Map Window */}
+        {/* Global GeoBot Analyzer Window */}
         <div 
           className={`fixed bottom-0 z-[100] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             isGISBotOpen 
-              ? 'left-[260px] right-[340px] h-[60vh]' 
-              : 'left-[260px] right-[340px] h-0'
-          } ${isSidebarCollapsed ? 'left-[100px]' : 'left-[260px]'} px-8`}
+              ? `left-[${isSidebarCollapsed ? '100px' : '260px'}] right-[${isRightPanelCollapsed ? '60px' : '340px'}] h-[60vh]` 
+              : `left-[${isSidebarCollapsed ? '100px' : '260px'}] right-[${isRightPanelCollapsed ? '60px' : '340px'}] h-0`
+          } px-8`}
         >
           {isGISBotOpen && (
             <div className="flex flex-col h-full bg-slate-900 rounded-t-[3rem] shadow-[0_-20px_80px_rgba(0,0,0,0.4)] border-t border-x border-white/10 overflow-hidden animate-in slide-in-from-bottom duration-700">
@@ -305,6 +414,8 @@ const App: React.FC = () => {
         mainScrollRef={mainScrollRef} 
         onTriggerAlert={triggerAlert}
         isDarkMode={isDarkMode}
+        isCollapsed={isRightPanelCollapsed}
+        setIsCollapsed={setIsRightPanelCollapsed}
       />
 
       {/* Persistent AI Chatbot */}

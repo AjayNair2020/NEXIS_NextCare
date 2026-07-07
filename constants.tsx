@@ -1,5 +1,5 @@
 
-import { HealthMetric, Appointment, Medication, PatientProfile, Doctor, HealthIncident, TaxonomyNode, Facility, InventoryItem, TransportVehicle, OperationalService, ServiceArea, OptimizationScenario, SecurityProtocol, DynamicRACI, Role, ProductionOrder, Fulfillment, ProgramTask, EHRRecord, ComplianceKPI, SIEMEvent, NISTCategory } from './types';
+import { HealthMetric, Appointment, Medication, PatientProfile, Doctor, HealthIncident, TaxonomyNode, Facility, InventoryItem, TransportVehicle, OperationalService, ServiceArea, OptimizationScenario, SecurityProtocol, DynamicRACI, Role, ProductionOrder, Fulfillment, ProgramTask, EHRRecord, ComplianceKPI, SIEMEvent, NISTCategory, AgentConfig, AIAssset } from './types';
 
 export const SUPER_ADMIN_EMAIL = "ajaybinduarti@gmail.com";
 
@@ -17,8 +17,33 @@ export const INITIAL_RACI: DynamicRACI = {
   supplyChain: ['SUPER_ADMIN', 'LOGISTICS_CHIEF'],
   preventiveHealth: ['SUPER_ADMIN', 'CLINICAL_LEAD', 'LOGISTICS_CHIEF', 'PATIENT'],
   pharmaIndustry: ['SUPER_ADMIN', 'LOGISTICS_CHIEF'],
-  priceModel: ['SUPER_ADMIN', 'LOGISTICS_CHIEF', 'CLINICAL_LEAD']
+  priceModel: ['SUPER_ADMIN', 'LOGISTICS_CHIEF', 'CLINICAL_LEAD'],
+  healthOpsHub: ['SUPER_ADMIN', 'LOGISTICS_CHIEF'],
+  healthGovernance: ['SUPER_ADMIN', 'CLINICAL_LEAD'],
+  orcHita: ['SUPER_ADMIN', 'CLINICAL_LEAD', 'LOGISTICS_CHIEF'],
+  agenticPlm: ['SUPER_ADMIN', 'CLINICAL_LEAD', 'LOGISTICS_CHIEF'],
+  agenticAssets: ['SUPER_ADMIN', 'LOGISTICS_CHIEF'],
+  marineCare: ['SUPER_ADMIN', 'CLINICAL_LEAD', 'LOGISTICS_CHIEF', 'PATIENT']
 };
+
+export const MOCK_AGENTS: AgentConfig[] = [
+  { id: 'ag-1', name: 'NEXIS Clinical Guardian', type: 'clinical', status: 'active', scope: ['EHR Audit', 'Symptom Validation'], mcpContexts: ['Patient History v4', 'Medical Taxonomy v2'], apiEndpoint: 'https://api.nexis.ai/v1/agents/clinical-1', safetyScore: 99.4, lastAction: '2024-01-24T10:15:00' },
+  { id: 'ag-2', name: 'Logistics Pulse Dispatcher', type: 'logistics', status: 'idle', scope: ['Route Optimization', 'Fleet Sync'], mcpContexts: ['Urban Transit Map', 'Vehicle Telemetry'], apiEndpoint: 'https://api.nexis.ai/v1/agents/logi-sync', safetyScore: 98.1, lastAction: '2024-01-24T09:45:00' },
+  { id: 'ag-3', name: 'Safety Sentinel AI', type: 'safety', status: 'active', scope: ['Security Mitigation', 'NIST Control Sync'], mcpContexts: ['SIEM Stream', 'Protocol Library'], apiEndpoint: 'https://api.nexis.ai/v1/agents/safety-sentinel', safetyScore: 100.0, lastAction: '2024-01-24T11:05:00' },
+];
+
+export const MOCK_AI_ASSETS: AIAssset[] = [
+  { id: 'as-1', name: 'Hita-X1 Neural Cluster', type: 'HARDWARE', provider: 'NextCare Infrastructure', status: 'online', costMonthly: 12500, healthScore: 94, certified: true, installDate: '2023-06-15' },
+  { id: 'as-2', name: 'Veo-Synthesis Engine Pro', type: 'SOFTWARE', provider: 'Google DeepMind / Nexis', status: 'online', costMonthly: 4500, healthScore: 98, certified: true, installDate: '2023-08-01' },
+  { id: 'as-3', name: 'Regional GIS Edge Node', type: 'HARDWARE', provider: 'ESRI Spatial', status: 'maintenance', costMonthly: 2200, healthScore: 42, certified: true, installDate: '2023-09-12' },
+  { id: 'as-4', name: 'Clinical MCP Protocol Stack', type: 'SOFTWARE', provider: 'Anthropic / Nexis', status: 'online', costMonthly: 1800, healthScore: 99, certified: true, installDate: '2023-11-20' },
+];
+
+export const MOCK_ORCHITA_KPIs: ComplianceKPI[] = [
+  { id: 'oh-1', category: 'DEMOCRATIC', name: 'Participatory Engagement', value: '74%', status: 'compliant', trend: 'up', lastAudit: '2024-01-15', description: 'Percentage of citizens participating in city-wide feedback loops.' },
+  { id: 'oh-2', category: 'URBAN', name: 'Transit Bio-Integrity', value: '92.1', status: 'compliant', trend: 'stable', lastAudit: '2024-01-10', description: 'Environmental health score for urban transit corridors.' },
+  { id: 'oh-3', category: 'DEMOCRATIC', name: 'Feedback Resolution Rate', value: '88%', status: 'warning', trend: 'down', lastAudit: '2024-01-12', description: 'Speed of addressing community-raised health concerns.' },
+];
 
 export const MOCK_SIEM_EVENTS: SIEMEvent[] = [
   { id: 'ev-1', timestamp: '2023-10-24T10:15:00', type: 'access', severity: 'low', source: 'Node-SF-04', description: 'Unusual admin login pattern detected from new IP range.', status: 'mitigated' },
