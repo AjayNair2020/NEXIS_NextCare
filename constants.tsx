@@ -23,7 +23,8 @@ export const INITIAL_RACI: DynamicRACI = {
   orcHita: ['SUPER_ADMIN', 'CLINICAL_LEAD', 'LOGISTICS_CHIEF'],
   agenticPlm: ['SUPER_ADMIN', 'CLINICAL_LEAD', 'LOGISTICS_CHIEF'],
   agenticAssets: ['SUPER_ADMIN', 'LOGISTICS_CHIEF'],
-  marineCare: ['SUPER_ADMIN', 'CLINICAL_LEAD', 'LOGISTICS_CHIEF', 'PATIENT']
+  marineCare: ['SUPER_ADMIN', 'CLINICAL_LEAD', 'LOGISTICS_CHIEF', 'PATIENT'],
+  teleMedicine: ['SUPER_ADMIN', 'CLINICAL_LEAD', 'LOGISTICS_CHIEF', 'PATIENT']
 };
 
 export const MOCK_AGENTS: AgentConfig[] = [

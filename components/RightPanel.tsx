@@ -26,6 +26,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ user, setActiveTab, mainScrollR
   // Calendar State
   const [selectedDate, setSelectedDate] = useState<Date>(new Date('2023-10-24')); // Sync with mock data
   const [viewDate, setViewDate] = useState<Date>(new Date('2023-10-01'));
+  const [isNexisIntelligenceCollapsed, setIsNexisIntelligenceCollapsed] = useState(false);
   
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -135,68 +136,6 @@ const RightPanel: React.FC<RightPanelProps> = ({ user, setActiveTab, mainScrollR
       {!isCollapsed && (
         <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-8 animate-in fade-in duration-500">
           
-          {/* AI Assistant Section */}
-          <section className={`p-5 rounded-[2.5rem] border transition-all duration-500 ${isDarkMode ? 'bg-[#23324a] border-blue-800 shadow-[0_10px_30px_rgba(0,0,0,0.3)]' : 'bg-slate-900 border-slate-800 shadow-xl shadow-slate-200'}`}>
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 bg-amber-500 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-amber-500/20">
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-              </div>
-              <div>
-                  <h3 className="text-xs font-black text-amber-400 uppercase tracking-[0.2em]">NEXIS Intelligence</h3>
-                  <p className={`text-[10px] font-bold uppercase ${isDarkMode ? 'text-blue-300/50' : 'text-slate-400'}`}>Proactive Assistance</p>
-              </div>
-            </div>
-
-            {/* Quick AI Features */}
-            <div className="flex flex-wrap gap-2 mb-6">
-              {quickFeatures.map((feat, i) => (
-                <button 
-                  key={i}
-                  onClick={() => handleSend(feat.prompt)}
-                  className={`px-3 py-1.5 border hover:bg-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${isDarkMode ? 'bg-blue-900/40 border-blue-800 text-blue-100 shadow-sm' : 'bg-white/5 border-white/10 text-slate-200'}`}
-                >
-                  <span>{feat.icon}</span>
-                  {feat.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Assistant Chat Area */}
-            <div ref={scrollRef} className="h-48 overflow-y-auto mb-4 space-y-4 pr-2 scrollbar-hide">
-              {messages.map(m => (
-                <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`px-3 py-2 rounded-2xl text-[11px] max-w-[90%] leading-relaxed ${
-                    m.role === 'user' ? 'bg-amber-500 text-white font-bold shadow-lg shadow-amber-500/10' : (isDarkMode ? 'bg-[#1a263e] text-blue-50 border border-blue-700 shadow-xl' : 'bg-slate-800 text-slate-300 border border-slate-700 shadow-xl')
-                  }`}>
-                    {m.content}
-                  </div>
-                </div>
-              ))}
-              {isTyping && (
-                <div className="flex items-center gap-2 ml-1">
-                  <div className="flex gap-1">
-                    <div className="w-1 h-1 bg-amber-400 rounded-full animate-bounce"></div>
-                    <div className="w-1 h-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.2s]"></div>
-                    <div className="w-1 h-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.4s]"></div>
-                  </div>
-                  <span className="text-[10px] text-amber-400/50 font-black uppercase tracking-widest">Synthesizing...</span>
-                </div>
-              )}
-            </div>
-
-            <form onSubmit={(e) => { e.preventDefault(); handleSend(input); }} className="relative">
-              <input 
-                value={input}
-                onChange={e => setInput(e.target.value)}
-                placeholder="Ask for help..." 
-                className={`w-full border-none rounded-xl py-2.5 px-4 text-[11px] placeholder:text-slate-600 focus:ring-2 focus:ring-amber-500/20 transition-all ${isDarkMode ? 'bg-blue-950/50 text-white border border-blue-900/30' : 'bg-slate-800 text-white'}`}
-              />
-              <button type="submit" className="absolute right-2 top-1.5 p-1 text-amber-500 hover:text-white transition-colors">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
-              </button>
-            </form>
-          </section>
-
           {/* KPI Section */}
           {isLogistics && (
             <section className="animate-in fade-in slide-in-from-top-4 duration-500">
@@ -342,6 +281,84 @@ const RightPanel: React.FC<RightPanelProps> = ({ user, setActiveTab, mainScrollR
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+          </section>
+
+          {/* AI Assistant Section (NEXIS Intelligence) - Collapsible and moved to bottom */}
+          <section className={`p-5 rounded-[2.5rem] border transition-all duration-500 ${isDarkMode ? 'bg-[#23324a] border-blue-800 shadow-[0_10px_30px_rgba(0,0,0,0.3)]' : 'bg-slate-900 border-slate-800 shadow-xl shadow-slate-200'}`}>
+            <button 
+              onClick={() => setIsNexisIntelligenceCollapsed(!isNexisIntelligenceCollapsed)}
+              className="w-full flex items-center justify-between text-left focus:outline-none"
+              type="button"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-amber-500 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-amber-500/20 shrink-0">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                </div>
+                <div>
+                    <h3 className="text-xs font-black text-amber-400 uppercase tracking-[0.2em]">NEXIS Intelligence</h3>
+                    <p className={`text-[10px] font-bold uppercase ${isDarkMode ? 'text-blue-300/50' : 'text-slate-400'}`}>Proactive Assistance</p>
+                </div>
+              </div>
+              <div className={`p-1.5 rounded-xl border ${isDarkMode ? 'border-blue-800 text-blue-300' : 'border-slate-700 text-slate-400'} transition-transform duration-300 ${isNexisIntelligenceCollapsed ? '' : 'rotate-180'}`}>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+
+            {!isNexisIntelligenceCollapsed && (
+              <div className="mt-5 animate-in fade-in duration-300 space-y-5">
+                {/* Quick AI Features */}
+                <div className="flex flex-wrap gap-2">
+                  {quickFeatures.map((feat, i) => (
+                    <button 
+                      key={i}
+                      type="button"
+                      onClick={() => handleSend(feat.prompt)}
+                      className={`px-3 py-1.5 border hover:bg-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${isDarkMode ? 'bg-blue-900/40 border-blue-800 text-blue-100 shadow-sm' : 'bg-white/5 border-white/10 text-slate-200'}`}
+                    >
+                      <span>{feat.icon}</span>
+                      {feat.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Assistant Chat Area */}
+                <div ref={scrollRef} className="h-48 overflow-y-auto space-y-4 pr-2 scrollbar-hide">
+                  {messages.map(m => (
+                    <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                      <div className={`px-3 py-2 rounded-2xl text-[11px] max-w-[90%] leading-relaxed ${
+                        m.role === 'user' ? 'bg-amber-500 text-white font-bold shadow-lg shadow-amber-500/10' : (isDarkMode ? 'bg-[#1a263e] text-blue-50 border border-blue-700 shadow-xl' : 'bg-slate-800 text-slate-300 border border-slate-700 shadow-xl')
+                      }`}>
+                        {m.content}
+                      </div>
+                    </div>
+                  ))}
+                  {isTyping && (
+                    <div className="flex items-center gap-2 ml-1">
+                      <div className="flex gap-1">
+                        <div className="w-1 h-1 bg-amber-400 rounded-full animate-bounce"></div>
+                        <div className="w-1 h-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.2s]"></div>
+                        <div className="w-1 h-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.4s]"></div>
+                      </div>
+                      <span className="text-[10px] text-amber-400/50 font-black uppercase tracking-widest">Synthesizing...</span>
+                    </div>
+                  )}
+                </div>
+
+                <form onSubmit={(e) => { e.preventDefault(); handleSend(input); }} className="relative">
+                  <input 
+                    value={input}
+                    onChange={e => setInput(e.target.value)}
+                    placeholder="Ask for help..." 
+                    className={`w-full border-none rounded-xl py-2.5 px-4 text-[11px] placeholder:text-slate-600 focus:ring-2 focus:ring-amber-500/20 transition-all ${isDarkMode ? 'bg-blue-950/50 text-white border border-blue-900/30' : 'bg-slate-800 text-white'}`}
+                  />
+                  <button type="submit" className="absolute right-2 top-1.5 p-1 text-amber-500 hover:text-white transition-colors">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+                  </button>
+                </form>
               </div>
             )}
           </section>

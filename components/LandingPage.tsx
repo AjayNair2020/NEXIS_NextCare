@@ -82,7 +82,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
   const [fullName, setFullName] = useState('');
   const [selectedTier, setSelectedTier] = useState<string | null>(null);
   const [showUpiGateway, setShowUpiGateway] = useState(false);
-  const [selectedGatewayOption, setSelectedGatewayOption] = useState<'upi' | 'stripe_card' | 'paypal' | 'direct_card'>('stripe_card');
+  const [selectedGateway, setSelectedGateway] = useState<'stripe_card' | 'paypal' | 'rupay' | 'razorpay' | 'paytm' | 'upi_qr' | 'direct_card'>('upi_qr');
   
   // Custom interactive RBAC matrix states
   const [selectedRole, setSelectedRole] = useState<Role>('PATIENT');
@@ -514,12 +514,12 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
             <UniversalPaymentGateway
               amountUsd={getTierPrice()}
               planName={selectedTier || 'foundation'}
+              initialGateway={selectedGateway}
               onSuccess={() => {
                 setShowUpiGateway(false);
                 handleLogin();
               }}
               onCancel={() => setShowUpiGateway(false)}
-              initialMethod={selectedGatewayOption}
             />
           </div>
         );
@@ -540,30 +540,28 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
 
           <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-widest text-center mt-8">Secure Payment Gateway Options</h4>
           
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
              {[
-               { id: 'upi', icon: <div className="text-[#FF9933] font-black text-sm uppercase tracking-tighter">BHIM UPI</div>, label: 'UPI / India Market', method: 'upi' },
-               { id: 'stripe', icon: <StripeLogo />, label: 'Stripe API Secure', method: 'stripe_card' },
-               { id: 'paypal', icon: <PaypalLogo />, label: 'PayPal Checkout', method: 'paypal' },
-               { id: 'card', icon: <div className="flex items-center gap-1 text-slate-300 font-bold text-xs"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg> Card</div>, label: 'Credit/Debit Card', method: 'direct_card' },
+               { id: 'upi_qr', icon: <div className="text-[#FF9933] font-black text-sm uppercase tracking-tighter">BHIM UPI QR</div>, label: 'UPI / India QR' },
+               { id: 'stripe_card', icon: <StripeLogo />, label: 'Stripe API Secure' },
+               { id: 'paypal', icon: <PaypalLogo />, label: 'PayPal Checkout' },
+               { id: 'rupay', icon: <div className="text-orange-500 font-bold text-xs italic">RuPay Card</div>, label: 'RuPay Sovereign' },
+               { id: 'razorpay', icon: <div className="text-blue-400 font-black text-xs italic">Razorpay</div>, label: 'Razorpay UPI/Net' },
+               { id: 'paytm', icon: <div className="text-cyan-400 font-black text-xs">Paytm</div>, label: 'PayTM Wallet' },
+               { id: 'direct_card', icon: <div className="flex items-center gap-1 text-slate-300 font-bold text-xs"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg> Card</div>, label: 'Credit/Debit Card' },
              ].map(gate => (
                <button 
                 key={gate.id}
                 onClick={() => {
-                  setSelectedGatewayOption(gate.method as any);
+                  setSelectedGateway(gate.id as any);
                   setShowUpiGateway(true);
                 }}
-                className={`flex flex-col items-center justify-center p-8 bg-slate-950/40 border border-blue-900/20 rounded-3xl hover:border-[#FF9933] hover:shadow-xl transition-all group relative overflow-hidden`}
+                className={`flex flex-col items-center justify-center p-6 bg-slate-950/40 border border-blue-900/20 rounded-3xl hover:border-[#FF9933] hover:shadow-xl transition-all group`}
                >
-                 {gate.id === 'upi' && (
-                   <span className="absolute top-2 right-2 bg-amber-500/10 border border-amber-500/30 text-[#FF9933] text-[6px] font-black uppercase px-2 py-0.5 rounded-full animate-pulse">
-                     Dynamic QR Code
-                   </span>
-                 )}
                  <div className="mb-2 group-hover:scale-110 transition-transform">
                    {gate.icon}
                  </div>
-                 <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest group-hover:text-[#FF9933] transition-colors">{gate.label}</span>
+                 <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest group-hover:text-[#FF9933] transition-colors text-center">{gate.label}</span>
                </button>
              ))}
           </div>
@@ -636,6 +634,46 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
           </button>
         </form>
+
+        {loginMode === 'patient' && (
+          <div className="pt-6 border-t border-slate-100 mt-6 text-slate-800">
+            <p className="text-[10px] font-black uppercase text-[#FF9933] tracking-[0.2em] mb-4 text-center">
+              ✦ Quick Subscribe & Bio-Sync Enrollment ✦
+            </p>
+            <div className="space-y-3">
+              {tiers.map(t => (
+                <button
+                  type="button"
+                  key={t.id}
+                  onClick={() => {
+                    handleSelectTier(t.id);
+                    setRegistrationStep('payment');
+                    setSelectedGateway('upi_qr');
+                    setShowUpiGateway(true);
+                  }}
+                  className="w-full p-4 bg-[#F8FAFC]/50 hover:bg-white border border-slate-100 hover:border-[#FF9933] rounded-2xl flex justify-between items-center transition-all group text-left shadow-sm"
+                >
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FF9933]"></span>
+                      <p className="text-xs font-black text-slate-900 group-hover:text-[#FF9933] transition-colors uppercase">{t.name}</p>
+                    </div>
+                    <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider mt-1">Includes core seafarer medical suit access</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xs font-black text-slate-900 group-hover:text-[#FF9933] transition-colors">{t.price}/mo</p>
+                    <p className="text-[8px] text-slate-400 font-black uppercase tracking-widest mt-0.5">Subscribe ➔</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+            
+            {/* Quick Badges */}
+            <div className="flex justify-center items-center gap-2 mt-4 text-[9px] font-bold text-slate-400 opacity-85 uppercase tracking-wider text-center">
+              <span>PayPal</span> • <span>Stripe</span> • <span>RuPay</span> • <span>Razorpay</span> • <span>Paytm</span>
+            </div>
+          </div>
+        )}
       </div>
     );
   };
@@ -685,24 +723,18 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
         </p>
         
         {/* Auth Toggle */}
-        <div className="flex flex-wrap justify-center gap-2 bg-slate-950/40 p-1.5 rounded-2xl border border-blue-900/30 backdrop-blur-2xl mb-12 shadow-xl">
+        <div className="flex bg-slate-950/40 p-1.5 rounded-2xl border border-blue-900/30 backdrop-blur-2xl mb-12 shadow-xl">
           <button 
             onClick={() => { setLoginMode('patient'); setRegistrationStep('login'); }}
-            className={`px-8 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300 ${loginMode === 'patient' && registrationStep === 'login' ? 'bg-white text-slate-900 shadow-md border border-slate-100' : 'text-slate-400 hover:text-white'}`}
+            className={`px-10 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300 ${loginMode === 'patient' && registrationStep === 'login' ? 'bg-white text-slate-900 shadow-md border border-slate-100' : 'text-slate-400 hover:text-white'}`}
           >
             Patient Portal
           </button>
           <button 
             onClick={() => { setLoginMode('staff'); setRegistrationStep('login'); }}
-            className={`px-8 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300 ${loginMode === 'staff' ? 'bg-[#FF9933] text-white shadow-[0_10px_25px_rgba(255,153,51,0.3)]' : 'text-slate-400 hover:text-white'}`}
+            className={`px-10 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300 ${loginMode === 'staff' ? 'bg-[#FF9933] text-white shadow-[0_10px_25px_rgba(255,153,51,0.3)]' : 'text-slate-400 hover:text-white'}`}
           >
             Clinical Command
-          </button>
-          <button 
-            onClick={() => { setLoginMode('patient'); setRegistrationStep('details'); }}
-            className={`px-8 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300 ${registrationStep !== 'login' ? 'bg-[#FF9933] text-white shadow-[0_10px_25px_rgba(255,153,51,0.3)]' : 'text-slate-400 hover:text-white'}`}
-          >
-            Subscribe & Enroll
           </button>
         </div>
 

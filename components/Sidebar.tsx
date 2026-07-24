@@ -1,6 +1,8 @@
 
 import React, { useState } from 'react';
 import { User, DynamicRACI, Role } from '../types';
+// @ts-ignore
+import maritimeBg from '../src/assets/images/maritime_collage_bg_1783251133035.jpg';
 
 interface SidebarProps {
   activeTab: string;
@@ -30,6 +32,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogo
   const menuItems: MenuItem[] = [
     { id: 'dashboard', label: 'Dashboard', status: 'active', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
     { id: 'marineCare', label: 'MarineCARE', status: 'active', icon: 'M12 8a3 3 0 100-6 3 3 0 000 6zm0 0v10m-6-6a6 6 0 0012 0m-9 10h6' },
+    { id: 'teleMedicine', label: 'TeleMedicine', status: 'active', icon: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z' },
     { id: 'assistant', label: 'AI Assistant', status: 'active', icon: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z' },
     { 
       id: 'healthOpsHub', 
@@ -130,13 +133,26 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogo
         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M15 19l-7-7 7-7" /></svg>
       </button>
 
-      <div className={`p-6 flex items-center gap-3 overflow-hidden ${isCollapsed ? 'justify-center px-4' : ''}`}>
-        <div className="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center text-white shadow-lg shrink-0 ring-4 ring-amber-500/10 transition-transform hover:scale-110">
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+      <div className={`p-6 flex items-center gap-3 overflow-hidden relative ${isCollapsed ? 'justify-center px-4' : ''} border-b ${isDarkMode ? 'border-blue-900/30' : 'border-slate-100'}`}>
+        {/* Background Collage Image */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <img 
+            src={maritimeBg} 
+            alt="NEXIS Maritime Seafarer Collage Menu Header" 
+            className="w-full h-full object-cover opacity-20 filter contrast-[1.05] brightness-[0.8] transition-transform duration-700 hover:scale-105"
+            referrerPolicy="no-referrer"
+          />
+          <div className={`absolute inset-0 bg-gradient-to-t ${isDarkMode ? 'from-[#111d2b] via-[#111d2b]/85 to-transparent' : 'from-white via-white/85 to-transparent'}`}></div>
         </div>
-        {!isCollapsed && (
-          <h1 className={`text-xl font-black tracking-tighter uppercase italic transition-all duration-300 ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>NEXIS: MarineCare+</h1>
-        )}
+
+        <div className={`relative z-10 flex items-center gap-3 w-full ${isCollapsed ? 'justify-center' : 'justify-start'}`}>
+          <div className="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center text-white shadow-lg shrink-0 ring-4 ring-amber-500/10 transition-transform hover:scale-110">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          </div>
+          {!isCollapsed && (
+            <h1 className={`text-xl font-black tracking-tighter uppercase italic transition-all duration-300 ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>NEXIS: MarineCare+</h1>
+          )}
+        </div>
       </div>
 
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto custom-scrollbar">

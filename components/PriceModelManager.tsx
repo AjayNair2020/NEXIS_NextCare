@@ -87,8 +87,8 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
   const [selectedRole, setSelectedRole] = useState<Role>('PATIENT');
   const [localRaci, setLocalRaci] = useState<DynamicRACI>({ ...(raciConfig || INITIAL_RACI) });
   const [customOverrides, setCustomOverrides] = useState<string[]>([]);
-  const [showUpiGateway, setShowUpiGateway] = useState(false);
-  const [selectedGatewayOption, setSelectedGatewayOption] = useState<'upi' | 'stripe_card' | 'paypal' | 'direct_card'>('stripe_card');
+  const [showPaymentGateway, setShowPaymentGateway] = useState(false);
+  const [selectedGateway, setSelectedGateway] = useState<'stripe_card' | 'paypal' | 'rupay' | 'razorpay' | 'paytm' | 'upi_qr' | 'direct_card'>('upi_qr');
 
   const tiers = [
     {
@@ -188,7 +188,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
   const handleInitializeEnrollment = (tier: any) => {
     setEnrollmentTarget(tier);
     setStep('raci');
-    setShowUpiGateway(false);
+    setShowPaymentGateway(false);
     setCustomOverrides([]);
     
     // Choose appropriate default role level based on tier
@@ -719,14 +719,14 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
 
               {step === 'payment' && (
                 <div className="space-y-6 animate-in slide-in-from-bottom-4 duration-500">
-                  {showUpiGateway ? (
+                  {showPaymentGateway ? (
                     <div className="border border-slate-100 dark:border-slate-800 rounded-[2.5rem] overflow-hidden p-6 bg-slate-50 dark:bg-slate-900/40">
                       <UniversalPaymentGateway
                         amountUsd={getCalculatedPrice()}
                         planName={enrollmentTarget.name}
+                        initialGateway={selectedGateway}
                         onSuccess={handlePaymentSuccess}
-                        onCancel={() => setShowUpiGateway(false)}
-                        initialMethod={selectedGatewayOption}
+                        onCancel={() => setShowPaymentGateway(false)}
                       />
                     </div>
                   ) : (
@@ -744,31 +744,29 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
 
                       <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-widest text-center">Secure Payment Gateway Options</h4>
                       
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                          {[
-                           { id: 'upi', icon: <div className="text-amber-500 font-black text-sm uppercase tracking-tighter">BHIM UPI</div>, label: 'UPI / India Market', method: 'upi' },
-                           { id: 'stripe', icon: <StripeLogo />, label: 'Stripe API Secure', method: 'stripe_card' },
-                           { id: 'paypal', icon: <PaypalLogo />, label: 'PayPal Checkout', method: 'paypal' },
-                           { id: 'card', icon: <div className="flex items-center gap-1 text-slate-400 font-bold text-xs"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg> Card</div>, label: 'Credit/Debit Card', method: 'direct_card' },
+                           { id: 'upi_qr', icon: <div className="text-amber-500 font-black text-sm uppercase tracking-tighter">BHIM UPI QR</div>, label: 'UPI / India QR' },
+                           { id: 'stripe_card', icon: <StripeLogo />, label: 'Stripe API Secure' },
+                           { id: 'paypal', icon: <PaypalLogo />, label: 'PayPal Checkout' },
+                           { id: 'rupay', icon: <div className="text-orange-500 font-bold text-xs italic">RuPay Card</div>, label: 'RuPay Sovereign' },
+                           { id: 'razorpay', icon: <div className="text-blue-400 font-black text-xs italic">Razorpay</div>, label: 'Razorpay UPI/Net' },
+                           { id: 'paytm', icon: <div className="text-cyan-400 font-black text-xs">Paytm</div>, label: 'PayTM Wallet' },
+                           { id: 'direct_card', icon: <div className="flex items-center gap-1 text-slate-400 font-bold text-xs"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg> Card</div>, label: 'Credit/Debit Card' },
                          ].map(gate => (
                            <button 
                             key={gate.id}
                             type="button"
                             onClick={() => {
-                              setSelectedGatewayOption(gate.method as any);
-                              setShowUpiGateway(true);
+                              setSelectedGateway(gate.id as any);
+                              setShowPaymentGateway(true);
                             }}
-                            className="flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 rounded-3xl hover:border-amber-500 hover:shadow-xl transition-all group relative overflow-hidden"
+                            className="flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 rounded-3xl hover:border-amber-500 hover:shadow-xl transition-all group"
                            >
-                             {gate.id === 'upi' && (
-                               <span className="absolute top-2 right-2 bg-amber-500/10 border border-amber-500/30 text-amber-500 text-[6px] font-black uppercase px-2 py-0.5 rounded-full animate-pulse">
-                                 Dynamic QR Code
-                               </span>
-                             )}
                              <div className="mb-2 group-hover:scale-110 transition-transform">
                                {gate.icon}
                              </div>
-                             <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest group-hover:text-amber-500 transition-colors">{gate.label}</span>
+                             <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest group-hover:text-amber-500 transition-colors text-center">{gate.label}</span>
                            </button>
                          ))}
                       </div>

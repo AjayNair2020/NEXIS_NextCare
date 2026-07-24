@@ -34,6 +34,7 @@ export interface RACIMapping {
   agenticPlm: Role[];
   agenticAssets: Role[];
   marineCare: Role[];
+  teleMedicine: Role[];
 }
 
 export interface ProgramTask {

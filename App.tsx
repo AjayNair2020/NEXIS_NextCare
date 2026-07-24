@@ -19,6 +19,7 @@ import OrcHitaGovernance from './components/OrcHitaGovernance';
 import AgenticAiPLM from './components/AgenticAiPLM';
 import AgenticAiAssetManagement from './components/AgenticAiAssetManagement';
 import MarineCareManager from './components/MarineCareManager';
+import TeleMedicineManager from './components/TeleMedicineManager';
 import RightPanel from './components/RightPanel';
 import LandingPage from './components/LandingPage';
 import FloatingChatBot from './components/FloatingChatBot';
@@ -137,6 +138,8 @@ const App: React.FC = () => {
         return <TaxonomyExplorer />;
       case 'marineCare':
         return <MarineCareManager />;
+      case 'teleMedicine':
+        return <TeleMedicineManager />;
       case 'priceModel':
         return (
           <PriceModelManager 
@@ -285,6 +288,7 @@ const App: React.FC = () => {
                       switch (activeTab) {
                         case 'dashboard': return 'Clinical Command';
                         case 'marineCare': return 'MarineCARE';
+                        case 'teleMedicine': return 'TeleMedicine';
                         case 'assistant': return 'AI Assistant';
                         case 'operations': return 'Operations';
                         case 'planning': return 'Planning';
@@ -310,6 +314,7 @@ const App: React.FC = () => {
                       switch (activeTab) {
                         case 'dashboard': return 'Real-time telemetry, predictive briefings, and seafarer monitoring';
                         case 'marineCare': return 'Integrated seafarer wellness program and health intelligence pipeline';
+                        case 'teleMedicine': return 'Mobile patient profiles, symptomatic analysis, wearable vitals, and medical history';
                         case 'assistant': return 'Secure medical diagnostics and automated consultation support';
                         case 'operations': return 'Global regional logistics and emergency response coordination';
                         case 'planning': return 'Roster optimizations, system lineage, and long-term forecasts';

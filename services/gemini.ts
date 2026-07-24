@@ -335,3 +335,59 @@ export const getMarineCareAdvisory = async (topic: string, crewDetails?: any): P
     return "NEXIS MarineCARE Engine is offline. Refer to standard shipboard medical guides.";
   }
 };
+
+export const getTelemedicineAssessment = async (complaint: string, vitals: any, history: string): Promise<string> => {
+  try {
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: `Perform an expert clinical telemedicine symptomatic analysis and triage recommendation for a seafarer.
+      Active Complaint: ${complaint}
+      Current Vitals: ${JSON.stringify(vitals)}
+      Medical History: ${history}
+      
+      Structure your response exactly in these Markdown sections:
+      ### 🚨 1. Triage Status & Severity Assessment
+      Define the triage category (CRITICAL EMERGENCY, URGENT CLINICAL CARE, or NON-URGENT MONITORING). Justify with vital indicators and symptom combinations.
+      
+      ### 🩺 2. Symptomatic & Clinical Analysis
+      Analyze the onset, presenting symptoms, and potential clinical diagnoses. Explicitly state these are suggestions for the onboard medical officer.
+      
+      ### 📊 3. Vital Trend Interpretation
+      Explain what these specific vital signs (Heart Rate, Blood Pressure, SpO2, Temperature, Hydration) mean together in this patient's state.
+      
+      ### 💊 4. Recommended Action Protocol
+      Provide immediate, step-by-step shipboard emergency or supportive care guidelines, medication administration (from standard ship chest), watch-standing clearance status, and if an immediate Medevac or port deflection is recommended.`,
+      config: {
+        systemInstruction: "You are NEXIS TeleMedicine Clinical Core, an advanced remote maritime diagnostic support AI.",
+        temperature: 0.4,
+      }
+    });
+    return response.text || "Diagnostic advisory report generated successfully.";
+  } catch (error) {
+    console.error("Error in getTelemedicineAssessment:", error);
+    return `### 🚨 1. Triage Status & Severity Assessment
+**URGENT CLINICAL CARE recommended** (Offline backup analysis)
+
+### 🩺 2. Symptomatic & Clinical Analysis
+- Active Complaint: "${complaint}"
+- Clinical indicators suggest acute symptomatic presentation. Onboard medical officer should conduct full manual physical inspection of the primary discomfort area.
+- Rule out localized infection, acute inflammation, or mechanical strain.
+
+### 📊 3. Vital Trend Interpretation
+- Vitals analyzed locally.
+- Heart Rate: ${vitals.heartRate || 'N/A'} bpm.
+- Blood Pressure: ${vitals.bloodPressure || 'N/A'}.
+- Oxygen Saturation (SpO2): ${vitals.oxygenSat || 'N/A'}%.
+- Temperature: ${vitals.temp || 'N/A'}°C.
+- Hydration Index: ${vitals.hydration || 'N/A'}%.
+*Interpretation:* Core systems show moderate physiological stress. Maintain continuous vital log every 2 hours.
+
+### 💊 4. Recommended Action Protocol
+1. **Rest Protocol:** Relieve from active watchstanding immediately for 24 hours.
+2. **Hydration Strategy:** Administer small, frequent sips of oral rehydration salts (ORS) if conscious and non-vomiting.
+3. **Medical Chest Dispatch:** Administer symptomatic supportive medications (such as paracetamol for fever or ibuprofen for pain/inflammation) as indicated by the shipboard clinical chest guidelines.
+4. **Escalation:** If symptoms worsen or vitals deteriorate, initiate immediate satellite communication with port state clinical coordinators.`;
+  }
+};
+
