@@ -79,7 +79,7 @@ const RBACManager: React.FC<RBACManagerProps> = ({ raciConfig, onUpdateRACI, isD
         </p>
       </header>
 
-      <div className={`rounded-[2.5rem] shadow-2xl border overflow-hidden transition-all ${isDark ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
+      <div className={`rounded-none shadow-2xl border overflow-hidden transition-all ${isDark ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -90,7 +90,7 @@ const RBACManager: React.FC<RBACManagerProps> = ({ raciConfig, onUpdateRACI, isD
                     <p className={`text-[10px] font-black uppercase tracking-widest leading-none mb-3 transition-colors ${isDark ? 'text-blue-300' : 'text-slate-600'}`}>{role.replace('_', ' ')}</p>
                     <button 
                       onClick={() => toggleAllForRole(role)}
-                      className={`text-[9px] font-black uppercase tracking-tighter px-2 py-1 rounded border transition-all ${isDark ? 'text-blue-400 border-blue-800 hover:text-white hover:bg-blue-800' : 'text-slate-400 border-slate-200 hover:bg-slate-100'}`}
+                      className={`text-[9px] font-black uppercase tracking-tighter px-2 py-1 rounded-none border transition-all ${isDark ? 'text-blue-400 border-blue-800 hover:text-white hover:bg-blue-800' : 'text-slate-400 border-slate-200 hover:bg-slate-100'}`}
                     >
                       Master Toggle
                     </button>
@@ -137,7 +137,7 @@ const RBACManager: React.FC<RBACManagerProps> = ({ raciConfig, onUpdateRACI, isD
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className={`rounded-[2.5rem] p-10 text-white relative overflow-hidden group shadow-2xl transition-all ${isDark ? 'bg-[#111d2b] border border-blue-800' : 'bg-slate-900'}`}>
+        <div className={`rounded-none p-10 text-white relative overflow-hidden group shadow-2xl transition-all ${isDark ? 'bg-[#111d2b] border border-blue-800' : 'bg-slate-900'}`}>
           <div className="absolute -right-8 -bottom-8 w-32 h-32 bg-amber-500/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
           <h4 className="text-xs font-black uppercase tracking-widest text-amber-400 mb-6 flex items-center gap-3">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944" /></svg>
@@ -148,7 +148,7 @@ const RBACManager: React.FC<RBACManagerProps> = ({ raciConfig, onUpdateRACI, isD
             active sessions if the module is currently being viewed by a restricted credential level.
           </p>
         </div>
-        <div className={`rounded-[2.5rem] p-10 transition-all border ${isDark ? 'bg-[#23324a] border-blue-800 text-blue-50' : 'bg-emerald-50 border-emerald-100 text-emerald-800'}`}>
+        <div className={`rounded-none p-10 transition-all border ${isDark ? 'bg-[#23324a] border-blue-800 text-blue-50' : 'bg-emerald-50 border-emerald-100 text-emerald-800'}`}>
           <h4 className={`text-xs font-black uppercase tracking-widest mb-6 flex items-center gap-3 ${isDark ? 'text-amber-500' : 'text-emerald-800'}`}>
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
             Live Security Propagation

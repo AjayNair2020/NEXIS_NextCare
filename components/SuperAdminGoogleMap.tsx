@@ -369,7 +369,7 @@ const SuperAdminGoogleMap: React.FC<SuperAdminGoogleMapProps> = ({
   if (compact) {
     return (
       <section
-        className={`p-4 rounded-[2rem] border transition-all duration-300 ${
+        className={`p-4 rounded-none border transition-all duration-300 ${
           isDarkMode
             ? 'bg-[#23324a] border-blue-800 shadow-lg'
             : 'bg-slate-50 border-slate-100 shadow-sm'
@@ -389,7 +389,7 @@ const SuperAdminGoogleMap: React.FC<SuperAdminGoogleMapProps> = ({
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className={`px-2 py-1 rounded-lg text-[9px] font-black uppercase border transition-colors ${
+            className={`px-2 py-1 rounded-none text-[9px] font-black uppercase border transition-colors ${
               isDarkMode
                 ? 'border-blue-700 text-blue-200 hover:bg-blue-900/40'
                 : 'border-slate-200 text-slate-600 hover:bg-white'
@@ -400,7 +400,7 @@ const SuperAdminGoogleMap: React.FC<SuperAdminGoogleMapProps> = ({
         </div>
 
         {isExpanded && (
-          <div className="w-full h-[190px] rounded-2xl overflow-hidden border border-slate-200/30 relative">
+          <div className="w-full h-[190px] rounded-none overflow-hidden border border-slate-200/30 relative">
             {!validKey ? (
               <MapsKeyMissingSplash compact title="Google Maps Key Missing" />
             ) : (
@@ -444,7 +444,7 @@ const SuperAdminGoogleMap: React.FC<SuperAdminGoogleMapProps> = ({
 
   return (
     <section
-      className={`mt-8 rounded-[2.5rem] border overflow-hidden transition-all duration-500 ${
+      className={`mt-8 rounded-none border overflow-hidden transition-all duration-500 ${
         isDarkMode
           ? 'bg-[#1e2a3f] border-blue-800 shadow-[0_20px_50px_rgba(0,0,0,0.25)]'
           : 'bg-white border-slate-100 shadow-sm'
@@ -457,7 +457,7 @@ const SuperAdminGoogleMap: React.FC<SuperAdminGoogleMapProps> = ({
       >
         <div className="flex items-center gap-3.5">
           <div
-            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+            className={`w-10 h-10 rounded-none flex items-center justify-center shrink-0 ${
               isDarkMode
                 ? 'bg-blue-500/20 text-blue-400 border border-blue-500/20'
                 : 'bg-blue-50 text-blue-600'
@@ -478,7 +478,7 @@ const SuperAdminGoogleMap: React.FC<SuperAdminGoogleMapProps> = ({
               <h3 className={`text-base font-black ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>
                 {preset.title}
               </h3>
-              <span className="px-2.5 py-0.5 rounded-lg text-[9px] font-black uppercase tracking-widest bg-amber-500/15 text-amber-500 border border-amber-500/25">
+              <span className="px-2.5 py-0.5 rounded-none text-[9px] font-black uppercase tracking-widest bg-amber-500/15 text-amber-500 border border-amber-500/25">
                 {isSuperAdmin ? 'Super Admin Google Maps' : 'Super Admin Account'}: {SUPER_ADMIN_EMAIL}
               </span>
             </div>
@@ -494,7 +494,7 @@ const SuperAdminGoogleMap: React.FC<SuperAdminGoogleMapProps> = ({
               key={t}
               type="button"
               onClick={() => setMapType(t)}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider border transition-all ${
+              className={`px-3 py-1.5 rounded-none text-[10px] font-black uppercase tracking-wider border transition-all ${
                 mapType === t
                   ? 'bg-blue-600 text-white border-blue-600'
                   : isDarkMode
@@ -508,7 +508,7 @@ const SuperAdminGoogleMap: React.FC<SuperAdminGoogleMapProps> = ({
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider border transition-all ${
+            className={`px-3 py-1.5 rounded-none text-[10px] font-black uppercase tracking-wider border transition-all ${
               isDarkMode
                 ? 'border-blue-700 text-blue-200 hover:bg-blue-900/40'
                 : 'border-slate-200 text-slate-600 hover:bg-slate-100'
@@ -521,7 +521,7 @@ const SuperAdminGoogleMap: React.FC<SuperAdminGoogleMapProps> = ({
 
       {isExpanded && (
         <div className="p-5">
-          <div className="w-full h-[340px] rounded-2xl overflow-hidden border border-slate-200/40 relative">
+          <div className="w-full h-[340px] rounded-none overflow-hidden border border-slate-200/40 relative">
             {!validKey ? (
               <MapsKeyMissingSplash />
             ) : (

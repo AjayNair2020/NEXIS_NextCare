@@ -256,7 +256,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
             required
             value={fullName}
             onChange={e => setFullName(e.target.value)}
-            className="w-full bg-[#F8FAFC] border border-slate-200 rounded-2xl px-6 py-4 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#FF9933]/20 focus:border-[#FF9933]/50 transition-all outline-none"
+            className="w-full bg-[#F8FAFC] border border-slate-200 rounded-none px-6 py-4 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#FF9933]/20 focus:border-[#FF9933]/50 transition-all outline-none"
           />
           <input 
             type="email" 
@@ -264,14 +264,14 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
             required
             value={email}
             onChange={e => setEmail(e.target.value)}
-            className="w-full bg-[#F8FAFC] border border-slate-200 rounded-2xl px-6 py-4 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#FF9933]/20 focus:border-[#FF9933]/50 transition-all outline-none"
+            className="w-full bg-[#F8FAFC] border border-slate-200 rounded-none px-6 py-4 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#FF9933]/20 focus:border-[#FF9933]/50 transition-all outline-none"
           />
           <button 
             onClick={() => {
               handleSelectTier('foundation');
               setRegistrationStep('tiers');
             }}
-            className="w-full py-5 font-black uppercase tracking-[0.3em] rounded-2xl bg-[#FF9933] text-white hover:bg-[#E68A2E] shadow-xl transition-all"
+            className="w-full py-5 font-black uppercase tracking-[0.3em] rounded-none bg-[#FF9933] text-white hover:bg-[#E68A2E] shadow-xl transition-all"
           >
             Configure Access Plan
           </button>
@@ -291,7 +291,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                 <button 
                   key={tier.id}
                   onClick={() => handleSelectTier(tier.id)}
-                  className={`relative p-6 rounded-3xl text-left transition-all group border ${
+                  className={`relative p-6 rounded-none text-left transition-all group border ${
                     isSelected 
                       ? 'bg-slate-900 text-white border-[#FF9933] shadow-[0_15px_40px_rgba(255,153,51,0.15)] scale-[1.01]' 
                       : 'bg-white text-slate-800 border-slate-100 hover:border-slate-300 hover:shadow-lg'
@@ -299,7 +299,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                 >
                   <div className="flex justify-between items-start mb-4">
                     <div>
-                      <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${
+                      <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-none ${
                         isSelected ? 'bg-[#FF9933] text-white' : 'bg-slate-100 text-slate-500'
                       }`}>
                         {tier.id.toUpperCase()}
@@ -325,7 +325,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </div>
 
           {/* Section B: Role Selector */}
-          <div className="p-6 bg-slate-50 border border-slate-100 rounded-3xl">
+          <div className="p-6 bg-slate-50 border border-slate-100 rounded-none">
             <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-3">Requested Identity Role Level</h4>
             <p className="text-[11px] text-slate-500 mb-4">Sovereign roles dictate standard workflow priorities. Overrides route to respective authorities.</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -333,7 +333,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                 <button
                   key={role}
                   onClick={() => handleRoleChange(role)}
-                  className={`py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all border ${
+                  className={`py-3 px-4 rounded-none text-xs font-black uppercase tracking-wider transition-all border ${
                     selectedRole === role 
                       ? 'bg-[#FF9933] text-white border-transparent shadow-md' 
                       : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
@@ -346,21 +346,21 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </div>
 
           {/* Section C: Dynamic Access Control Matrix */}
-          <div className="p-6 bg-white border border-slate-100 rounded-[2rem]">
+          <div className="p-6 bg-white border border-slate-100 rounded-none">
             <div className="flex flex-col md:flex-row justify-between md:items-center mb-6 gap-2">
               <div>
                 <h4 className="text-sm font-black uppercase text-slate-900 tracking-wider">RACI Permission Matrix customization</h4>
                 <p className="text-[11px] text-slate-500">Configure custom menu groups & tools access. Green ticks map instant deployment; orange flags route for approvals.</p>
               </div>
               <div className="flex gap-2">
-                <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-lg flex items-center gap-1.5">
+                <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-none flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></span>
                   {customOverrides.length} Custom Overrides
                 </span>
               </div>
             </div>
 
-            <div className="overflow-x-auto max-h-[350px] custom-scrollbar border border-slate-100 rounded-2xl">
+            <div className="overflow-x-auto max-h-[350px] custom-scrollbar border border-slate-100 rounded-none">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-100 text-slate-400 font-bold uppercase tracking-wider">
@@ -386,7 +386,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                         <td className="p-4 font-semibold text-[10px] uppercase text-slate-500">{mod.category}</td>
                         <td className="p-4 text-center">
                           {isGranted ? (
-                            <span className={`inline-block px-2.5 py-0.5 rounded text-[10px] font-black ${getRaciBadgeColor(raciLabel)}`}>
+                            <span className={`inline-block px-2.5 py-0.5 rounded-none text-[10px] font-black ${getRaciBadgeColor(raciLabel)}`}>
                               {raciLabel}
                             </span>
                           ) : (
@@ -396,7 +396,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                         <td className="p-4 text-center">
                           <button
                             onClick={() => toggleModuleAccess(mod.id)}
-                            className={`p-2 rounded-xl transition-all ${
+                            className={`p-2 rounded-none transition-all ${
                               isGranted 
                                 ? 'bg-emerald-500 text-white shadow-sm' 
                                 : 'bg-slate-100 text-slate-300 hover:bg-slate-200'
@@ -435,13 +435,13 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </div>
 
           {/* Section D: Approval Chain Map & Surcharges */}
-          <div className="p-8 bg-slate-950 text-white rounded-[2rem] border border-blue-900/30 relative overflow-hidden">
+          <div className="p-8 bg-slate-950 text-white rounded-none border border-blue-900/30 relative overflow-hidden">
             <div className="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
             
             <h4 className="text-[10px] font-black uppercase text-blue-400 tracking-widest mb-6">RACI access Approval Routing Chain</h4>
             <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-8 border-b border-blue-900/20 pb-8">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-slate-900 border border-white/5 flex items-center justify-center text-white font-black text-xs shadow-md">1</div>
+                <div className="w-12 h-12 rounded-none bg-slate-900 border border-white/5 flex items-center justify-center text-white font-black text-xs shadow-md">1</div>
                 <div>
                   <div className="text-xs font-black uppercase text-slate-400 tracking-wider">Transaction</div>
                   <div className="text-sm font-bold text-white">Payment Settled</div>
@@ -449,7 +449,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
               </div>
               <div className="hidden md:block text-slate-600 font-black">➔</div>
               <div className="flex items-center gap-4">
-                <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center font-black text-xs shadow-md transition-colors ${
+                <div className={`w-12 h-12 rounded-none border flex items-center justify-center font-black text-xs shadow-md transition-colors ${
                   customOverrides.length > 0 ? 'bg-amber-500/10 border-amber-500/40 text-amber-400' : 'bg-emerald-500/10 border-emerald-500/40 text-emerald-400'
                 }`}>2</div>
                 <div>
@@ -461,7 +461,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
               </div>
               <div className="hidden md:block text-slate-600 font-black">➔</div>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-slate-900 border border-white/5 flex items-center justify-center text-white font-black text-xs shadow-md">3</div>
+                <div className="w-12 h-12 rounded-none bg-slate-900 border border-white/5 flex items-center justify-center text-white font-black text-xs shadow-md">3</div>
                 <div>
                   <div className="text-xs font-black uppercase text-slate-400 tracking-wider">Sovereign Sync</div>
                   <div className="text-sm font-bold text-white">Provisioned Access</div>
@@ -487,13 +487,13 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
               <div className="flex gap-4 w-full md:w-auto">
                 <button 
                   onClick={() => setRegistrationStep('details')} 
-                  className="px-8 py-4 border border-blue-900/30 hover:border-blue-700 rounded-2xl text-xs font-black uppercase tracking-widest text-slate-300 transition-colors shrink-0"
+                  className="px-8 py-4 border border-blue-900/30 hover:border-blue-700 rounded-none text-xs font-black uppercase tracking-widest text-slate-300 transition-colors shrink-0"
                 >
                   Edit Identity
                 </button>
                 <button 
                   onClick={() => setRegistrationStep('payment')} 
-                  className="flex-1 md:flex-none px-12 py-4 bg-[#FF9933] hover:bg-[#E68A2E] rounded-2xl text-xs font-black uppercase tracking-widest text-white shadow-xl shadow-amber-950/20 transition-all flex items-center justify-center gap-3 group"
+                  className="flex-1 md:flex-none px-12 py-4 bg-[#FF9933] hover:bg-[#E68A2E] rounded-none text-xs font-black uppercase tracking-widest text-white shadow-xl shadow-amber-950/20 transition-all flex items-center justify-center gap-3 group"
                 >
                   <span>Authorize & Pay</span>
                   <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -527,7 +527,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
 
       return (
         <div className="space-y-6 animate-in slide-in-from-right duration-500 max-w-xl mx-auto">
-          <div className="bg-emerald-950/40 border border-emerald-900/30 p-5 rounded-3xl flex items-center justify-between">
+          <div className="bg-emerald-950/40 border border-emerald-900/30 p-5 rounded-none flex items-center justify-between">
              <div className="flex items-center gap-3">
                <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
                <div>
@@ -556,7 +556,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                   setSelectedGateway(gate.id as any);
                   setShowUpiGateway(true);
                 }}
-                className={`flex flex-col items-center justify-center p-6 bg-slate-950/40 border border-blue-900/20 rounded-3xl hover:border-[#FF9933] hover:shadow-xl transition-all group`}
+                className={`flex flex-col items-center justify-center p-6 bg-slate-950/40 border border-blue-900/20 rounded-none hover:border-[#FF9933] hover:shadow-xl transition-all group`}
                >
                  <div className="mb-2 group-hover:scale-110 transition-transform">
                    {gate.icon}
@@ -567,7 +567,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </div>
 
           <div className="flex gap-4 mt-8">
-            <button onClick={() => setRegistrationStep('tiers')} className="w-full py-4 border border-blue-900/20 hover:border-blue-700 text-slate-300 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-colors text-center">Change Custom Permissions</button>
+            <button onClick={() => setRegistrationStep('tiers')} className="w-full py-4 border border-blue-900/20 hover:border-blue-700 text-slate-300 rounded-none text-[10px] font-black uppercase tracking-widest transition-colors text-center">Change Custom Permissions</button>
           </div>
         </div>
       );
@@ -580,7 +580,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
             <button 
               type="button"
               onClick={() => handleSocialAuth('Microsoft')}
-              className="w-full py-5 bg-[#F8FAFC] border border-slate-200 text-slate-900 font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-slate-50 transition-all shadow-sm flex items-center justify-center gap-4 group"
+              className="w-full py-5 bg-[#F8FAFC] border border-slate-200 text-slate-900 font-black uppercase tracking-[0.2em] rounded-none hover:bg-slate-50 transition-all shadow-sm flex items-center justify-center gap-4 group"
             >
               <MicrosoftLogo />
               AD SSO Pipeline
@@ -598,7 +598,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                   raciConfig
                 )
               }
-              className="w-full py-3.5 px-4 bg-slate-900 text-amber-400 border border-amber-500/30 rounded-2xl hover:bg-slate-800 transition-all shadow-md flex items-center justify-between text-left"
+              className="w-full py-3.5 px-4 bg-slate-900 text-amber-400 border border-amber-500/30 rounded-none hover:bg-slate-800 transition-all shadow-md flex items-center justify-between text-left"
             >
               <div>
                 <p className="text-[9px] font-black uppercase tracking-widest text-amber-400">
@@ -606,7 +606,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                 </p>
                 <p className="text-xs font-bold text-white mt-0.5">{SUPER_ADMIN_EMAIL}</p>
               </div>
-              <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg bg-amber-500 text-white">
+              <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-none bg-amber-500 text-white">
                 Sign In
               </span>
             </button>
@@ -621,7 +621,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
               <button 
                 key={soc.id}
                 onClick={() => handleSocialAuth(soc.id as any)}
-                className="flex flex-col items-center justify-center p-5 bg-[#F8FAFC] border border-slate-200 rounded-[2rem] hover:bg-white hover:border-[#FF9933] hover:shadow-lg transition-all group"
+                className="flex flex-col items-center justify-center p-5 bg-[#F8FAFC] border border-slate-200 rounded-none hover:bg-white hover:border-[#FF9933] hover:shadow-lg transition-all group"
               >
                 <div className="group-hover:scale-110 transition-transform mb-2">
                   {soc.component}
@@ -647,7 +647,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
             required
             value={email}
             onChange={e => setEmail(e.target.value)}
-            className="w-full bg-[#F8FAFC] border border-slate-200 rounded-2xl px-6 py-4 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#FF9933]/20 focus:border-[#FF9933]/50 transition-all outline-none"
+            className="w-full bg-[#F8FAFC] border border-slate-200 rounded-none px-6 py-4 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#FF9933]/20 focus:border-[#FF9933]/50 transition-all outline-none"
           />
           <input 
             type="password" 
@@ -655,9 +655,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
             required
             value={password}
             onChange={e => setPassword(e.target.value)}
-            className="w-full bg-[#F8FAFC] border border-slate-200 rounded-2xl px-6 py-4 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#FF9933]/20 focus:border-[#FF9933]/50 transition-all outline-none"
+            className="w-full bg-[#F8FAFC] border border-slate-200 rounded-none px-6 py-4 text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#FF9933]/20 focus:border-[#FF9933]/50 transition-all outline-none"
           />
-          <button type="submit" className={`w-full py-5 font-black uppercase tracking-[0.3em] rounded-2xl transition-all shadow-xl group relative overflow-hidden ${loginMode === 'staff' ? 'bg-[#FF9933] text-white hover:bg-[#E68A2E]' : 'bg-slate-900 text-white hover:bg-slate-800'}`}>
+          <button type="submit" className={`w-full py-5 font-black uppercase tracking-[0.3em] rounded-none transition-all shadow-xl group relative overflow-hidden ${loginMode === 'staff' ? 'bg-[#FF9933] text-white hover:bg-[#E68A2E]' : 'bg-slate-900 text-white hover:bg-slate-800'}`}>
             <span className="relative z-10">Initiate Neural Sync</span>
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
           </button>
@@ -679,7 +679,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                     setSelectedGateway('upi_qr');
                     setShowUpiGateway(true);
                   }}
-                  className="w-full p-4 bg-[#F8FAFC]/50 hover:bg-white border border-slate-100 hover:border-[#FF9933] rounded-2xl flex justify-between items-center transition-all group text-left shadow-sm"
+                  className="w-full p-4 bg-[#F8FAFC]/50 hover:bg-white border border-slate-100 hover:border-[#FF9933] rounded-none flex justify-between items-center transition-all group text-left shadow-sm"
                 >
                   <div>
                     <div className="flex items-center gap-1.5">
@@ -723,7 +723,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
       {/* Navigation */}
       <nav className="relative z-10 px-8 py-6 flex justify-between items-center max-w-7xl mx-auto w-full">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#FF9933] rounded-xl flex items-center justify-center text-white shadow-lg shadow-[#FF9933]/20">
+          <div className="w-10 h-10 bg-[#FF9933] rounded-none flex items-center justify-center text-white shadow-lg shadow-[#FF9933]/20">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
@@ -739,7 +739,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
 
       {/* Hero Content */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-8 pt-12 pb-24 max-w-7xl mx-auto text-center w-full">
-        <div className="inline-block px-5 py-2 rounded-full bg-slate-950/60 border border-[#FF9933]/30 text-[#FF9933] text-[10px] font-black uppercase tracking-[0.4em] mb-8 shadow-lg backdrop-blur-md">
+        <div className="inline-block px-5 py-2 rounded-none bg-slate-950/60 border border-[#FF9933]/30 text-[#FF9933] text-[10px] font-black uppercase tracking-[0.4em] mb-8 shadow-lg backdrop-blur-md">
           Global Maritime Seafarer HealthCare Network
         </div>
         <h2 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.85] mb-6 text-white">
@@ -751,16 +751,16 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
         </p>
         
         {/* Auth Toggle */}
-        <div className="flex bg-slate-950/40 p-1.5 rounded-2xl border border-blue-900/30 backdrop-blur-2xl mb-12 shadow-xl">
+        <div className="flex bg-slate-950/40 p-1.5 rounded-none border border-blue-900/30 backdrop-blur-2xl mb-12 shadow-xl">
           <button 
             onClick={() => { setLoginMode('patient'); setRegistrationStep('login'); }}
-            className={`px-10 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300 ${loginMode === 'patient' && registrationStep === 'login' ? 'bg-white text-slate-900 shadow-md border border-slate-100' : 'text-slate-400 hover:text-white'}`}
+            className={`px-10 py-3.5 rounded-none text-xs font-black uppercase tracking-widest transition-all duration-300 ${loginMode === 'patient' && registrationStep === 'login' ? 'bg-white text-slate-900 shadow-md border border-slate-100' : 'text-slate-400 hover:text-white'}`}
           >
             Patient Portal
           </button>
           <button 
             onClick={() => { setLoginMode('staff'); setRegistrationStep('login'); }}
-            className={`px-10 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300 ${loginMode === 'staff' ? 'bg-[#FF9933] text-white shadow-[0_10px_25px_rgba(255,153,51,0.3)]' : 'text-slate-400 hover:text-white'}`}
+            className={`px-10 py-3.5 rounded-none text-xs font-black uppercase tracking-widest transition-all duration-300 ${loginMode === 'staff' ? 'bg-[#FF9933] text-white shadow-[0_10px_25px_rgba(255,153,51,0.3)]' : 'text-slate-400 hover:text-white'}`}
           >
             Clinical Command
           </button>
@@ -769,7 +769,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Visual Column Left */}
           <div className={`${isWideStep ? 'hidden' : 'hidden lg:flex lg:col-span-4 flex-col gap-6'}`}>
-            <div className="group relative flex-1 rounded-[3rem] overflow-hidden border border-blue-900/30 shadow-xl transition-all hover:scale-[1.02]">
+            <div className="group relative flex-1 rounded-none overflow-hidden border border-blue-900/30 shadow-xl transition-all hover:scale-[1.02]">
               <img 
                 src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1000" 
                 alt="AI Diagnostics" 
@@ -781,7 +781,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
                 <h4 className="text-xl font-bold text-white leading-tight">AI-Powered <br />Symptom Mapping</h4>
               </div>
             </div>
-            <div className="h-48 rounded-[2.5rem] bg-[#FF9933] p-8 text-left relative overflow-hidden group shadow-xl transition-all hover:scale-[1.02]">
+            <div className="h-48 rounded-none bg-[#FF9933] p-8 text-left relative overflow-hidden group shadow-xl transition-all hover:scale-[1.02]">
                <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/20 rounded-full group-hover:scale-150 transition-transform duration-700"></div>
                <p className="text-white/80 text-[10px] font-black uppercase tracking-widest mb-2">Regional Connectivity</p>
                <h4 className="text-xl font-black text-white italic leading-tight">98.4% Network <br />Uptime Active</h4>
@@ -789,7 +789,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </div>
 
           {/* Center Form Column */}
-          <div className={`${isWideStep ? 'lg:col-span-12 w-full max-w-6xl mx-auto p-12' : 'lg:col-span-4 p-10'} rounded-[3.5rem] border transition-all duration-700 text-left backdrop-blur-3xl shadow-2xl ${loginMode === 'staff' ? 'bg-white/95 border-[#FF9933]/30' : 'bg-white/90 border-[#FF9933]/20'}`}>
+          <div className={`${isWideStep ? 'lg:col-span-12 w-full max-w-6xl mx-auto p-12' : 'lg:col-span-4 p-10'} rounded-none border transition-all duration-700 text-left backdrop-blur-3xl shadow-2xl ${loginMode === 'staff' ? 'bg-white/95 border-[#FF9933]/30' : 'bg-white/90 border-[#FF9933]/20'}`}>
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-xl font-black uppercase tracking-widest italic text-slate-900">
                 {registrationStep === 'payment' ? 'Authorize Sync' : registrationStep === 'tiers' ? 'Configure Tier & RBAC Access' : registrationStep === 'details' ? 'Enroll' : loginMode === 'staff' ? 'IAM Gateway' : 'Sync Bio-ID'}
@@ -812,7 +812,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
 
           {/* Visual Column Right */}
           <div className={`${isWideStep ? 'hidden' : 'hidden lg:flex lg:col-span-4 flex-col gap-6'}`}>
-            <div className="group relative h-64 rounded-[3rem] overflow-hidden border border-blue-900/30 shadow-xl transition-all hover:scale-[1.02]">
+            <div className="group relative h-64 rounded-none overflow-hidden border border-blue-900/30 shadow-xl transition-all hover:scale-[1.02]">
               <img 
                 src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&q=80&w=1000" 
                 alt="Medical Tech" 
@@ -820,14 +820,14 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
               />
               <div className="absolute inset-0 bg-slate-950/40"></div>
               <div className="absolute top-8 right-8 text-right">
-                <div className="w-12 h-12 bg-[#FF9933]/10 backdrop-blur-xl rounded-2xl flex items-center justify-center text-[#FF9933] mb-4 ml-auto border border-[#FF9933]/20">
+                <div className="w-12 h-12 bg-[#FF9933]/10 backdrop-blur-xl rounded-none flex items-center justify-center text-[#FF9933] mb-4 ml-auto border border-[#FF9933]/20">
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944" /></svg>
                 </div>
                 <p className="text-white text-xs font-bold uppercase tracking-widest">NIST Compliant</p>
               </div>
             </div>
 
-            <div className="flex-1 group relative rounded-[3rem] overflow-hidden border border-blue-900/30 shadow-xl transition-all hover:scale-[1.02]">
+            <div className="flex-1 group relative rounded-none overflow-hidden border border-blue-900/30 shadow-xl transition-all hover:scale-[1.02]">
               <img 
                 src="https://images.unsplash.com/photo-1586773860418-d374a55ae417?auto=format&fit=crop&q=80&w=1000" 
                 alt="Health Monitoring" 

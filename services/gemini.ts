@@ -1,9 +1,18 @@
 
-import { GoogleGenAI, Type, GenerateContentResponse } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
+
+export function getGeminiApiKey(): string {
+  const key =
+    (import.meta as any).env?.VITE_GEMINI_API_KEY ||
+    (typeof process !== 'undefined' ? process.env?.API_KEY || process.env?.GEMINI_API_KEY : '') ||
+    (globalThis as any).GEMINI_API_KEY ||
+    '';
+  return typeof key === 'string' ? key.trim() : '';
+}
 
 export const generateMedicalIllustration = async (prompt: string) => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: 'gemini-3-pro-image-preview',
       contents: {
@@ -37,7 +46,7 @@ export const generateMedicalIllustration = async (prompt: string) => {
 };
 
 export const startMedicalAnimationGeneration = async (prompt: string) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
   let operation = await ai.models.generateVideos({
     model: 'veo-3.1-fast-generate-preview',
     prompt: `A professional 3D medical animation of: ${prompt}. Cinematic lighting, smooth motion, high anatomical detail, educational style, clean background, accurate biology.`,
@@ -51,7 +60,7 @@ export const startMedicalAnimationGeneration = async (prompt: string) => {
 };
 
 export const pollVideoOperation = async (operation: any) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
   return await ai.operations.getVideosOperation({ operation: operation });
 };
 
@@ -66,7 +75,7 @@ export const getHealthAssistantResponse = async (
   file?: { data: string; mimeType: string }
 ): Promise<AssistantResponse> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const parts: any[] = [{ text: prompt }];
     if (file) {
       parts.push({
@@ -120,7 +129,7 @@ export const getHealthAssistantResponse = async (
 
 export const getDailyBriefing = async (metrics: any[], records: any[]): Promise<string> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `Generate a concise (2-3 sentences) personalized daily health briefing for a patient. 
@@ -139,7 +148,7 @@ export const getDailyBriefing = async (metrics: any[], records: any[]): Promise<
 
 export const getMedicationSafetyReview = async (meds: any[]): Promise<string> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: "gemini-3-pro-preview",
       contents: `Perform a safety and interaction review for the following medication list: ${JSON.stringify(meds)}. 
@@ -158,7 +167,7 @@ export const getMedicationSafetyReview = async (meds: any[]): Promise<string> =>
 
 export const analyzeSecurityPosture = async (events: any[], nistScores: any[]): Promise<string> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `Analyze these SIEM events: ${JSON.stringify(events)} and NIST CSF scores: ${JSON.stringify(nistScores)}. 
@@ -176,7 +185,7 @@ export const analyzeSecurityPosture = async (events: any[], nistScores: any[]): 
 
 export const optimizeClinicalNote = async (note: string): Promise<string> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `Refine and optimize this clinical note for clarity, professionalism, and medical accuracy. 
@@ -195,7 +204,7 @@ export const optimizeClinicalNote = async (note: string): Promise<string> => {
 
 export const generatePersonalizedReminder = async (appointment: any): Promise<string> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `Draft a personalized, professional, and reassuring health reminder for the following appointment: ${JSON.stringify(appointment)}.
@@ -214,7 +223,7 @@ export const generatePersonalizedReminder = async (appointment: any): Promise<st
 
 export const optimizeHealthcareOperations = async (scenario: any, systemState: any) => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: "gemini-3-pro-preview",
       contents: `Perform an Operational Optimization for: ${JSON.stringify(scenario)}. Current system state: ${JSON.stringify(systemState)}`,
@@ -243,7 +252,7 @@ export const optimizeHealthcareOperations = async (scenario: any, systemState: a
 
 export const getVehicleStatusReport = async (vehicle: any): Promise<string> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: `Provide a concise clinical and logistics status report for this medical transport unit: ${JSON.stringify(vehicle)}. 
@@ -269,7 +278,7 @@ export interface TaxonomyInsight {
 
 export const getTaxonomyConceptExplanation = async (conceptName: string): Promise<TaxonomyInsight | null> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `Provide a comprehensive clinical intelligence summary for the medical concept: "${conceptName}".`,
@@ -298,7 +307,7 @@ export const getTaxonomyConceptExplanation = async (conceptName: string): Promis
 
 export const analyzeFullSystemLineage = async (node: any, relatedNodes: any[]) => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: `Analyze the operational lineage and systemic impact for this healthcare node: ${JSON.stringify(node)}. 
@@ -317,7 +326,7 @@ export const analyzeFullSystemLineage = async (node: any, relatedNodes: any[]) =
 
 export const getMarineCareAdvisory = async (topic: string, crewDetails?: any): Promise<string> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       contents: `Provide an expert clinical and wellness recommendation for a marine crew member.
@@ -338,7 +347,7 @@ export const getMarineCareAdvisory = async (topic: string, crewDetails?: any): P
 
 export const getTelemedicineAssessment = async (complaint: string, vitals: any, history: string): Promise<string> => {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       contents: `Perform an expert clinical telemedicine symptomatic analysis and triage recommendation for a seafarer.

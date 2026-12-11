@@ -375,11 +375,11 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
   };
 
   return (
-    <div className="bg-slate-900 border border-blue-900/40 rounded-3xl overflow-hidden shadow-2xl relative max-w-xl w-full mx-auto text-white">
+    <div className="bg-slate-900 border border-blue-900/40 rounded-none overflow-hidden shadow-2xl relative max-w-xl w-full mx-auto text-white">
       {/* Brand Header */}
       <div className="bg-gradient-to-r from-blue-950 via-[#0a1b3a] to-slate-950 p-6 border-b border-blue-900/30 flex justify-between items-center">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-tr from-amber-500 to-amber-600 rounded-xl flex items-center justify-center text-white font-black shadow-lg shadow-amber-500/10">
+          <div className="w-10 h-10 bg-gradient-to-tr from-amber-500 to-amber-600 rounded-none flex items-center justify-center text-white font-black shadow-lg shadow-amber-500/10">
             <svg className="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
@@ -400,48 +400,48 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
       {/* Tabs */}
       {paymentStatus === 'idle' && (
         <div className="px-6 pt-6">
-          <div className="grid grid-cols-4 gap-1 p-1 bg-slate-950/60 rounded-2xl border border-blue-900/20 text-center mb-1">
+          <div className="grid grid-cols-4 gap-1 p-1 bg-slate-950/60 rounded-none border border-blue-900/20 text-center mb-1">
             <button
               onClick={() => { setSelectedGateway('upi_qr'); setTimeLeft(180); }}
-              className={`py-2 px-1 rounded-xl text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'upi_qr' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
+              className={`py-2 px-1 rounded-none text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'upi_qr' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
             >
               UPI QR
             </button>
             <button
               onClick={() => { setSelectedGateway('stripe_card'); setTimeLeft(300); }}
-              className={`py-2 px-1 rounded-xl text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'stripe_card' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
+              className={`py-2 px-1 rounded-none text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'stripe_card' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
             >
               Stripe
             </button>
             <button
               onClick={() => { setSelectedGateway('paypal'); setTimeLeft(300); }}
-              className={`py-2 px-1 rounded-xl text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'paypal' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
+              className={`py-2 px-1 rounded-none text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'paypal' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
             >
               PayPal
             </button>
             <button
               onClick={() => { setSelectedGateway('rupay'); setTimeLeft(300); }}
-              className={`py-2 px-1 rounded-xl text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'rupay' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
+              className={`py-2 px-1 rounded-none text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'rupay' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
             >
               RuPay Card
             </button>
           </div>
-          <div className="grid grid-cols-3 gap-1 p-1 bg-slate-950/60 rounded-2xl border border-blue-900/20 text-center mt-1">
+          <div className="grid grid-cols-3 gap-1 p-1 bg-slate-950/60 rounded-none border border-blue-900/20 text-center mt-1">
             <button
               onClick={() => { setSelectedGateway('razorpay'); setTimeLeft(300); }}
-              className={`py-2 px-1 rounded-xl text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'razorpay' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
+              className={`py-2 px-1 rounded-none text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'razorpay' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
             >
               Razorpay
             </button>
             <button
               onClick={() => { setSelectedGateway('paytm'); setTimeLeft(300); }}
-              className={`py-2 px-1 rounded-xl text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'paytm' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
+              className={`py-2 px-1 rounded-none text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'paytm' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
             >
               PayTM Wallet
             </button>
             <button
               onClick={() => { setSelectedGateway('direct_card'); setTimeLeft(300); }}
-              className={`py-2 px-1 rounded-xl text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'direct_card' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
+              className={`py-2 px-1 rounded-none text-[9px] font-black uppercase tracking-wider transition-all ${selectedGateway === 'direct_card' ? 'bg-amber-500 text-slate-950 shadow-lg font-bold' : 'text-blue-300/60 hover:text-white'}`}
             >
               Debit/Credit Card
             </button>
@@ -461,7 +461,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
               className="space-y-6"
             >
               {/* TIMER ROW */}
-              <div className="flex justify-between items-center text-[9px] font-black uppercase tracking-widest text-slate-400 bg-slate-950/40 px-4 py-2 rounded-xl">
+              <div className="flex justify-between items-center text-[9px] font-black uppercase tracking-widest text-slate-400 bg-slate-950/40 px-4 py-2 rounded-none">
                 <span>TX SESSION: <span className="text-amber-500">NEX-GW-{(230000 + Math.floor(Math.random() * 500000))}</span></span>
                 <span className="flex items-center gap-1.5 text-rose-400">
                   <span className="w-1.5 h-1.5 bg-rose-500 rounded-full animate-ping"></span>
@@ -473,13 +473,13 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
               {selectedGateway === 'upi_qr' && (
                 <div className="space-y-6">
                   {/* Internal UPI app subselector */}
-                  <div className="grid grid-cols-4 gap-2 p-1 bg-slate-950/40 rounded-xl border border-blue-900/10">
+                  <div className="grid grid-cols-4 gap-2 p-1 bg-slate-950/40 rounded-none border border-blue-900/10">
                     {['gpay', 'phonepe', 'paytm', 'bhim'].map((app) => (
                       <button
                         type="button"
                         key={app}
                         onClick={() => setUpiProvider(app as any)}
-                        className={`py-1.5 px-2 rounded-lg text-[8px] font-black uppercase tracking-wider transition-all ${upiProvider === app ? 'bg-blue-950 text-amber-400' : 'text-slate-400 hover:text-white'}`}
+                        className={`py-1.5 px-2 rounded-none text-[8px] font-black uppercase tracking-wider transition-all ${upiProvider === app ? 'bg-blue-950 text-amber-400' : 'text-slate-400 hover:text-white'}`}
                       >
                         {app === 'gpay' ? 'GPay' : app === 'phonepe' ? 'PhonePe' : app === 'paytm' ? 'Paytm' : 'BHIM'}
                       </button>
@@ -488,7 +488,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
 
                   <div className="flex flex-col items-center justify-center space-y-4 py-2">
                     {/* Dynamic QR Code Canvas with Scanning Line */}
-                    <div className="relative p-4 bg-white rounded-2xl shadow-2xl border-4 border-amber-500/20 max-w-[180px] w-full">
+                    <div className="relative p-4 bg-white rounded-none shadow-2xl border-4 border-amber-500/20 max-w-[180px] w-full">
                       {/* Laser scanning laser */}
                       <div className="absolute left-0 right-0 h-0.5 bg-amber-500 shadow-[0_0_10px_#f59e0b] animate-bounce top-4 z-10 opacity-75"></div>
                       
@@ -534,7 +534,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           <rect x="76" y="85" width="4" height="10" fill="black" />
                         </svg>
                       ) : (
-                        <div className="h-36 w-36 flex flex-col items-center justify-center bg-slate-950/20 rounded-xl space-y-2">
+                        <div className="h-36 w-36 flex flex-col items-center justify-center bg-slate-950/20 rounded-none space-y-2">
                           <div className="w-6 h-6 border-2 border-[#f59e0b] border-t-transparent rounded-full animate-spin"></div>
                           <span className="text-[8px] font-black uppercase text-slate-500 tracking-wider">Compiling QR...</span>
                         </div>
@@ -551,7 +551,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                     </div>
 
                     {/* NPCI / UPI Gateway Telemetry Log Panel */}
-                    <div className="w-full max-w-sm bg-slate-950/80 border border-blue-900/30 rounded-xl p-3 font-mono text-[8px] text-slate-400 space-y-1 text-left select-none max-h-24 overflow-y-auto">
+                    <div className="w-full max-w-sm bg-slate-950/80 border border-blue-900/30 rounded-none p-3 font-mono text-[8px] text-slate-400 space-y-1 text-left select-none max-h-24 overflow-y-auto">
                       <p className="text-[7px] text-[#f59e0b] uppercase font-black tracking-widest border-b border-blue-900/20 pb-1 mb-1">NPCI Socket Status Stream</p>
                       {telemetryLog.map((log, index) => (
                         <div key={index} className="flex gap-1.5 items-start">
@@ -563,7 +563,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
 
                     <button
                       onClick={handleSimulatedMobilePay}
-                      className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black uppercase tracking-[0.2em] rounded-2xl transition-all shadow-xl text-xs flex items-center justify-center gap-2"
+                      className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black uppercase tracking-[0.2em] rounded-none transition-all shadow-xl text-xs flex items-center justify-center gap-2"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
@@ -578,13 +578,13 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
               {selectedGateway === 'stripe_card' && (
                 <form onSubmit={(e) => handleCardPay(e, 'stripe')} className="space-y-4">
                   {/* Visual Card Component */}
-                  <div className="relative h-44 w-full bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 rounded-2xl border border-white/10 p-5 shadow-2xl overflow-hidden flex flex-col justify-between group">
+                  <div className="relative h-44 w-full bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 rounded-none border border-white/10 p-5 shadow-2xl overflow-hidden flex flex-col justify-between group">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(120,119,198,0.2),transparent)]"></div>
                     <div className="absolute -right-10 -top-10 w-32 h-32 bg-amber-500/15 rounded-full blur-2xl group-hover:bg-amber-500/25 transition-all duration-700"></div>
 
                     <div className="flex justify-between items-center z-10">
                       <div className="flex items-center gap-1">
-                        <div className="w-8 h-6 bg-amber-500/10 rounded border border-amber-500/30 flex items-center justify-center">
+                        <div className="w-8 h-6 bg-amber-500/10 rounded-none border border-amber-500/30 flex items-center justify-center">
                           <svg className="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <rect x="3" y="11" width="18" height="11" rx="2" strokeWidth={2} />
                             <path d="M7 11V7a5 5 0 0110 0v4" strokeWidth={2} />
@@ -602,7 +602,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                     </div>
 
                     <div className="z-10">
-                      <div className="w-9 h-7 bg-amber-400/20 rounded-md mb-2 border border-amber-400/30 flex items-center justify-center">
+                      <div className="w-9 h-7 bg-amber-400/20 rounded-none mb-2 border border-amber-400/30 flex items-center justify-center">
                         <div className="grid grid-cols-3 gap-0.5 w-6 h-5 opacity-80">
                           <div className="border border-amber-400/40"></div>
                           <div className="border border-amber-400/40"></div>
@@ -645,7 +645,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                         value={cardName}
                         onChange={(e) => setCardName(e.target.value)}
                         placeholder="John Doe"
-                        className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 focus:border-amber-500/50 outline-none transition-all"
+                        className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 focus:border-amber-500/50 outline-none transition-all"
                         required
                       />
                     </div>
@@ -657,7 +657,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                         value={cardNumber}
                         onChange={handleCardNumberChange}
                         placeholder="4111 2222 3333 4444"
-                        className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 focus:border-amber-500/50 outline-none transition-all font-mono"
+                        className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 focus:border-amber-500/50 outline-none transition-all font-mono"
                         required
                       />
                     </div>
@@ -670,7 +670,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           value={expiry}
                           onChange={handleExpiryChange}
                           placeholder="MM/YY"
-                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 focus:border-amber-500/50 outline-none transition-all font-mono"
+                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 focus:border-amber-500/50 outline-none transition-all font-mono"
                           required
                         />
                       </div>
@@ -681,7 +681,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           value={cvv}
                           onChange={handleCvvChange}
                           placeholder="•••"
-                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 focus:border-amber-500/50 outline-none transition-all font-mono"
+                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 focus:border-amber-500/50 outline-none transition-all font-mono"
                           required
                         />
                       </div>
@@ -690,7 +690,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
 
                   <button
                     type="submit"
-                    className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black uppercase tracking-[0.2em] rounded-2xl transition-all shadow-xl text-xs mt-4 flex items-center justify-center gap-2"
+                    className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black uppercase tracking-[0.2em] rounded-none transition-all shadow-xl text-xs mt-4 flex items-center justify-center gap-2"
                   >
                     Authorize Stripe Payment: {formatUsd(amountUsd)}
                   </button>
@@ -700,7 +700,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
               {/* PAYPAL VIEW */}
               {selectedGateway === 'paypal' && (
                 <form onSubmit={handlePaypalSubmit} className="space-y-4">
-                  <div className="bg-[#003087]/10 border border-[#003087]/30 p-4 rounded-2xl flex items-center gap-3">
+                  <div className="bg-[#003087]/10 border border-[#003087]/30 p-4 rounded-none flex items-center gap-3">
                     <svg className="w-8 h-8 text-[#0079C1]" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M20.067 6.378c.496 2.487.132 4.41-1.135 5.892-1.215 1.423-2.937 2.124-5.12 2.115l-.43-.002-.562.001-.84 5.31-.05.31-.01.07h-3.435l.01-.06.84-5.32c.045-.285.29-.49.578-.49H11.5c3.27 0 5.462-1.536 6.136-4.636.216-.99.19-1.834-.075-2.534-.23-.61-.61-.95-1.15-1.16-.27-.11-.64-.2-1.03-.24l.03-.18h3.84c.32 0 .58.21.64.52l.22 1.11z" />
                     </svg>
@@ -719,7 +719,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           value={paypalEmail}
                           onChange={(e) => setPaypalEmail(e.target.value)}
                           placeholder="your-paypal@domain.com"
-                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none"
+                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none"
                           required
                         />
                       </div>
@@ -730,20 +730,20 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           value={paypalPassword}
                           onChange={(e) => setPaypalPassword(e.target.value)}
                           placeholder="••••••••"
-                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none"
+                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none"
                           required
                         />
                       </div>
                       <button
                         type="submit"
-                        className="w-full py-4 bg-[#FFC439] hover:bg-[#ffb300] text-slate-950 font-black uppercase tracking-wider rounded-2xl text-xs transition-all shadow-lg mt-4"
+                        className="w-full py-4 bg-[#FFC439] hover:bg-[#ffb300] text-slate-950 font-black uppercase tracking-wider rounded-none text-xs transition-all shadow-lg mt-4"
                       >
                         Next: Secure Sign In
                       </button>
                     </div>
                   ) : (
                     <div className="space-y-4">
-                      <div className="p-4 bg-slate-950/80 border border-blue-900/20 rounded-2xl">
+                      <div className="p-4 bg-slate-950/80 border border-blue-900/20 rounded-none">
                         <p className="text-[9px] font-black uppercase text-slate-400 mb-1">Authorized PayPal Email</p>
                         <p className="text-xs font-bold text-blue-100 mb-4">{paypalEmail}</p>
 
@@ -755,7 +755,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
 
                       <button
                         type="submit"
-                        className="w-full py-4 bg-[#0070BA] hover:bg-[#005ea6] text-white font-black uppercase tracking-wider rounded-2xl text-xs transition-all shadow-lg"
+                        className="w-full py-4 bg-[#0070BA] hover:bg-[#005ea6] text-white font-black uppercase tracking-wider rounded-none text-xs transition-all shadow-lg"
                       >
                         Authorize & Complete Payment
                       </button>
@@ -768,7 +768,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
               {selectedGateway === 'rupay' && (
                 <form onSubmit={(e) => handleCardPay(e, 'rupay')} className="space-y-4">
                   {/* Indian themed Card */}
-                  <div className="relative h-44 w-full bg-gradient-to-br from-[#0F1E12] via-[#1C3B24] to-slate-950 rounded-2xl border border-emerald-900/30 p-5 shadow-2xl overflow-hidden flex flex-col justify-between">
+                  <div className="relative h-44 w-full bg-gradient-to-br from-[#0F1E12] via-[#1C3B24] to-slate-950 rounded-none border border-emerald-900/30 p-5 shadow-2xl overflow-hidden flex flex-col justify-between">
                     <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 via-white to-green-600"></div>
                     
                     <div className="flex justify-between items-center">
@@ -813,7 +813,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                         value={cardName}
                         onChange={(e) => setCardName(e.target.value)}
                         placeholder="e.g. Amit Kumar"
-                        className="w-full bg-slate-950/80 border border-emerald-900/30 rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/50 outline-none"
+                        className="w-full bg-slate-950/80 border border-emerald-900/30 rounded-none px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/50 outline-none"
                         required
                       />
                     </div>
@@ -824,7 +824,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                         value={cardNumber}
                         onChange={handleCardNumberChange}
                         placeholder="6070 1234 5678 9012"
-                        className="w-full bg-slate-950/80 border border-emerald-900/30 rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/50 outline-none font-mono"
+                        className="w-full bg-slate-950/80 border border-emerald-900/30 rounded-none px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/50 outline-none font-mono"
                         required
                       />
                     </div>
@@ -836,7 +836,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           value={expiry}
                           onChange={handleExpiryChange}
                           placeholder="12/29"
-                          className="w-full bg-slate-950/80 border border-emerald-900/30 rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/50 outline-none font-mono"
+                          className="w-full bg-slate-950/80 border border-emerald-900/30 rounded-none px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/50 outline-none font-mono"
                           required
                         />
                       </div>
@@ -847,7 +847,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           value={cvv}
                           onChange={handleCvvChange}
                           placeholder="•••"
-                          className="w-full bg-slate-950/80 border border-emerald-900/30 rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/50 outline-none font-mono"
+                          className="w-full bg-slate-950/80 border border-emerald-900/30 rounded-none px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-emerald-500/40 focus:border-emerald-500/50 outline-none font-mono"
                           required
                         />
                       </div>
@@ -856,7 +856,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
 
                   <button
                     type="submit"
-                    className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black uppercase tracking-[0.2em] rounded-2xl transition-all shadow-xl text-xs mt-4"
+                    className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black uppercase tracking-[0.2em] rounded-none transition-all shadow-xl text-xs mt-4"
                   >
                     Authorize NPCI RuPay Payment: {formatInr(amountInInr)}
                   </button>
@@ -866,7 +866,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
               {/* RAZORPAY SMART CHECKOUT */}
               {selectedGateway === 'razorpay' && (
                 <form onSubmit={handleRazorpaySubmit} className="space-y-4">
-                  <div className="bg-blue-600/10 border border-blue-500/30 p-4 rounded-2xl flex items-center justify-between">
+                  <div className="bg-blue-600/10 border border-blue-500/30 p-4 rounded-none flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <div className="font-black text-xs text-blue-400 italic">Razorpay</div>
                       <div>
@@ -874,17 +874,17 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                         <p className="text-[9px] text-slate-400">Direct integration for Indian local cards, netbanking, and VPA.</p>
                       </div>
                     </div>
-                    <span className="text-[7px] bg-blue-500/20 text-blue-300 font-bold px-1.5 py-0.5 rounded uppercase">Secured</span>
+                    <span className="text-[7px] bg-blue-500/20 text-blue-300 font-bold px-1.5 py-0.5 rounded-none uppercase">Secured</span>
                   </div>
 
-                  <div className="space-y-4 p-4 bg-slate-950/40 border border-blue-900/20 rounded-2xl">
-                    <div className="flex justify-between p-1 bg-slate-950/60 rounded-xl border border-blue-900/10 text-center">
+                  <div className="space-y-4 p-4 bg-slate-950/40 border border-blue-900/20 rounded-none">
+                    <div className="flex justify-between p-1 bg-slate-950/60 rounded-none border border-blue-900/10 text-center">
                       {(['card', 'netbanking', 'upi_vpa'] as any[]).map((method) => (
                         <button
                           type="button"
                           key={method}
                           onClick={() => setRazorpayMethod(method)}
-                          className={`flex-1 py-1.5 rounded-lg text-[8px] font-black uppercase tracking-wider transition-all ${razorpayMethod === method ? 'bg-blue-950 text-amber-400' : 'text-slate-400 hover:text-white'}`}
+                          className={`flex-1 py-1.5 rounded-none text-[8px] font-black uppercase tracking-wider transition-all ${razorpayMethod === method ? 'bg-blue-950 text-amber-400' : 'text-slate-400 hover:text-white'}`}
                         >
                           {method === 'card' ? 'Razor Card' : method === 'netbanking' ? 'NetBanking' : 'UPI ID'}
                         </button>
@@ -898,7 +898,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           <input
                             type="text"
                             placeholder="John Doe"
-                            className="w-full bg-slate-950 border border-blue-900/30 rounded-lg px-3 py-2 text-xs text-white"
+                            className="w-full bg-slate-950 border border-blue-900/30 rounded-none px-3 py-2 text-xs text-white"
                           />
                         </div>
                         <div>
@@ -908,7 +908,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                             value={cardNumber}
                             onChange={handleCardNumberChange}
                             placeholder="•••• •••• •••• ••••"
-                            className="w-full bg-slate-950 border border-blue-900/30 rounded-lg px-3 py-2 text-xs text-white font-mono"
+                            className="w-full bg-slate-950 border border-blue-900/30 rounded-none px-3 py-2 text-xs text-white font-mono"
                           />
                         </div>
                       </div>
@@ -920,7 +920,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                         <select
                           value={selectedBank}
                           onChange={(e) => setSelectedBank(e.target.value)}
-                          className="w-full bg-slate-950 border border-blue-900/30 rounded-lg px-3 py-2.5 text-xs text-white"
+                          className="w-full bg-slate-950 border border-blue-900/30 rounded-none px-3 py-2.5 text-xs text-white"
                         >
                           <option>HDFC Bank</option>
                           <option>ICICI Bank</option>
@@ -939,7 +939,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           value={razorpayVpa}
                           onChange={(e) => setRazorpayVpa(e.target.value)}
                           placeholder="seafarer@okaxis"
-                          className="w-full bg-slate-950 border border-blue-900/30 rounded-lg px-3 py-2.5 text-xs text-white font-mono"
+                          className="w-full bg-slate-950 border border-blue-900/30 rounded-none px-3 py-2.5 text-xs text-white font-mono"
                         />
                       </div>
                     )}
@@ -947,7 +947,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
 
                   <button
                     type="submit"
-                    className="w-full py-4 bg-[#234EAE] hover:bg-[#1D3E8C] text-white font-black uppercase tracking-[0.2em] rounded-2xl transition-all shadow-xl text-xs"
+                    className="w-full py-4 bg-[#234EAE] hover:bg-[#1D3E8C] text-white font-black uppercase tracking-[0.2em] rounded-none transition-all shadow-xl text-xs"
                   >
                     Authorize via Razorpay: {formatInr(amountInInr)}
                   </button>
@@ -957,7 +957,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
               {/* PAYTM SMART WALLET */}
               {selectedGateway === 'paytm' && (
                 <form onSubmit={handlePaytmSubmit} className="space-y-4">
-                  <div className="bg-[#002970]/10 border border-[#002970]/30 p-4 rounded-2xl flex items-center gap-3">
+                  <div className="bg-[#002970]/10 border border-[#002970]/30 p-4 rounded-none flex items-center gap-3">
                     <span className="font-black text-sm text-[#00b9f5]">Paytm</span>
                     <div>
                       <p className="text-xs font-black text-blue-100 uppercase tracking-wider">Paytm Instant Node</p>
@@ -976,14 +976,14 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                             value={paytmMobile}
                             onChange={(e) => setPaytmMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
                             placeholder="98765 43210"
-                            className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl pl-12 pr-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none font-mono font-bold"
+                            className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none pl-12 pr-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none font-mono font-bold"
                             required
                           />
                         </div>
                       </div>
                       <button
                         type="submit"
-                        className="w-full py-4 bg-[#00b9f5] hover:bg-[#0090c2] text-white font-black uppercase tracking-wider rounded-2xl text-xs transition-all shadow-lg mt-4"
+                        className="w-full py-4 bg-[#00b9f5] hover:bg-[#0090c2] text-white font-black uppercase tracking-wider rounded-none text-xs transition-all shadow-lg mt-4"
                       >
                         Send Paytm OTP Secure Pin
                       </button>
@@ -999,14 +999,14 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           value={paytmOtp}
                           onChange={(e) => setPaytmOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                           placeholder="123456"
-                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3.5 text-xs text-white text-center font-mono font-bold tracking-[0.5em]"
+                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3.5 text-xs text-white text-center font-mono font-bold tracking-[0.5em]"
                           required
                         />
                         <p className="text-[8px] text-slate-500 uppercase font-bold text-center mt-2">Mock OTP pin: 123456</p>
                       </div>
                       <button
                         type="submit"
-                        className="w-full py-4 bg-[#00b9f5] hover:bg-[#0090c2] text-white font-black uppercase tracking-wider rounded-2xl text-xs transition-all shadow-lg"
+                        className="w-full py-4 bg-[#00b9f5] hover:bg-[#0090c2] text-white font-black uppercase tracking-wider rounded-none text-xs transition-all shadow-lg"
                       >
                         Verify Paytm Credential
                       </button>
@@ -1015,7 +1015,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
 
                   {paytmStep === 'confirm' && (
                     <div className="space-y-4">
-                      <div className="p-4 bg-slate-950/80 border border-blue-900/20 rounded-2xl text-left space-y-2">
+                      <div className="p-4 bg-slate-950/80 border border-blue-900/20 rounded-none text-left space-y-2">
                         <p className="text-[8px] font-black uppercase text-slate-500">PayTM Wallet Balance Profile</p>
                         <div className="flex justify-between items-baseline">
                           <span className="text-xs font-bold text-slate-300">Available Cash:</span>
@@ -1029,7 +1029,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
 
                       <button
                         type="submit"
-                        className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black uppercase tracking-wider rounded-2xl text-xs transition-all shadow-lg"
+                        className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black uppercase tracking-wider rounded-none text-xs transition-all shadow-lg"
                       >
                         Authorize Paytm Balance Deduction
                       </button>
@@ -1041,7 +1041,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
               {/* DIRECT DEBIT / CREDIT CARD VIEW */}
               {selectedGateway === 'direct_card' && (
                 <form onSubmit={(e) => handleCardPay(e, 'direct')} className="space-y-4">
-                  <div className="bg-amber-500/10 border border-amber-500/30 p-4 rounded-2xl flex items-center gap-3">
+                  <div className="bg-amber-500/10 border border-amber-500/30 p-4 rounded-none flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
@@ -1057,7 +1057,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <label className="block text-[9px] font-black uppercase text-slate-400 tracking-wider mb-1">Card Network</label>
-                        <select className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3.5 text-xs text-white focus:ring-1 focus:ring-amber-500/40 outline-none">
+                        <select className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3.5 text-xs text-white focus:ring-1 focus:ring-amber-500/40 outline-none">
                           <option>Visa / CreditCard</option>
                           <option>MasterCard / CreditCard</option>
                           <option>RuPay / India Market</option>
@@ -1071,7 +1071,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           value={cardName}
                           onChange={(e) => setCardName(e.target.value)}
                           placeholder="e.g. MARCUS JENKINS"
-                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none"
+                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none"
                           required
                         />
                       </div>
@@ -1084,7 +1084,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                         value={cardNumber}
                         onChange={handleCardNumberChange}
                         placeholder="•••• •••• •••• ••••"
-                        className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none font-mono"
+                        className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none font-mono"
                         required
                       />
                     </div>
@@ -1097,7 +1097,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           value={expiry}
                           onChange={handleExpiryChange}
                           placeholder="12/29"
-                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none font-mono"
+                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none font-mono"
                           required
                         />
                       </div>
@@ -1108,7 +1108,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                           value={cvv}
                           onChange={handleCvvChange}
                           placeholder="•••"
-                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-xl px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none font-mono"
+                          className="w-full bg-slate-950/80 border border-blue-900/30 rounded-none px-4 py-3.5 text-xs text-white placeholder:text-slate-600 focus:ring-1 focus:ring-amber-500/40 outline-none font-mono"
                           required
                         />
                       </div>
@@ -1117,7 +1117,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
 
                   <button
                     type="submit"
-                    className="w-full py-4 bg-slate-100 hover:bg-white text-slate-950 font-black uppercase tracking-[0.2em] rounded-2xl transition-all shadow-xl text-xs mt-4"
+                    className="w-full py-4 bg-slate-100 hover:bg-white text-slate-950 font-black uppercase tracking-[0.2em] rounded-none transition-all shadow-xl text-xs mt-4"
                   >
                     Authorize Direct Card Charge
                   </button>
@@ -1146,7 +1146,7 @@ export const UniversalPaymentGateway: React.FC<UniversalPaymentGatewayProps> = (
                   </div>
 
                   {/* Receipt */}
-                  <div className="bg-slate-950/70 border border-emerald-900/30 rounded-2xl p-5 text-left space-y-2.5 font-mono text-[11px] max-w-sm mx-auto text-blue-100 shadow-inner">
+                  <div className="bg-slate-950/70 border border-emerald-900/30 rounded-none p-5 text-left space-y-2.5 font-mono text-[11px] max-w-sm mx-auto text-blue-100 shadow-inner">
                     <div className="flex justify-between border-b border-blue-900/15 pb-1.5">
                       <span className="text-slate-500">PLAN:</span>
                       <span className="font-bold text-amber-400">{planName.toUpperCase()}</span>

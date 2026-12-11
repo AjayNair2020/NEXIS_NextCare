@@ -81,13 +81,13 @@ const FloatingChatBot: React.FC<FloatingChatBotProps> = ({ isDarkMode }) => {
     <div className="fixed bottom-8 right-8 z-[1000] flex flex-col items-end gap-4 pointer-events-none">
       {/* Chat Window */}
       {isOpen && (
-        <div className={`w-80 md:w-96 h-[500px] rounded-[2.5rem] shadow-2xl border flex flex-col overflow-hidden animate-in slide-in-from-bottom-8 duration-300 pointer-events-auto ${
+        <div className={`w-80 md:w-96 h-[500px] rounded-none shadow-2xl border flex flex-col overflow-hidden animate-in slide-in-from-bottom-8 duration-300 pointer-events-auto ${
           isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           {/* Header */}
           <div className="p-5 border-b border-slate-100 bg-amber-600 text-white flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-md">
+              <div className="w-8 h-8 bg-white/20 rounded-none flex items-center justify-center backdrop-blur-md">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
@@ -99,7 +99,7 @@ const FloatingChatBot: React.FC<FloatingChatBotProps> = ({ isDarkMode }) => {
             </div>
             <button 
               onClick={() => setIsOpen(false)}
-              className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors"
+              className="w-8 h-8 flex items-center justify-center rounded-none hover:bg-white/10 transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -111,7 +111,7 @@ const FloatingChatBot: React.FC<FloatingChatBotProps> = ({ isDarkMode }) => {
           <div ref={scrollRef} className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar bg-slate-50/30">
             {messages.map((msg) => (
               <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[90%] p-4 rounded-2xl text-xs leading-relaxed shadow-sm ${
+                <div className={`max-w-[90%] p-4 rounded-none text-xs leading-relaxed shadow-sm ${
                   msg.role === 'user' 
                     ? 'bg-blue-600 text-white font-medium' 
                     : (isDarkMode ? 'bg-slate-800 text-slate-100 border border-slate-700' : 'bg-white text-slate-800 border border-slate-100')
@@ -138,12 +138,12 @@ const FloatingChatBot: React.FC<FloatingChatBotProps> = ({ isDarkMode }) => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask NextCare Gemini..."
-              className="flex-1 bg-slate-50 border-slate-100 rounded-xl px-4 py-2.5 text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all outline-none"
+              className="flex-1 bg-slate-50 border-slate-100 rounded-none px-4 py-2.5 text-xs focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all outline-none"
             />
             <button 
               type="submit"
               disabled={!input.trim() || isLoading}
-              className="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center shadow-lg shadow-amber-500/20 hover:bg-amber-600 transition-all disabled:opacity-50"
+              className="w-10 h-10 bg-amber-500 text-white rounded-none flex items-center justify-center shadow-lg shadow-amber-500/20 hover:bg-amber-600 transition-all disabled:opacity-50"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />

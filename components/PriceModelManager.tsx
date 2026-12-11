@@ -309,7 +309,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
           <h2 className="text-3xl font-black tracking-tight text-slate-800 dark:text-white uppercase italic">Enterprise Intelligence Model</h2>
           <p className="text-slate-500 dark:text-slate-400 font-medium">Configure tiered biometric access and regional synchronization protocols.</p>
         </div>
-        <div className={`flex p-1.5 rounded-2xl border overflow-x-auto ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white/60 border-slate-100 shadow-xl'} backdrop-blur-md`}>
+        <div className={`flex p-1.5 rounded-none border overflow-x-auto ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white/60 border-slate-100 shadow-xl'} backdrop-blur-md`}>
           {[
             { id: 'explorer', label: 'Tier Explorer', icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 v2M7 7h10' },
             { id: 'status', label: 'Billing Status', icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944' }
@@ -317,7 +317,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
+              className={`flex items-center gap-2 px-6 py-2.5 rounded-none text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
                 activeTab === tab.id 
                   ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/20' 
                   : 'text-slate-400 hover:text-amber-600'
@@ -338,20 +338,20 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
               return (
                 <div 
                   key={idx} 
-                  className={`relative flex flex-col p-8 rounded-[3rem] border transition-all duration-500 hover:-translate-y-2 group overflow-hidden ${
+                  className={`relative flex flex-col p-8 rounded-none border transition-all duration-500 hover:-translate-y-2 group overflow-hidden ${
                     tier.highlight 
                       ? 'bg-slate-900 text-white border-slate-800 shadow-2xl scale-105' 
                       : (isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white text-slate-800 border-slate-100 shadow-xl')
                   }`}
                 >
                   {tier.highlight && (
-                    <div className="absolute top-6 right-6 px-4 py-1 bg-emerald-500 text-[10px] font-black uppercase tracking-widest rounded-full text-white shadow-lg">
+                    <div className="absolute top-6 right-6 px-4 py-1 bg-emerald-500 text-[10px] font-black uppercase tracking-widest rounded-none text-white shadow-lg">
                       Most Deployed
                     </div>
                   )}
 
                   {isCurrent && (
-                    <div className="absolute top-6 left-6 px-4 py-1 bg-blue-500 text-[10px] font-black uppercase tracking-widest rounded-full text-white shadow-lg">
+                    <div className="absolute top-6 left-6 px-4 py-1 bg-blue-500 text-[10px] font-black uppercase tracking-widest rounded-none text-white shadow-lg">
                       Current Plan
                     </div>
                   )}
@@ -388,7 +388,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                       <h4 className={`text-[10px] font-black uppercase tracking-widest mb-4 border-b pb-2 ${tier.highlight ? 'border-slate-800 text-slate-400' : 'border-slate-50 text-slate-400'}`}>RACI Access Map</h4>
                       <div className="flex flex-wrap gap-2">
                          {tier.raciAccess.map((access, aIdx) => (
-                           <span key={aIdx} className={`px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border ${
+                           <span key={aIdx} className={`px-2 py-1 rounded-none text-[9px] font-black uppercase tracking-widest border ${
                              tier.highlight ? 'bg-white/5 border-white/10 text-slate-300' : 'bg-slate-50 border-slate-100 text-slate-500 dark:bg-slate-800 dark:border-slate-700'
                            }`}>
                              {access}
@@ -400,7 +400,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
 
                   <button 
                     onClick={() => handleInitializeEnrollment(tier)}
-                    className={`mt-10 w-full py-4 rounded-2xl font-black uppercase tracking-widest text-[10px] transition-all shadow-xl ${
+                    className={`mt-10 w-full py-4 rounded-none font-black uppercase tracking-widest text-[10px] transition-all shadow-xl ${
                     tier.highlight 
                       ? 'bg-emerald-500 text-white hover:bg-emerald-600 shadow-emerald-500/20' 
                       : (isCurrent ? 'bg-slate-200 text-slate-600 cursor-not-allowed dark:bg-slate-800 dark:text-slate-400' : 'bg-slate-900 text-white hover:bg-slate-800')
@@ -412,10 +412,10 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
             })}
           </div>
 
-          <div className={`mx-auto max-w-5xl rounded-[3rem] p-12 border transition-all duration-500 overflow-hidden relative group ${isDarkMode ? 'bg-slate-900/40 border-slate-800' : 'bg-[#FFF8F0] border-amber-100'}`}>
+          <div className={`mx-auto max-w-5xl rounded-none p-12 border transition-all duration-500 overflow-hidden relative group ${isDarkMode ? 'bg-slate-900/40 border-slate-800' : 'bg-[#FFF8F0] border-amber-100'}`}>
              <div className="absolute -right-20 -top-20 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl group-hover:scale-125 transition-transform duration-1000"></div>
              <div className="flex flex-col md:flex-row items-center gap-12 relative z-10">
-                <div className="w-24 h-24 bg-amber-500 rounded-[2rem] flex items-center justify-center text-white shadow-2xl shadow-amber-500/30 shrink-0">
+                <div className="w-24 h-24 bg-amber-500 rounded-none flex items-center justify-center text-white shadow-2xl shadow-amber-500/30 shrink-0">
                    <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
                 </div>
                 <div className="flex-1 text-center md:text-left">
@@ -424,7 +424,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                       Each price tier is governed by a synchronous RBAC synchronization protocol. Access revokes propagate across the global cluster with sub-millisecond latency, ensuring enterprise data integrity and HIPAA/GDPR regulatory adherence at every scale.
                    </p>
                 </div>
-                <button className="px-8 py-4 bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/30 text-amber-600 rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-amber-50 dark:hover:bg-amber-950/20 transition-all shadow-lg whitespace-nowrap">
+                <button className="px-8 py-4 bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/30 text-amber-600 rounded-none font-black uppercase tracking-widest text-[10px] hover:bg-amber-50 dark:hover:bg-amber-950/20 transition-all shadow-lg whitespace-nowrap">
                    Download Governance PDF
                 </button>
              </div>
@@ -436,11 +436,11 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
         <div className="px-4 max-w-5xl mx-auto animate-in slide-in-from-bottom-4 duration-500">
            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="md:col-span-2 space-y-8">
-                 <div className={`rounded-[3rem] p-10 border relative overflow-hidden group ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-xl'}`}>
+                 <div className={`rounded-none p-10 border relative overflow-hidden group ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-xl'}`}>
                     <div className="absolute -right-8 -top-8 w-40 h-40 bg-emerald-500/5 rounded-full blur-3xl transition-transform group-hover:scale-150"></div>
                     <div className="flex justify-between items-start mb-10">
                        <div className="flex items-center gap-6">
-                          <div className="w-20 h-20 bg-slate-900 rounded-[2rem] flex items-center justify-center text-white shadow-2xl">
+                          <div className="w-20 h-20 bg-slate-900 rounded-none flex items-center justify-center text-white shadow-2xl">
                              <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
                           </div>
                           <div>
@@ -460,18 +460,18 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                     </div>
 
                     <div className={`grid grid-cols-2 gap-6 pt-10 border-t ${isDarkMode ? 'border-slate-800' : 'border-slate-50'}`}>
-                       <div className={`p-6 rounded-3xl border group/item transition-all ${isDarkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-50 border-slate-100 hover:bg-emerald-50 hover:border-emerald-100'}`}>
+                       <div className={`p-6 rounded-none border group/item transition-all ${isDarkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-50 border-slate-100 hover:bg-emerald-50 hover:border-emerald-100'}`}>
                           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 group-hover/item:text-emerald-600">Active Nodes</p>
                           <p className="text-2xl font-black text-slate-800 dark:text-white">12 Clusters</p>
                        </div>
-                       <div className={`p-6 rounded-3xl border group/item transition-all ${isDarkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-50 border-slate-100 hover:bg-amber-50 hover:border-amber-100'}`}>
+                       <div className={`p-6 rounded-none border group/item transition-all ${isDarkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-50 border-slate-100 hover:bg-amber-50 hover:border-amber-100'}`}>
                           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 group-hover/item:text-amber-600">Data Throughput</p>
                           <p className="text-2xl font-black text-slate-800 dark:text-white">4.2 PB / Day</p>
                        </div>
                     </div>
                  </div>
 
-                 <div className={`rounded-[3rem] p-10 border relative group overflow-hidden ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-[#FFF8F0] border-amber-100 shadow-sm'}`}>
+                 <div className={`rounded-none p-10 border relative group overflow-hidden ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-[#FFF8F0] border-amber-100 shadow-sm'}`}>
                     <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-amber-500/10 rounded-full blur-3xl"></div>
                     <div className="flex flex-col md:flex-row items-center gap-8 relative z-10">
                        <div className="flex-1">
@@ -482,7 +482,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                        </div>
                        <button 
                         onClick={() => handleInitializeEnrollment(tiers[2])}
-                        className="px-10 py-5 bg-slate-900 dark:bg-amber-500 dark:hover:bg-amber-600 text-white rounded-[2rem] font-black uppercase tracking-[0.2em] text-[10px] hover:bg-slate-800 transition-all shadow-2xl flex items-center gap-3"
+                        className="px-10 py-5 bg-slate-900 dark:bg-amber-500 dark:hover:bg-amber-600 text-white rounded-none font-black uppercase tracking-[0.2em] text-[10px] hover:bg-slate-800 transition-all shadow-2xl flex items-center gap-3"
                        >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                           Initialize Protocol Update
@@ -492,7 +492,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
               </div>
 
               <div className="space-y-6">
-                 <div className={`rounded-[3rem] p-8 border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-xl'}`}>
+                 <div className={`rounded-none p-8 border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100 shadow-xl'}`}>
                     <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-8">Access Integrity Health</h4>
                     <div className="space-y-8">
                        {[
@@ -517,7 +517,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                     </div>
                  </div>
 
-                 <div className="p-8 rounded-[3rem] bg-slate-900 text-white shadow-2xl relative overflow-hidden group">
+                 <div className="p-8 rounded-none bg-slate-900 text-white shadow-2xl relative overflow-hidden group">
                     <div className="absolute -right-8 -top-8 w-24 h-24 bg-amber-500/10 rounded-full group-hover:scale-150 transition-transform"></div>
                     <h4 className="text-[10px] font-black text-amber-400 uppercase tracking-widest mb-4 italic">NextCare Directive</h4>
                     <p className="text-xs leading-relaxed opacity-80 font-medium">
@@ -532,12 +532,12 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
       {/* Enrollment & Custom RACI Config Overlay */}
       {enrollmentTarget && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-300 overflow-y-auto">
-          <div className={`w-full max-w-4xl rounded-[3.5rem] shadow-2xl overflow-hidden border ${isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 text-slate-800'} max-h-[90vh] flex flex-col`}>
+          <div className={`w-full max-w-4xl rounded-none shadow-2xl overflow-hidden border ${isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 text-slate-800'} max-h-[90vh] flex flex-col`}>
             
             {/* Modal Header */}
             <div className={`p-8 border-b flex justify-between items-center ${isDarkMode ? 'border-slate-800 bg-slate-900' : 'border-slate-100 bg-slate-50'}`}>
               <div>
-                <span className="text-[9px] font-black uppercase tracking-[0.25em] bg-amber-500 text-white px-3 py-1 rounded-full">UPGRADE MODULE</span>
+                <span className="text-[9px] font-black uppercase tracking-[0.25em] bg-amber-500 text-white px-3 py-1 rounded-none">UPGRADE MODULE</span>
                 <h3 className="text-2xl font-black uppercase italic mt-1 text-slate-900 dark:text-white">
                   Upgrade to {enrollmentTarget.name}
                 </h3>
@@ -563,7 +563,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                 ].map(s => (
                   <div 
                     key={s.id} 
-                    className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border ${
+                    className={`px-4 py-2 rounded-none text-[10px] font-black uppercase tracking-wider transition-all border ${
                       step === s.id 
                         ? 'bg-amber-500 text-white border-transparent' 
                         : (step === 'success' || (step === 'payment' && s.id === 'raci'))
@@ -580,7 +580,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                 <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500 text-left">
                   
                   {/* Section: Requested Role level */}
-                  <div className={`p-6 rounded-3xl border ${isDarkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-50 border-slate-100'}`}>
+                  <div className={`p-6 rounded-none border ${isDarkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-50 border-slate-100'}`}>
                     <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-3">Requested Identity Role Level</h4>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">Sovereign roles dictate standard workflow priorities. Custom permission overrides route to respective authorities.</p>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -589,7 +589,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                           key={roleOption}
                           type="button"
                           onClick={() => handleRoleChange(roleOption)}
-                          className={`py-3 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all border ${
+                          className={`py-3 px-4 rounded-none text-xs font-black uppercase tracking-wider transition-all border ${
                             selectedRole === roleOption 
                               ? 'bg-amber-500 text-white border-transparent shadow-md' 
                               : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300'
@@ -602,19 +602,19 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                   </div>
 
                   {/* Section: Interactive RACI Matrix table */}
-                  <div className={`p-6 rounded-[2rem] border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
+                  <div className={`p-6 rounded-none border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
                     <div className="flex flex-col md:flex-row justify-between md:items-center mb-6 gap-2">
                       <div>
                         <h4 className="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">RACI Permission Matrix customization</h4>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400">Configure custom menu groups & tools access. Green ticks map instant deployment; orange flags route for approval.</p>
                       </div>
-                      <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-lg flex items-center gap-1.5 shrink-0 self-start md:self-center">
+                      <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-none flex items-center gap-1.5 shrink-0 self-start md:self-center">
                         <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></span>
                         {customOverrides.length} Custom Overrides
                       </span>
                     </div>
 
-                    <div className="overflow-x-auto max-h-[300px] custom-scrollbar border border-slate-100 dark:border-slate-800 rounded-2xl">
+                    <div className="overflow-x-auto max-h-[300px] custom-scrollbar border border-slate-100 dark:border-slate-800 rounded-none">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
                           <tr className={`border-b text-slate-400 font-bold uppercase tracking-wider ${isDarkMode ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-100'}`}>
@@ -640,7 +640,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                                 <td className="p-4 font-semibold text-[10px] uppercase text-slate-500">{mod.category}</td>
                                 <td className="p-4 text-center">
                                   {isGranted ? (
-                                    <span className={`inline-block px-2.5 py-0.5 rounded text-[10px] font-black ${getRaciBadgeColor(raciLabel)}`}>
+                                    <span className={`inline-block px-2.5 py-0.5 rounded-none text-[10px] font-black ${getRaciBadgeColor(raciLabel)}`}>
                                       {raciLabel}
                                     </span>
                                   ) : (
@@ -651,7 +651,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => toggleModuleAccess(mod.id)}
-                                    className={`p-2 rounded-xl transition-all ${
+                                    className={`p-2 rounded-none transition-all ${
                                       isGranted 
                                         ? 'bg-emerald-500 text-white shadow-sm' 
                                         : 'bg-slate-100 dark:bg-slate-800 text-slate-300 dark:text-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -690,7 +690,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                   </div>
 
                   {/* Pricing and Action banner */}
-                  <div className="p-8 bg-slate-950 text-white rounded-[2rem] border border-blue-900/30 relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-6">
+                  <div className="p-8 bg-slate-950 text-white rounded-none border border-blue-900/30 relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-6">
                     <div className="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
                     <div className="relative z-10 text-center md:text-left">
                       <div className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Calculated Upgrade Invoice</div>
@@ -707,7 +707,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                     
                     <button 
                       onClick={() => setStep('payment')}
-                      className="w-full md:w-auto px-12 py-4 bg-amber-500 hover:bg-amber-600 text-white rounded-2xl text-xs font-black uppercase tracking-widest shadow-xl flex items-center justify-center gap-2 transition-all relative z-10"
+                      className="w-full md:w-auto px-12 py-4 bg-amber-500 hover:bg-amber-600 text-white rounded-none text-xs font-black uppercase tracking-widest shadow-xl flex items-center justify-center gap-2 transition-all relative z-10"
                     >
                       <span>Proceed to Payment</span>
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
@@ -720,7 +720,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
               {step === 'payment' && (
                 <div className="space-y-6 animate-in slide-in-from-bottom-4 duration-500">
                   {showPaymentGateway ? (
-                    <div className="border border-slate-100 dark:border-slate-800 rounded-[2.5rem] overflow-hidden p-6 bg-slate-50 dark:bg-slate-900/40">
+                    <div className="border border-slate-100 dark:border-slate-800 rounded-none overflow-hidden p-6 bg-slate-50 dark:bg-slate-900/40">
                       <UniversalPaymentGateway
                         amountUsd={getCalculatedPrice()}
                         planName={enrollmentTarget.name}
@@ -731,7 +731,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                     </div>
                   ) : (
                     <div className="max-w-xl mx-auto space-y-8">
-                      <div className="bg-emerald-950/40 border border-emerald-900/30 p-6 rounded-3xl flex items-center justify-between">
+                      <div className="bg-emerald-950/40 border border-emerald-900/30 p-6 rounded-none flex items-center justify-between">
                          <div className="flex items-center gap-3">
                            <div className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></div>
                            <div>
@@ -761,7 +761,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                               setSelectedGateway(gate.id as any);
                               setShowPaymentGateway(true);
                             }}
-                            className="flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 rounded-3xl hover:border-amber-500 hover:shadow-xl transition-all group"
+                            className="flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 rounded-none hover:border-amber-500 hover:shadow-xl transition-all group"
                            >
                              <div className="mb-2 group-hover:scale-110 transition-transform">
                                {gate.icon}
@@ -774,7 +774,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                       <div className="flex justify-between items-center gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
                         <button 
                           onClick={() => setStep('raci')}
-                          className="px-6 py-3 border border-slate-200 dark:border-slate-800 rounded-xl text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 hover:text-slate-800"
+                          className="px-6 py-3 border border-slate-200 dark:border-slate-800 rounded-none text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 hover:text-slate-800"
                         >
                           Modify Access Config
                         </button>
@@ -802,7 +802,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
 
               {step === 'success' && (
                 <div className="animate-in zoom-in duration-500 py-10 text-center">
-                  <div className="w-24 h-24 bg-emerald-500 rounded-[2.5rem] flex items-center justify-center text-white mx-auto mb-8 shadow-2xl shadow-emerald-500/30">
+                  <div className="w-24 h-24 bg-emerald-500 rounded-none flex items-center justify-center text-white mx-auto mb-8 shadow-2xl shadow-emerald-500/30">
                     <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                     </svg>
@@ -811,7 +811,7 @@ const PriceModelManager: React.FC<PriceModelManagerProps> = ({
                   <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-10 px-10">Your enterprise node has been successfully upgraded and integrated into the global cluster.</p>
                   <button 
                     onClick={() => setEnrollmentTarget(null)}
-                    className="w-full max-w-sm py-5 bg-slate-900 dark:bg-amber-500 dark:hover:bg-amber-600 text-white rounded-3xl font-black uppercase tracking-[0.3em] shadow-2xl hover:bg-slate-800 transition-all"
+                    className="w-full max-w-sm py-5 bg-slate-900 dark:bg-amber-500 dark:hover:bg-amber-600 text-white rounded-none font-black uppercase tracking-[0.3em] shadow-2xl hover:bg-slate-800 transition-all"
                   >
                     Enter Upgraded Workspace
                   </button>

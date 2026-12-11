@@ -44,7 +44,7 @@ const CertificateQrCode: React.FC<CertificateQrCodeProps> = ({
     return (
       <div 
         style={{ width: size, height: size }} 
-        className={`flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-lg animate-pulse ${className}`}
+        className={`flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-none animate-pulse ${className}`}
       >
         <span className="text-[9px] font-mono text-slate-400">Generating QR...</span>
       </div>
@@ -57,7 +57,7 @@ const CertificateQrCode: React.FC<CertificateQrCodeProps> = ({
       alt={`QR Code for ${value}`}
       width={size}
       height={size}
-      className={`rounded-lg shadow-sm ${className}`}
+      className={`rounded-none shadow-sm ${className}`}
     />
   );
 };

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Map as GoogleMap,
   AdvancedMarker,
@@ -105,7 +105,7 @@ const MarkerWithInfo: React.FC<MarkerItemProps> = ({
         <div className="flex flex-col items-center">
           {labelTag && (
             <div
-              className={`mb-1 px-2 py-0.5 rounded shadow-md border text-[9px] font-black uppercase tracking-tight whitespace-nowrap ${tagClass}`}
+              className={`mb-1 px-2 py-0.5 rounded-none shadow-md border text-[9px] font-black uppercase tracking-tight whitespace-nowrap ${tagClass}`}
             >
               {labelTag}
             </div>
@@ -415,6 +415,10 @@ const HealthMap: React.FC<HealthMapProps> = ({
   const [searchNotice, setSearchNotice] = useState<string | null>(null);
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
 
+  const handleMapReady = useCallback((map: MapInstance) => {
+    mapRef.current = map;
+  }, []);
+
   const contextEmail = useMapsUserEmail();
   const validKey = hasValidGoogleMapsKey();
   const isSuperAdmin = isSuperAdminAuthorized(userEmail ?? contextEmail);
@@ -566,10 +570,10 @@ const HealthMap: React.FC<HealthMapProps> = ({
           variant !== 'journey' &&
           variant !== 'appointments' && (
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-100 flex gap-2 w-max">
+              <div className="bg-white p-1.5 rounded-none shadow-sm border border-slate-100 flex gap-2 w-max">
                 <button
                   onClick={() => setViewMode('standard')}
-                  className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${
+                  className={`px-6 py-2 rounded-none text-sm font-bold transition-all ${
                     viewMode === 'standard'
                       ? 'bg-slate-800 text-white shadow-lg'
                       : 'text-slate-500 hover:bg-slate-50'
@@ -579,7 +583,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
                 </button>
                 <button
                   onClick={() => setViewMode('lineage')}
-                  className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${
+                  className={`px-6 py-2 rounded-none text-sm font-bold transition-all ${
                     viewMode === 'lineage'
                       ? 'bg-blue-600 text-white shadow-lg shadow-blue-200'
                       : 'text-slate-500 hover:bg-slate-50'
@@ -588,7 +592,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
                   System Lineage
                 </button>
               </div>
-              <div className="px-3.5 py-2 rounded-xl bg-slate-900 text-amber-400 border border-amber-500/30 text-[10px] font-black uppercase tracking-widest flex items-center gap-2 shadow-sm">
+              <div className="px-3.5 py-2 rounded-none bg-slate-900 text-amber-400 border border-amber-500/30 text-[10px] font-black uppercase tracking-widest flex items-center gap-2 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>
                   {isSuperAdmin ? 'Super Admin Google Map' : 'Super Admin Managed Map'} &bull;{' '}
@@ -598,7 +602,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
             </div>
           )}
 
-        <div className="flex-1 flex flex-col min-h-[320px] bg-white rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden">
+        <div className="flex-1 flex flex-col min-h-[320px] bg-white rounded-none shadow-sm border border-slate-100 relative overflow-hidden">
           <div className="relative flex-1 h-full w-full min-h-[320px]">
             {!validKey ? (
               <MapsKeyMissingSplash title="Google Maps Key Required for Health GIS" />
@@ -626,9 +630,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
                     showTraffic={showTraffic}
                     selectedAreaId={selectedAreaId}
                     activeAppointment={activeAppointment}
-                    onMapReady={(map) => {
-                      mapRef.current = map;
-                    }}
+                    onMapReady={handleMapReady}
                   />
 
                   {/* Facility Markers */}
@@ -833,7 +835,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
               {onToggleAnalyzer && (
                 <button
                   onClick={onToggleAnalyzer}
-                  className={`bg-white/95 backdrop-blur-md p-3 rounded-2xl shadow-xl border-2 transition-all duration-300 group ${
+                  className={`bg-white/95 backdrop-blur-md p-3 rounded-none shadow-xl border-2 transition-all duration-300 group ${
                     isAnalyzerOpen
                       ? 'border-amber-500 bg-amber-50 text-amber-600 ring-4 ring-amber-500/10'
                       : 'border-slate-100 text-amber-500 hover:border-amber-200 hover:scale-105'
@@ -861,7 +863,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
               <div className="relative">
                 <button
                   onClick={() => setIsLayerMenuOpen(!isLayerMenuOpen)}
-                  className={`bg-white/90 backdrop-blur-md p-2.5 rounded-2xl shadow-xl border transition-all duration-300 ${
+                  className={`bg-white/90 backdrop-blur-md p-2.5 rounded-none shadow-xl border transition-all duration-300 ${
                     isLayerMenuOpen
                       ? 'border-blue-500 text-blue-600 ring-2 ring-blue-500/20'
                       : 'border-slate-100 text-slate-600 hover:text-blue-500'
@@ -879,7 +881,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
                 </button>
 
                 {isLayerMenuOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-56 bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-2xl border border-slate-100 overflow-hidden p-2 z-[30]">
+                  <div className="absolute right-0 top-full mt-2 w-56 bg-white/95 backdrop-blur-xl rounded-none shadow-2xl border border-slate-100 overflow-hidden p-2 z-[30]">
                     <div className="px-4 py-2.5 border-b border-slate-100 mb-1">
                       <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
                         Google Maps Type
@@ -893,7 +895,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
                             setActiveBaseLayer(layer.id);
                             setIsLayerMenuOpen(false);
                           }}
-                          className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl transition-all ${
+                          className={`w-full flex items-center justify-between px-4 py-2.5 rounded-none transition-all ${
                             activeBaseLayer === layer.id
                               ? 'bg-blue-50 text-blue-700 font-bold'
                               : 'text-slate-600 hover:bg-slate-50'
@@ -913,7 +915,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
               </div>
 
               {/* Zoom Controls */}
-              <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-xl border border-slate-100 flex flex-col overflow-hidden">
+              <div className="bg-white/90 backdrop-blur-md rounded-none shadow-xl border border-slate-100 flex flex-col overflow-hidden">
                 <button
                   onClick={() => handleZoom(1)}
                   className="p-2.5 hover:bg-slate-50 text-slate-600 transition-colors border-b border-slate-100"
@@ -938,7 +940,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
                 <>
                   <button
                     onClick={handleLocateMe}
-                    className="bg-white/90 backdrop-blur-md p-2.5 rounded-2xl shadow-xl border border-slate-100 text-blue-600 hover:bg-blue-50 transition-colors"
+                    className="bg-white/90 backdrop-blur-md p-2.5 rounded-none shadow-xl border border-slate-100 text-blue-600 hover:bg-blue-50 transition-colors"
                     title="Center on My Location"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -957,7 +959,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
                     </svg>
                   </button>
 
-                  <div className="bg-white/90 backdrop-blur-md p-2 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-2.5">
+                  <div className="bg-white/90 backdrop-blur-md p-2 rounded-none shadow-xl border border-slate-100 flex items-center gap-2.5">
                     <div
                       className={`w-2.5 h-2.5 rounded-full transition-all ${
                         showTraffic ? 'bg-blue-500' : 'bg-slate-300'
@@ -986,12 +988,12 @@ const HealthMap: React.FC<HealthMapProps> = ({
             {/* Bottom-left Legend & Super Admin Tag */}
             {(viewMode === 'standard' || variant === 'dashboard') && (
               <div className="absolute bottom-4 left-4 z-[20]">
-                <div className="bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl border border-slate-100 min-w-[165px]">
+                <div className="bg-white/95 backdrop-blur-md p-3.5 rounded-none shadow-xl border border-slate-100 min-w-[165px]">
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">
                       Health Severity
                     </p>
-                    <span className="text-[8px] font-black text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded uppercase">
+                    <span className="text-[8px] font-black text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded-none uppercase">
                       Google Maps
                     </span>
                   </div>
@@ -1021,7 +1023,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
             {variant !== 'optimizer' && variant !== 'journey' && variant !== 'appointments' && (
               <div className="absolute left-4 top-4 z-[20] w-72 space-y-2">
                 <form onSubmit={handleSearch}>
-                  <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-100 flex items-center px-3.5 py-1.5 transition-all focus-within:ring-2 focus-within:ring-blue-500/20">
+                  <div className="bg-white/95 backdrop-blur-md rounded-none shadow-xl border border-slate-100 flex items-center px-3.5 py-1.5 transition-all focus-within:ring-2 focus-within:ring-blue-500/20">
                     <svg className="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
@@ -1035,7 +1037,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
                   </div>
                 </form>
                 {searchNotice && (
-                  <div className="bg-slate-900/95 text-amber-300 text-[10px] font-bold px-3 py-2 rounded-xl border border-amber-500/30 shadow-lg">
+                  <div className="bg-slate-900/95 text-amber-300 text-[10px] font-bold px-3 py-2 rounded-none border border-amber-500/30 shadow-lg">
                     {searchNotice}
                   </div>
                 )}
@@ -1053,10 +1055,10 @@ const HealthMap: React.FC<HealthMapProps> = ({
         variant !== 'appointments' && (
           <div className="w-96 flex flex-col gap-4">
             {selectedNode ? (
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex-1 flex flex-col min-h-0 overflow-y-auto animate-in slide-in-from-right-4">
+              <div className="bg-white rounded-none shadow-sm border border-slate-100 p-6 flex-1 flex flex-col min-h-0 overflow-y-auto animate-in slide-in-from-right-4">
                 <div className="flex items-center gap-4 mb-6">
                   <div
-                    className={`w-14 h-14 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg ${
+                    className={`w-14 h-14 rounded-none flex items-center justify-center text-white text-xl shadow-lg ${
                       selectedNode.nodeType === 'FACILITY'
                         ? 'bg-blue-500'
                         : selectedNode.severity === 'critical'
@@ -1078,7 +1080,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
                 </div>
 
                 <div className="space-y-6">
-                  <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                  <div className="bg-slate-50 rounded-none p-4 border border-slate-100">
                     <h4 className="text-[10px] font-bold text-slate-400 uppercase mb-2">Node Properties</h4>
                     <div className="grid grid-cols-2 gap-4 text-xs">
                       <div>
@@ -1122,8 +1124,8 @@ const HealthMap: React.FC<HealthMapProps> = ({
                     </h4>
                     {loading ? (
                       <div className="space-y-4">
-                        <div className="h-4 bg-slate-100 rounded w-full animate-pulse" />
-                        <div className="h-4 bg-slate-100 rounded w-5/6 animate-pulse" />
+                        <div className="h-4 bg-slate-100 rounded-none w-full animate-pulse" />
+                        <div className="h-4 bg-slate-100 rounded-none w-5/6 animate-pulse" />
                       </div>
                     ) : infoContent ? (
                       <div className="prose prose-sm text-slate-600 text-xs leading-relaxed whitespace-pre-wrap">
@@ -1134,7 +1136,7 @@ const HealthMap: React.FC<HealthMapProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 flex-1 flex flex-col items-center justify-center text-center">
+              <div className="bg-white rounded-none shadow-sm border border-slate-100 p-8 flex-1 flex flex-col items-center justify-center text-center">
                 <div className="w-20 h-20 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mb-6">
                   <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path

@@ -1,6 +1,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { getHealthAssistantResponse, generateMedicalIllustration, startMedicalAnimationGeneration, pollVideoOperation, AssistantResponse } from '../services/gemini';
+import { getHealthAssistantResponse, generateMedicalIllustration, startMedicalAnimationGeneration, pollVideoOperation, getGeminiApiKey, AssistantResponse } from '../services/gemini';
 import { Message } from '../types';
 import { GoogleGenAI, Modality, LiveServerMessage } from '@google/genai';
 
@@ -94,7 +94,7 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
       }
 
       const downloadLink = operation.response?.generatedVideos?.[0]?.video?.uri;
-      const response = await fetch(`${downloadLink}&key=${process.env.API_KEY}`);
+      const response = await fetch(`${downloadLink}&key=${getGeminiApiKey()}`);
       const blob = await response.blob();
       const videoUrl = URL.createObjectURL(blob);
 
@@ -226,7 +226,7 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
       const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 16000 });
       audioContextRef.current = audioContext;
 
@@ -282,10 +282,10 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
   const isDark = isDarkMode;
 
   return (
-    <div className={`max-w-5xl mx-auto h-[calc(100vh-120px)] flex flex-col rounded-3xl shadow-2xl border overflow-hidden relative transition-colors duration-500 ${isDark ? 'bg-[#1b263b] border-blue-900/30' : 'bg-white border-slate-100'}`}>
+    <div className={`max-w-5xl mx-auto h-[calc(100vh-120px)] flex flex-col rounded-none shadow-2xl border overflow-hidden relative transition-colors duration-500 ${isDark ? 'bg-[#1b263b] border-blue-900/30' : 'bg-white border-slate-100'}`}>
       <div className={`p-5 border-b flex items-center justify-between transition-colors ${isDark ? 'bg-[#111d2b] border-blue-900/40 text-white' : 'bg-slate-900 border-slate-100 text-white'}`}>
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-amber-500 rounded-2xl flex items-center justify-center text-white ring-4 ring-amber-500/20 shadow-lg shadow-amber-500/30 animate-pulse">
+          <div className="w-12 h-12 bg-amber-500 rounded-none flex items-center justify-center text-white ring-4 ring-amber-500/20 shadow-lg shadow-amber-500/30 animate-pulse">
             <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
           </div>
           <div>
@@ -297,7 +297,7 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
           </div>
         </div>
         <div className="flex items-center gap-4">
-           <button onClick={() => setMessages([messages[0]])} className={`text-[10px] font-black uppercase tracking-widest px-3 py-1.5 border rounded-xl transition-all ${isDark ? 'text-blue-400 border-blue-800 hover:text-white hover:bg-blue-800/20' : 'text-slate-400 border-slate-700 hover:text-white hover:bg-slate-800'}`}>Reset Link</button>
+           <button onClick={() => setMessages([messages[0]])} className={`text-[10px] font-black uppercase tracking-widest px-3 py-1.5 border rounded-none transition-all ${isDark ? 'text-blue-400 border-blue-800 hover:text-white hover:bg-blue-800/20' : 'text-slate-400 border-slate-700 hover:text-white hover:bg-slate-800'}`}>Reset Link</button>
         </div>
       </div>
 
@@ -305,19 +305,19 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
         {messages.map((msg) => (
           <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'} animate-in fade-in slide-in-from-bottom-2 duration-300`}>
             <div className={`max-w-[85%] flex gap-4 ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}>
-              <div className={`w-10 h-10 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg transition-transform hover:scale-110 ${msg.role === 'user' ? 'bg-blue-600 text-white' : (isDark ? 'bg-[#111d2b] text-amber-400 border border-blue-900/40' : 'bg-slate-900 text-amber-400')}`}>
+              <div className={`w-10 h-10 rounded-none flex-shrink-0 flex items-center justify-center shadow-lg transition-transform hover:scale-110 ${msg.role === 'user' ? 'bg-blue-600 text-white' : (isDark ? 'bg-[#111d2b] text-amber-400 border border-blue-900/40' : 'bg-slate-900 text-amber-400')}`}>
                 {msg.role === 'user' ? <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg> : <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>}
               </div>
               <div className={`flex flex-col gap-3 ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
                 {msg.file && (
-                  <div className="flex items-center gap-2 px-4 py-2 bg-amber-500/10 border border-amber-500/20 rounded-xl text-[10px] font-black uppercase text-amber-500 mb-1">
+                  <div className="flex items-center gap-2 px-4 py-2 bg-amber-500/10 border border-amber-500/20 rounded-none text-[10px] font-black uppercase text-amber-500 mb-1">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                     Attached: {msg.file.name}
                   </div>
                 )}
                 
                 {msg.illustrationUrl && (
-                  <div className={`rounded-[2rem] overflow-hidden border shadow-2xl max-w-lg transition-all hover:scale-[1.02] ${isDark ? 'border-blue-900/40' : 'border-slate-100'}`}>
+                  <div className={`rounded-none overflow-hidden border shadow-2xl max-w-lg transition-all hover:scale-[1.02] ${isDark ? 'border-blue-900/40' : 'border-slate-100'}`}>
                     <img src={msg.illustrationUrl} alt="Clinical Illustration" className="w-full h-auto" />
                     <div className="bg-slate-900 px-4 py-3 text-[10px] font-black uppercase text-amber-400 tracking-widest text-center border-t border-white/5">
                       AI Anatomical Diagram Synthesis
@@ -326,7 +326,7 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
                 )}
 
                 {msg.videoUrl && (
-                  <div className={`rounded-[2rem] overflow-hidden border shadow-2xl max-w-xl transition-all hover:scale-[1.02] ${isDark ? 'border-blue-900/40' : 'border-slate-100'}`}>
+                  <div className={`rounded-none overflow-hidden border shadow-2xl max-w-xl transition-all hover:scale-[1.02] ${isDark ? 'border-blue-900/40' : 'border-slate-100'}`}>
                     <video src={msg.videoUrl} controls className="w-full" />
                     <div className="bg-slate-900 px-4 py-3 text-[10px] font-black uppercase text-amber-400 tracking-widest text-center border-t border-white/5">
                       Clinical Animation Generation (VEO)
@@ -334,13 +334,13 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
                   </div>
                 )}
 
-                <div className={`p-6 rounded-3xl shadow-lg text-sm leading-relaxed ${msg.role === 'user' ? 'bg-blue-600 text-white font-medium' : (isDark ? 'bg-[#23324a] text-blue-50 border border-blue-800' : 'bg-white text-slate-800 border border-slate-100')}`}>
+                <div className={`p-6 rounded-none shadow-lg text-sm leading-relaxed ${msg.role === 'user' ? 'bg-blue-600 text-white font-medium' : (isDark ? 'bg-[#23324a] text-blue-50 border border-blue-800' : 'bg-white text-slate-800 border border-slate-100')}`}>
                   <div className="prose prose-sm max-w-none whitespace-pre-wrap dark:prose-invert">{msg.content}</div>
                   {msg.sources && (
                     <div className={`mt-4 pt-4 border-t flex flex-wrap gap-2 ${isDark ? 'border-blue-900/30' : 'border-slate-50'}`}>
                        <p className="w-full text-[9px] font-black text-slate-400 uppercase mb-1">Knowledge Grounding</p>
                        {msg.sources.map((s, i) => (
-                         <a key={i} href={s.uri} target="_blank" rel="noopener noreferrer" className={`px-2 py-1 rounded text-[10px] font-bold transition-colors ${isDark ? 'bg-blue-900/40 border border-blue-800 text-blue-400 hover:text-white' : 'bg-slate-50 border border-slate-100 text-blue-600 hover:bg-blue-50'}`}>
+                         <a key={i} href={s.uri} target="_blank" rel="noopener noreferrer" className={`px-2 py-1 rounded-none text-[10px] font-bold transition-colors ${isDark ? 'bg-blue-900/40 border border-blue-800 text-blue-400 hover:text-white' : 'bg-slate-50 border border-slate-100 text-blue-600 hover:bg-blue-50'}`}>
                            {s.title}
                          </a>
                        ))}
@@ -391,7 +391,7 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
            <button 
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl border text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${isDark ? 'bg-amber-500/10 text-amber-500 border-amber-500/20 hover:bg-amber-500 hover:text-white' : 'bg-amber-50 text-amber-600 border-amber-100 hover:bg-amber-600 hover:text-white'}`}
+            className={`flex items-center gap-2 px-4 py-2 rounded-none border text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${isDark ? 'bg-amber-500/10 text-amber-500 border-amber-500/20 hover:bg-amber-500 hover:text-white' : 'bg-amber-50 text-amber-600 border-amber-100 hover:bg-amber-600 hover:text-white'}`}
            >
              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
              Attach Lab Report
@@ -401,7 +401,7 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
             type="button"
             onClick={() => handleSend(undefined, true)}
             disabled={!input.trim() || isLoading}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl border text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap disabled:opacity-50 ${isDark ? 'bg-blue-500/10 text-blue-400 border-blue-500/20 hover:bg-blue-600 hover:text-white' : 'bg-blue-50 text-blue-600 border-blue-100 hover:bg-blue-600 hover:text-white'}`}
+            className={`flex items-center gap-2 px-4 py-2 rounded-none border text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap disabled:opacity-50 ${isDark ? 'bg-blue-500/10 text-blue-400 border-blue-500/20 hover:bg-blue-600 hover:text-white' : 'bg-blue-50 text-blue-600 border-blue-100 hover:bg-blue-600 hover:text-white'}`}
            >
              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
              Anatomy Map
@@ -411,7 +411,7 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
             type="button"
             onClick={() => handleVideoGeneration()}
             disabled={!input.trim() || isGeneratingVideo}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl border text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap disabled:opacity-50 ${isDark ? 'bg-purple-500/10 text-purple-400 border-purple-500/20 hover:bg-purple-600 hover:text-white' : 'bg-purple-50 text-purple-600 border-purple-100 hover:bg-purple-600 hover:text-white'}`}
+            className={`flex items-center gap-2 px-4 py-2 rounded-none border text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap disabled:opacity-50 ${isDark ? 'bg-purple-500/10 text-purple-400 border-purple-500/20 hover:bg-purple-600 hover:text-white' : 'bg-purple-50 text-purple-600 border-purple-100 hover:bg-purple-600 hover:text-white'}`}
            >
              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
              Clinical Animation
@@ -419,9 +419,9 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
         </div>
 
         {attachedFile && (
-          <div className={`flex items-center justify-between p-3 rounded-2xl animate-in slide-in-from-left duration-300 ${isDark ? 'bg-amber-500/10 border border-amber-500/20' : 'bg-amber-50 border border-amber-100'}`}>
+          <div className={`flex items-center justify-between p-3 rounded-none animate-in slide-in-from-left duration-300 ${isDark ? 'bg-amber-500/10 border border-amber-500/20' : 'bg-amber-50 border border-amber-100'}`}>
              <div className="flex items-center gap-3">
-               <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-amber-600 shadow-sm">
+               <div className="w-10 h-10 rounded-none bg-white flex items-center justify-center text-amber-600 shadow-sm">
                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                </div>
                <div>
@@ -439,7 +439,7 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
           <button 
             type="button" 
             onClick={toggleListening}
-            className={`p-4 rounded-2xl transition-all shadow-lg ${isListening ? 'bg-rose-500 text-white animate-pulse' : (isDark ? 'bg-[#23324a] text-blue-400 border border-blue-800' : 'bg-slate-100 text-slate-400 hover:bg-slate-200')}`}
+            className={`p-4 rounded-none transition-all shadow-lg ${isListening ? 'bg-rose-500 text-white animate-pulse' : (isDark ? 'bg-[#23324a] text-blue-400 border border-blue-800' : 'bg-slate-100 text-slate-400 hover:bg-slate-200')}`}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-20a3 3 0 00-3 3v8a3 3 0 006 0V5a3 3 0 00-3-3z" /></svg>
           </button>
@@ -447,13 +447,13 @@ const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => 
             value={input}
             onChange={e => setInput(e.target.value)}
             placeholder="Type symptoms or use '/animate [procedure]'..." 
-            className={`flex-1 border-none focus:ring-2 rounded-2xl py-4 px-6 text-sm font-medium outline-none transition-all shadow-inner ${isDark ? 'bg-[#020617] text-white placeholder:text-blue-900/50 focus:ring-blue-500/20' : 'bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:ring-amber-500/20'}`}
+            className={`flex-1 border-none focus:ring-2 rounded-none py-4 px-6 text-sm font-medium outline-none transition-all shadow-inner ${isDark ? 'bg-[#020617] text-white placeholder:text-blue-900/50 focus:ring-blue-500/20' : 'bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:ring-amber-500/20'}`}
           />
           <div className="flex gap-2">
             <button 
               type="submit" 
               disabled={(!input.trim() && !attachedFile) || isLoading} 
-              className="p-4 bg-amber-500 text-white rounded-2xl hover:bg-amber-600 shadow-xl shadow-amber-500/20 disabled:opacity-50 transition-all active:scale-95"
+              className="p-4 bg-amber-500 text-white rounded-none hover:bg-amber-600 shadow-xl shadow-amber-500/20 disabled:opacity-50 transition-all active:scale-95"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
             </button>

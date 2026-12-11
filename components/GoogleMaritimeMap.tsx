@@ -270,13 +270,13 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
   };
 
   return (
-    <div id="nexus_maritime_map_section" className={`rounded-[2.5rem] border overflow-hidden p-8 transition-all duration-500 ${isDarkMode ? 'bg-[#1e2a3f] border-blue-800' : 'bg-white border-slate-100 shadow-sm'}`}>
+    <div id="nexus_maritime_map_section" className={`rounded-none border overflow-hidden p-8 transition-all duration-500 ${isDarkMode ? 'bg-[#1e2a3f] border-blue-800' : 'bg-white border-slate-100 shadow-sm'}`}>
       
       {/* Header and Controls */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-8">
         <div>
           <div className="flex items-center gap-3">
-            <div className={`p-2.5 rounded-2xl ${isDarkMode ? 'bg-blue-500/20 text-blue-400 border border-blue-500/10' : 'bg-blue-50 text-blue-600'}`}>
+            <div className={`p-2.5 rounded-none ${isDarkMode ? 'bg-blue-500/20 text-blue-400 border border-blue-500/10' : 'bg-blue-50 text-blue-600'}`}>
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h2a2.5 2.5 0 002.5-2.5V14a2 2 0 012-2h.055M11 20.055V18a2 2 0 012-2h.5a2.5 2.5 0 002.5-2.5v-.5a2 2 0 012-2h2.055" />
               </svg>
@@ -286,7 +286,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
                 <h3 className={`text-xl font-bold transition-colors ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>
                   NEXIS: Global Maritime Fleet Telemetry
                 </h3>
-                <span className="px-2.5 py-0.5 rounded-lg text-[9px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-500 border border-amber-500/25">
+                <span className="px-2.5 py-0.5 rounded-none text-[9px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-500 border border-amber-500/25">
                   {isSuperAdmin ? 'Super Admin Google Maps' : 'Super Admin Key'}: {SUPER_ADMIN_EMAIL}
                 </span>
               </div>
@@ -301,7 +301,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
         <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
           <button
             onClick={() => setShowRoutes(!showRoutes)}
-            className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider border transition-all ${
+            className={`px-4 py-2 rounded-none text-[10px] font-black uppercase tracking-wider border transition-all ${
               showRoutes
                 ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/10'
                 : isDarkMode
@@ -330,7 +330,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
                 <button
                   key={v.id}
                   onClick={() => handleVesselSelect(v.id)}
-                  className={`p-3.5 rounded-2xl text-left border transition-all flex flex-col gap-1 ${
+                  className={`p-3.5 rounded-none text-left border transition-all flex flex-col gap-1 ${
                     selectedVesselId === v.id
                       ? 'bg-blue-600 text-white border-blue-600 shadow-xl shadow-blue-500/10'
                       : isDarkMode
@@ -346,15 +346,15 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
           </div>
 
           {/* Active Vessel Summary Tags (Crew Health, Medical equipment, Pharma stocks, Rescue gadgets, medical staff) */}
-          <div className={`p-6 rounded-3xl border transition-all duration-300 flex-1 flex flex-col gap-5 ${isDarkMode ? 'bg-[#162030] border-blue-900/30' : 'bg-slate-50/50 border-slate-100'}`}>
+          <div className={`p-6 rounded-none border transition-all duration-300 flex-1 flex flex-col gap-5 ${isDarkMode ? 'bg-[#162030] border-blue-900/30' : 'bg-slate-50/50 border-slate-100'}`}>
             
             {/* Vessel Information */}
             <div>
               <div className="flex items-center justify-between">
-                <span className="px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest bg-blue-500/10 text-blue-500">
+                <span className="px-2.5 py-1 rounded-none text-[9px] font-black uppercase tracking-widest bg-blue-500/10 text-blue-500">
                   {selectedVessel.type}
                 </span>
-                <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg ${
+                <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-none ${
                   selectedVessel.telemetryStatus === 'Optimal' 
                     ? 'bg-emerald-500/10 text-emerald-500' 
                     : selectedVessel.telemetryStatus === 'Degraded'
@@ -376,7 +376,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
             <div className="border-t pt-4 dark:border-blue-900/30 border-slate-100">
               <h5 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">Crew Health KPIs</h5>
               <div className="grid grid-cols-2 gap-3">
-                <div className={`p-3 rounded-2xl ${isDarkMode ? 'bg-blue-950/20' : 'bg-white border border-slate-100'}`}>
+                <div className={`p-3 rounded-none ${isDarkMode ? 'bg-blue-950/20' : 'bg-white border border-slate-100'}`}>
                   <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Fatigue Index</span>
                   <div className="flex items-baseline gap-1 mt-1">
                     <span className={`text-lg font-black ${selectedVessel.fatigueIndex > 50 ? 'text-rose-500' : 'text-slate-800 dark:text-blue-50'}`}>
@@ -387,7 +387,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
                     </span>
                   </div>
                 </div>
-                <div className={`p-3 rounded-2xl ${isDarkMode ? 'bg-blue-950/20' : 'bg-white border border-slate-100'}`}>
+                <div className={`p-3 rounded-none ${isDarkMode ? 'bg-blue-950/20' : 'bg-white border border-slate-100'}`}>
                   <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Avg Heart Rate</span>
                   <div className="flex items-baseline gap-1 mt-1">
                     <span className="text-lg font-black text-slate-800 dark:text-blue-50">
@@ -419,7 +419,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
 
         {/* Map Stage Panel */}
         <div className="xl:col-span-8 flex flex-col gap-6">
-          <div className="relative rounded-[2rem] overflow-hidden border dark:border-blue-900/40 border-slate-100 h-[480px] w-full bg-slate-100 dark:bg-[#1a2333] shadow-lg">
+          <div className="relative rounded-none overflow-hidden border dark:border-blue-900/40 border-slate-100 h-[480px] w-full bg-slate-100 dark:bg-[#1a2333] shadow-lg">
             {!hasValidKey ? (
               <MapsKeyMissingSplash title="Google Maps API Key Required" />
             ) : (
@@ -457,7 +457,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
             )}
 
             {/* Quick Map Legend Overlay */}
-            <div className="absolute bottom-4 left-4 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border dark:border-blue-800/40 border-slate-100 flex items-center gap-3.5 shadow-md">
+            <div className="absolute bottom-4 left-4 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3.5 py-2.5 rounded-none border dark:border-blue-800/40 border-slate-100 flex items-center gap-3.5 shadow-md">
               <div className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-wider text-slate-500 dark:text-blue-300/70">
                 <span className="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
                 Active Vessel
@@ -478,7 +478,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             {/* Medical Equipment Data Summary Tags */}
-            <div className={`p-6 rounded-3xl border transition-all duration-300 ${isDarkMode ? 'bg-[#182337] border-blue-900/20' : 'bg-slate-50/50 border-slate-100'}`}>
+            <div className={`p-6 rounded-none border transition-all duration-300 ${isDarkMode ? 'bg-[#182337] border-blue-900/20' : 'bg-slate-50/50 border-slate-100'}`}>
               <div className="flex items-center gap-2 mb-4">
                 <span className="text-base">🚑</span>
                 <h5 className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Medical Equipment</h5>
@@ -487,7 +487,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
                 {selectedVessel.equipment.map((equip, idx) => (
                   <span
                     key={idx}
-                    className={`px-3 py-1.5 rounded-xl text-[9px] font-bold tracking-wide ${
+                    className={`px-3 py-1.5 rounded-none text-[9px] font-bold tracking-wide ${
                       isDarkMode
                         ? 'bg-blue-500/10 text-blue-300 border border-blue-500/10'
                         : 'bg-white text-slate-700 border border-slate-100 shadow-sm'
@@ -500,7 +500,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
             </div>
 
             {/* Pharma Stocks Summary Tags */}
-            <div className={`p-6 rounded-3xl border transition-all duration-300 ${isDarkMode ? 'bg-[#182337] border-blue-900/20' : 'bg-slate-50/50 border-slate-100'}`}>
+            <div className={`p-6 rounded-none border transition-all duration-300 ${isDarkMode ? 'bg-[#182337] border-blue-900/20' : 'bg-slate-50/50 border-slate-100'}`}>
               <div className="flex items-center gap-2 mb-4">
                 <span className="text-base">💊</span>
                 <h5 className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Pharma Stocks</h5>
@@ -528,7 +528,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
             </div>
 
             {/* Rescue Gadgets Summary Tags */}
-            <div className={`p-6 rounded-3xl border transition-all duration-300 ${isDarkMode ? 'bg-[#182337] border-blue-900/20' : 'bg-slate-50/50 border-slate-100'}`}>
+            <div className={`p-6 rounded-none border transition-all duration-300 ${isDarkMode ? 'bg-[#182337] border-blue-900/20' : 'bg-slate-50/50 border-slate-100'}`}>
               <div className="flex items-center gap-2 mb-4">
                 <span className="text-base">🚁</span>
                 <h5 className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Rescue Gadgets</h5>
@@ -539,7 +539,7 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userE
                   return (
                     <span
                       key={idx}
-                      className={`px-3 py-1.5 rounded-xl text-[9px] font-bold tracking-wide border ${
+                      className={`px-3 py-1.5 rounded-none text-[9px] font-bold tracking-wide border ${
                         isReady
                           ? 'bg-emerald-500/5 text-emerald-500 border-emerald-500/10'
                           : isDarkMode

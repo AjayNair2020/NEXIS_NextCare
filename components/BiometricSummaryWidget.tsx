@@ -102,7 +102,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
   const isDark = isDarkMode ?? true;
 
   return (
-    <div className={`rounded-3xl border transition-all duration-300 overflow-hidden shadow-2xl mb-8 ${
+    <div className={`rounded-none border transition-all duration-300 overflow-hidden shadow-2xl mb-8 ${
       isDark 
         ? 'bg-gradient-to-b from-[#1b263b] to-[#162033] border-blue-800/80 shadow-[0_20px_50px_rgba(0,0,0,0.35)]' 
         : 'bg-white border-slate-200/90 shadow-[0_15px_40px_rgba(0,0,0,0.06)]'
@@ -121,7 +121,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
               <span className={`text-[10px] font-black tracking-[0.18em] uppercase ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>
                 LIVE BIOMETRIC TELEMETRY
               </span>
-              <span className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider ${
+              <span className={`text-[9px] px-1.5 py-0.5 rounded-none font-bold uppercase tracking-wider ${
                 isDark ? 'bg-blue-900/40 text-blue-300 border border-blue-700/50' : 'bg-slate-200 text-slate-700'
               }`}>
                 SENSOR ID: NX-904B
@@ -138,7 +138,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
           {/* Live stream toggle */}
           <button
             onClick={() => setIsLiveTelemetry(!isLiveTelemetry)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-none text-[10px] font-black uppercase tracking-wider transition-all border ${
               isLiveTelemetry
                 ? (isDark ? 'bg-emerald-950/40 text-emerald-400 border-emerald-700/50' : 'bg-emerald-50 text-emerald-700 border-emerald-300')
                 : (isDark ? 'bg-slate-800 text-slate-400 border-slate-700' : 'bg-slate-100 text-slate-600 border-slate-200')
@@ -150,10 +150,10 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
           </button>
 
           {/* Timeframe Toggle */}
-          <div className={`flex p-1 rounded-xl border ${isDark ? 'bg-slate-900/80 border-blue-900/50' : 'bg-slate-100 border-slate-200'}`}>
+          <div className={`flex p-1 rounded-none border ${isDark ? 'bg-slate-900/80 border-blue-900/50' : 'bg-slate-100 border-slate-200'}`}>
             <button
               onClick={() => setTimeRange('today')}
-              className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all ${
+              className={`px-3 py-1 rounded-none text-[9px] font-black uppercase tracking-wider transition-all ${
                 timeRange === 'today'
                   ? 'bg-amber-500 text-white shadow-md'
                   : (isDark ? 'text-blue-300/70 hover:text-white' : 'text-slate-600 hover:text-slate-900')
@@ -163,7 +163,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
             </button>
             <button
               onClick={() => setTimeRange('week')}
-              className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all ${
+              className={`px-3 py-1 rounded-none text-[9px] font-black uppercase tracking-wider transition-all ${
                 timeRange === 'week'
                   ? 'bg-amber-500 text-white shadow-md'
                   : (isDark ? 'text-blue-300/70 hover:text-white' : 'text-slate-600 hover:text-slate-900')
@@ -174,7 +174,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
           </div>
 
           {/* Aggregated Bio-Readiness Pill */}
-          <div className={`px-4 py-1.5 rounded-xl border flex items-center gap-2 shadow-sm ${
+          <div className={`px-4 py-1.5 rounded-none border flex items-center gap-2 shadow-sm ${
             isDark 
               ? 'bg-gradient-to-r from-amber-500/20 to-emerald-500/20 border-amber-500/30 text-amber-300' 
               : 'bg-amber-50 border-amber-200 text-amber-900'
@@ -194,7 +194,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
           {/* Metric 1: Resting Heart Rate */}
           <div
             onClick={() => setSelectedMetric('rhr')}
-            className={`p-5 rounded-2xl border cursor-pointer transition-all duration-300 relative overflow-hidden group ${
+            className={`p-5 rounded-none border cursor-pointer transition-all duration-300 relative overflow-hidden group ${
               selectedMetric === 'rhr'
                 ? (isDark 
                     ? 'bg-gradient-to-br from-rose-950/40 to-slate-900 border-rose-500/80 shadow-[0_10px_25px_rgba(244,63,94,0.15)] ring-1 ring-rose-500/30' 
@@ -206,7 +206,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
           >
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-2.5">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                <div className={`w-10 h-10 rounded-none flex items-center justify-center ${
                   selectedMetric === 'rhr'
                     ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/30'
                     : (isDark ? 'bg-rose-950/50 text-rose-400 border border-rose-800/40' : 'bg-rose-100 text-rose-600')
@@ -227,7 +227,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
               <div className="flex items-center gap-1">
                 {pulseDirection === 'up' && <TrendingUp className="w-3.5 h-3.5 text-rose-400" />}
                 {pulseDirection === 'down' && <TrendingUp className="w-3.5 h-3.5 text-emerald-400 rotate-180" />}
-                <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
+                <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-none ${
                   isDark ? 'bg-rose-950/60 text-rose-300 border border-rose-800/50' : 'bg-rose-100 text-rose-800'
                 }`}>
                   Optimal
@@ -258,7 +258,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
           {/* Metric 2: Sleep Architecture & Quality */}
           <div
             onClick={() => setSelectedMetric('sleep')}
-            className={`p-5 rounded-2xl border cursor-pointer transition-all duration-300 relative overflow-hidden group ${
+            className={`p-5 rounded-none border cursor-pointer transition-all duration-300 relative overflow-hidden group ${
               selectedMetric === 'sleep'
                 ? (isDark 
                     ? 'bg-gradient-to-br from-indigo-950/40 to-slate-900 border-indigo-500/80 shadow-[0_10px_25px_rgba(99,102,241,0.15)] ring-1 ring-indigo-500/30' 
@@ -270,7 +270,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
           >
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-2.5">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                <div className={`w-10 h-10 rounded-none flex items-center justify-center ${
                   selectedMetric === 'sleep'
                     ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/30'
                     : (isDark ? 'bg-indigo-950/50 text-indigo-400 border border-indigo-800/40' : 'bg-indigo-100 text-indigo-600')
@@ -288,7 +288,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
                   </span>
                 </div>
               </div>
-              <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
+              <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-none ${
                 isDark ? 'bg-indigo-950/60 text-indigo-300 border border-indigo-800/50' : 'bg-indigo-100 text-indigo-800'
               }`}>
                 Score 89/100
@@ -318,7 +318,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
           {/* Metric 3: Activity & Metabolic Energy */}
           <div
             onClick={() => setSelectedMetric('activity')}
-            className={`p-5 rounded-2xl border cursor-pointer transition-all duration-300 relative overflow-hidden group ${
+            className={`p-5 rounded-none border cursor-pointer transition-all duration-300 relative overflow-hidden group ${
               selectedMetric === 'activity'
                 ? (isDark 
                     ? 'bg-gradient-to-br from-amber-950/40 to-slate-900 border-amber-500/80 shadow-[0_10px_25px_rgba(245,158,11,0.15)] ring-1 ring-amber-500/30' 
@@ -330,7 +330,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
           >
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-2.5">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                <div className={`w-10 h-10 rounded-none flex items-center justify-center ${
                   selectedMetric === 'activity'
                     ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/30'
                     : (isDark ? 'bg-amber-950/50 text-amber-400 border border-amber-800/40' : 'bg-amber-100 text-amber-600')
@@ -348,7 +348,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
                   </span>
                 </div>
               </div>
-              <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
+              <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-none ${
                 isDark ? 'bg-amber-950/60 text-amber-300 border border-amber-800/50' : 'bg-amber-100 text-amber-800'
               }`}>
                 88% of Goal
@@ -377,7 +377,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
         </div>
 
         {/* Detailed Interactive Visualization Panel for the Selected Metric */}
-        <div className={`p-6 rounded-2xl border transition-all duration-300 ${
+        <div className={`p-6 rounded-none border transition-all duration-300 ${
           isDark ? 'bg-[#151f30]/90 border-blue-800/50' : 'bg-slate-50/80 border-slate-200'
         }`}>
           {/* Chart Header & Context */}
@@ -414,7 +414,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
 
             {/* Micro Quick Badges */}
             <div className="flex items-center gap-2">
-              <span className={`text-[10px] font-bold px-2.5 py-1 rounded-lg border flex items-center gap-1.5 ${
+              <span className={`text-[10px] font-bold px-2.5 py-1 rounded-none border flex items-center gap-1.5 ${
                 isDark ? 'bg-[#1b263b] text-blue-200 border-blue-700/60' : 'bg-white text-slate-700 border-slate-200 shadow-sm'
               }`}>
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
@@ -457,7 +457,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
                     contentStyle={{
                       backgroundColor: isDark ? '#0f172a' : '#ffffff',
                       borderColor: isDark ? '#334155' : '#cbd5e1',
-                      borderRadius: '0.75rem',
+                      borderRadius: '0px',
                       boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.2)',
                       fontSize: '11px',
                       color: isDark ? '#f8fafc' : '#0f172a',
@@ -509,7 +509,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
                         contentStyle={{
                           backgroundColor: isDark ? '#0f172a' : '#ffffff',
                           borderColor: isDark ? '#334155' : '#cbd5e1',
-                          borderRadius: '0.75rem',
+                          borderRadius: '0px',
                           fontSize: '11px',
                           color: isDark ? '#f8fafc' : '#0f172a',
                           fontWeight: 600
@@ -526,7 +526,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
 
                 {/* Sleep Stage Architecture breakdown pill cards */}
                 <div className="space-y-2.5">
-                  <div className={`p-3 rounded-xl border flex items-center justify-between ${
+                  <div className={`p-3 rounded-none border flex items-center justify-between ${
                     isDark ? 'bg-[#1b263b] border-indigo-900/60' : 'bg-white border-slate-200'
                   }`}>
                     <div className="flex items-center gap-2">
@@ -536,7 +536,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
                     <span className="text-xs font-black text-indigo-400">1h 48m (24%)</span>
                   </div>
 
-                  <div className={`p-3 rounded-xl border flex items-center justify-between ${
+                  <div className={`p-3 rounded-none border flex items-center justify-between ${
                     isDark ? 'bg-[#1b263b] border-indigo-900/60' : 'bg-white border-slate-200'
                   }`}>
                     <div className="flex items-center gap-2">
@@ -546,7 +546,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
                     <span className="text-xs font-black text-purple-400">1h 56m (25%)</span>
                   </div>
 
-                  <div className={`p-3 rounded-xl border flex items-center justify-between ${
+                  <div className={`p-3 rounded-none border flex items-center justify-between ${
                     isDark ? 'bg-[#1b263b] border-indigo-900/60' : 'bg-white border-slate-200'
                   }`}>
                     <div className="flex items-center gap-2">
@@ -556,7 +556,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
                     <span className="text-xs font-black text-sky-400">3h 30m (46%)</span>
                   </div>
 
-                  <div className={`p-3 rounded-xl border flex items-center justify-between ${
+                  <div className={`p-3 rounded-none border flex items-center justify-between ${
                     isDark ? 'bg-[#1b263b] border-indigo-900/60' : 'bg-white border-slate-200'
                   }`}>
                     <div className="flex items-center gap-2">
@@ -579,7 +579,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
                     contentStyle={{
                       backgroundColor: isDark ? '#0f172a' : '#ffffff',
                       borderColor: isDark ? '#334155' : '#cbd5e1',
-                      borderRadius: '0.75rem',
+                      borderRadius: '0px',
                       fontSize: '11px',
                       color: isDark ? '#f8fafc' : '#0f172a',
                       fontWeight: 600
@@ -605,7 +605,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
 
           {/* Aggregated Secondary Telemetry Summary Chips */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5 pt-4 border-t border-blue-900/30">
-            <div className={`p-2.5 rounded-xl border ${isDark ? 'bg-[#1b263b]/70 border-blue-800/40' : 'bg-white border-slate-200'}`}>
+            <div className={`p-2.5 rounded-none border ${isDark ? 'bg-[#1b263b]/70 border-blue-800/40' : 'bg-white border-slate-200'}`}>
               <span className={`text-[9px] font-black uppercase tracking-wider block ${isDark ? 'text-blue-300/60' : 'text-slate-500'}`}>
                 Blood Oxygen (SpO2)
               </span>
@@ -614,7 +614,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
               </span>
             </div>
 
-            <div className={`p-2.5 rounded-xl border ${isDark ? 'bg-[#1b263b]/70 border-blue-800/40' : 'bg-white border-slate-200'}`}>
+            <div className={`p-2.5 rounded-none border ${isDark ? 'bg-[#1b263b]/70 border-blue-800/40' : 'bg-white border-slate-200'}`}>
               <span className={`text-[9px] font-black uppercase tracking-wider block ${isDark ? 'text-blue-300/60' : 'text-slate-500'}`}>
                 Core Skin Temp
               </span>
@@ -623,7 +623,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
               </span>
             </div>
 
-            <div className={`p-2.5 rounded-xl border ${isDark ? 'bg-[#1b263b]/70 border-blue-800/40' : 'bg-white border-slate-200'}`}>
+            <div className={`p-2.5 rounded-none border ${isDark ? 'bg-[#1b263b]/70 border-blue-800/40' : 'bg-white border-slate-200'}`}>
               <span className={`text-[9px] font-black uppercase tracking-wider block ${isDark ? 'text-blue-300/60' : 'text-slate-500'}`}>
                 Cardiovascular Strain
               </span>
@@ -632,7 +632,7 @@ export const BiometricSummaryWidget: React.FC<BiometricSummaryWidgetProps> = ({ 
               </span>
             </div>
 
-            <div className={`p-2.5 rounded-xl border ${isDark ? 'bg-[#1b263b]/70 border-blue-800/40' : 'bg-white border-slate-200'}`}>
+            <div className={`p-2.5 rounded-none border ${isDark ? 'bg-[#1b263b]/70 border-blue-800/40' : 'bg-white border-slate-200'}`}>
               <span className={`text-[9px] font-black uppercase tracking-wider block ${isDark ? 'text-blue-300/60' : 'text-slate-500'}`}>
                 Arterial Pressure
               </span>

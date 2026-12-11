@@ -26,6 +26,7 @@ import LandingPage from './components/LandingPage';
 import FloatingChatBot from './components/FloatingChatBot';
 import SuperAdminGoogleMap from './components/SuperAdminGoogleMap';
 import { MapsProviderRoot } from './components/MapsProviderWrapper';
+import AppErrorBoundary from './components/AppErrorBoundary';
 import { User, DynamicRACI } from './types';
 import { INITIAL_RACI } from './constants';
 // @ts-ignore
@@ -244,7 +245,7 @@ const App: React.FC = () => {
           </p>
           <button 
             onClick={() => setActiveTab('dashboard')}
-            className="mt-8 px-6 py-2 bg-emerald-500 text-white font-bold rounded-xl text-xs uppercase"
+            className="mt-8 px-6 py-2 bg-emerald-500 text-white font-bold rounded-none text-xs uppercase"
           >
             Return to Dashboard
           </button>
@@ -274,21 +275,21 @@ const App: React.FC = () => {
       case 'operations':
         return (
           <div className="space-y-8 h-full">
-            <div className={`flex items-center justify-between p-4 rounded-2xl border ${isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 shadow-sm'} mb-4`}>
+            <div className={`flex items-center justify-between p-4 rounded-none border ${isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 shadow-sm'} mb-4`}>
                <div>
                   <h3 className={`text-sm font-black uppercase tracking-widest ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>Operational Spatial Feed</h3>
                   <p className={`text-[10px] ${isDarkMode ? 'text-slate-400' : 'text-slate-400'} font-bold`}>Syncing regional logistics with secondary analyzer.</p>
                </div>
                <button 
                 onClick={toggleGISBot}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg ${isGISBotOpen ? 'bg-amber-600 text-white shadow-amber-600/30' : (isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700' : 'bg-amber-50 text-amber-600 border border-amber-100 shadow-amber-500/20 hover:bg-amber-600 hover:text-white')}`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-none text-[10px] font-black uppercase tracking-widest transition-all shadow-lg ${isGISBotOpen ? 'bg-amber-600 text-white shadow-amber-600/30' : (isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700' : 'bg-amber-50 text-amber-600 border border-amber-100 shadow-amber-500/20 hover:bg-amber-600 hover:text-white')}`}
                >
                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
                  {isGISBotOpen ? 'Minimize GeoBot' : 'Launch GeoBot Analyzer'}
                </button>
             </div>
             <OperationsManager isDarkMode={isDarkMode} />
-            <div className={`h-[400px] rounded-2xl overflow-hidden border ${isDarkMode ? 'border-slate-800' : 'border-slate-200 shadow-sm'}`}>
+            <div className={`h-[400px] rounded-none overflow-hidden border ${isDarkMode ? 'border-slate-800' : 'border-slate-200 shadow-sm'}`}>
                <HealthMap variant="operations" isAnalyzerOpen={isGISBotOpen} onToggleAnalyzer={toggleGISBot} isDarkMode={isDarkMode} userEmail={user.email} />
             </div>
           </div>
@@ -376,21 +377,21 @@ const App: React.FC = () => {
       case 'healthOpsHub':
         return (
           <div className="space-y-8 h-full">
-            <div className={`flex items-center justify-between p-4 rounded-2xl border ${isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 shadow-sm'} mb-4`}>
+            <div className={`flex items-center justify-between p-4 rounded-none border ${isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 shadow-sm'} mb-4`}>
                <div>
                   <h3 className={`text-sm font-black uppercase tracking-widest ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>Operational Spatial Feed</h3>
                   <p className={`text-[10px] ${isDarkMode ? 'text-slate-400' : 'text-slate-400'} font-bold`}>Syncing regional logistics with secondary analyzer.</p>
                </div>
                <button 
                 onClick={toggleGISBot}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg ${isGISBotOpen ? 'bg-amber-600 text-white shadow-amber-600/30' : (isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700' : 'bg-amber-50 text-amber-600 border border-amber-100 shadow-amber-500/20 hover:bg-amber-600 hover:text-white')}`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-none text-[10px] font-black uppercase tracking-widest transition-all shadow-lg ${isGISBotOpen ? 'bg-amber-600 text-white shadow-amber-600/30' : (isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700' : 'bg-amber-50 text-amber-600 border border-amber-100 shadow-amber-500/20 hover:bg-amber-600 hover:text-white')}`}
                >
                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
                  {isGISBotOpen ? 'Minimize GeoBot' : 'Launch GeoBot Analyzer'}
                </button>
             </div>
             <OperationsManager isDarkMode={isDarkMode} />
-            <div className={`h-[400px] rounded-2xl overflow-hidden border ${isDarkMode ? 'border-slate-800' : 'border-slate-200 shadow-sm'}`}>
+            <div className={`h-[400px] rounded-none overflow-hidden border ${isDarkMode ? 'border-slate-800' : 'border-slate-200 shadow-sm'}`}>
                <HealthMap variant="operations" isAnalyzerOpen={isGISBotOpen} onToggleAnalyzer={toggleGISBot} isDarkMode={isDarkMode} userEmail={user.email} />
             </div>
           </div>
@@ -442,7 +443,7 @@ const App: React.FC = () => {
       >
         {isAlertActive && (
           <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[100] animate-in slide-in-from-top duration-300">
-            <div className="bg-rose-600 text-white px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-rose-400">
+            <div className="bg-rose-600 text-white px-6 py-3 rounded-none shadow-2xl flex items-center gap-3 border border-rose-400">
               <div className="w-2 h-2 bg-white rounded-full animate-ping"></div>
               <span className="text-xs font-black uppercase tracking-[0.2em]">Emergency Protocol: Area SA-3 High Inflow</span>
             </div>
@@ -466,7 +467,7 @@ const App: React.FC = () => {
           <div className="relative z-10 flex items-center justify-between">
             {/* Search Input Box with Interactive Dropdown */}
             <div ref={searchContainerRef} className="relative flex items-center gap-4 flex-1 max-w-md">
-              <div className={`flex items-center gap-3 px-4 py-2 rounded-xl border w-full transition-all duration-300 ${
+              <div className={`flex items-center gap-3 px-4 py-2 rounded-none border w-full transition-all duration-300 ${
                 isDarkMode 
                   ? 'bg-slate-900/95 border-slate-800/90 focus-within:border-amber-500/80 focus-within:ring-2 focus-within:ring-amber-500/10 shadow-inner' 
                   : 'bg-white border-slate-200/90 focus-within:border-amber-500/80 focus-within:ring-2 focus-within:ring-amber-500/10 shadow-sm'
@@ -511,12 +512,12 @@ const App: React.FC = () => {
                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
                   </button>
                 )}
-                <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[9px] font-mono text-slate-400 bg-black/20 rounded border border-white/10 shrink-0">⌘K</kbd>
+                <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[9px] font-mono text-slate-400 bg-black/20 rounded-none border border-white/10 shrink-0">⌘K</kbd>
               </div>
 
               {/* Autocomplete / Navigation Dropdown */}
               {isSearchOpen && (
-                <div className={`absolute top-full left-0 right-0 mt-2 rounded-2xl shadow-2xl border backdrop-blur-xl z-50 overflow-hidden animate-in fade-in-50 slide-in-from-top-2 duration-200 ${
+                <div className={`absolute top-full left-0 right-0 mt-2 rounded-none shadow-2xl border backdrop-blur-xl z-50 overflow-hidden animate-in fade-in-50 slide-in-from-top-2 duration-200 ${
                   isDarkMode ? 'bg-slate-900/98 border-blue-900/50 text-slate-100' : 'bg-white/98 border-slate-200 text-slate-800'
                 }`}>
                   <div className="p-2 border-b border-white/5 flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-slate-400 px-3">
@@ -534,7 +535,7 @@ const App: React.FC = () => {
                           key={item.id}
                           onClick={() => handleSelectModule(item.id)}
                           onMouseEnter={() => setSearchSelectedIndex(idx)}
-                          className={`w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors ${
+                          className={`w-full text-left px-3 py-2.5 rounded-none flex items-center justify-between gap-3 transition-colors ${
                             idx === searchSelectedIndex
                               ? (isDarkMode ? 'bg-blue-600/30 text-amber-300' : 'bg-amber-50 text-amber-900')
                               : (isDarkMode ? 'hover:bg-white/5' : 'hover:bg-slate-50')
@@ -543,7 +544,7 @@ const App: React.FC = () => {
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
                               <span className="text-xs font-black truncate">{item.name}</span>
-                              <span className={`text-[9px] px-1.5 py-0.5 rounded font-black uppercase tracking-widest ${
+                              <span className={`text-[9px] px-1.5 py-0.5 rounded-none font-black uppercase tracking-widest ${
                                 item.category === 'Clinical' ? 'bg-emerald-500/20 text-emerald-400' :
                                 item.category === 'Certificates' ? 'bg-amber-500/20 text-amber-400' :
                                 item.category === 'Operations' ? 'bg-blue-500/20 text-blue-400' :
@@ -570,7 +571,7 @@ const App: React.FC = () => {
               {/* AI Assistant Label Button */}
               <button 
                 onClick={() => setActiveTab('assistant')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all duration-300 group ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-none border transition-all duration-300 group ${
                   activeTab === 'assistant' 
                     ? 'bg-amber-500 border-amber-400 text-white shadow-[0_10px_25px_rgba(245,158,11,0.2)]' 
                     : (isDarkMode ? 'bg-slate-900/95 border-slate-800 text-amber-500 hover:bg-slate-800' : 'bg-white border-slate-200 text-amber-500 hover:bg-amber-50/50')
@@ -586,7 +587,7 @@ const App: React.FC = () => {
               {/* GIS Analyzer Link in Header */}
               <button 
                 onClick={toggleGISBot}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all duration-300 group ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-none border transition-all duration-300 group ${
                   isGISBotOpen 
                     ? 'bg-amber-500 border-amber-400 text-white shadow-[0_10px_25px_rgba(245,158,11,0.2)]' 
                     : (isDarkMode ? 'bg-slate-900/95 border-slate-800 text-amber-500 hover:bg-slate-800' : 'bg-white border-slate-200 text-amber-500 hover:bg-amber-50/50')
@@ -602,7 +603,7 @@ const App: React.FC = () => {
               {/* Theme Toggle Button */}
               <button 
                 onClick={() => setIsDarkMode(!isDarkMode)}
-                className={`p-2.5 rounded-xl border transition-all duration-300 group ${
+                className={`p-2.5 rounded-none border transition-all duration-300 group ${
                   isDarkMode 
                     ? 'bg-slate-900/95 border-slate-800 text-amber-400 hover:bg-slate-800 shadow-[0_0_15px_rgba(251,191,36,0.1)]' 
                     : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50 shadow-sm'
@@ -623,7 +624,7 @@ const App: React.FC = () => {
               {/* User Profile Navigation Link */}
               <button 
                 onClick={() => setActiveTab('profile')}
-                className={`flex items-center gap-3 px-4 py-1.5 rounded-xl border transition-all duration-300 group hover:scale-[1.02] cursor-pointer text-left ${
+                className={`flex items-center gap-3 px-4 py-1.5 rounded-none border transition-all duration-300 group hover:scale-[1.02] cursor-pointer text-left ${
                   activeTab === 'profile'
                     ? 'bg-amber-500/15 border-amber-500 text-amber-400 ring-2 ring-amber-500/20 shadow-md'
                     : (isDarkMode ? 'bg-slate-900/95 border-slate-800/90 hover:border-blue-700/80 shadow-inner' : 'bg-white border-slate-200/90 hover:border-slate-300 shadow-sm')
@@ -637,7 +638,7 @@ const App: React.FC = () => {
                     <p className={`text-[9px] font-black uppercase tracking-widest ${isDarkMode ? 'text-emerald-400' : 'text-emerald-700'}`}>{user.role.replace('_', ' ')}</p>
                   </div>
                 </div>
-                <div className="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-white font-black text-xs shadow-lg border border-white/10 shrink-0 group-hover:bg-amber-500 transition-colors">
+                <div className="w-9 h-9 rounded-none bg-slate-800 flex items-center justify-center text-white font-black text-xs shadow-lg border border-white/10 shrink-0 group-hover:bg-amber-500 transition-colors">
                   {user.fullName.split(' ').map(n => n[0]).join('')}
                 </div>
               </button>
@@ -661,7 +662,7 @@ const App: React.FC = () => {
           <div className={`relative z-10 w-full transition-all duration-500 ${isSidebarCollapsed ? 'pl-20' : 'pl-64'} ${isRightPanelCollapsed ? 'pr-12' : 'pr-80'}`}>
             <div className="px-8 md:px-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-amber-500 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-amber-500/20 ring-4 ring-amber-500/15 shrink-0 transition-transform group-hover:scale-105 duration-300">
+                <div className="w-12 h-12 bg-amber-500 rounded-none flex items-center justify-center text-white shadow-lg shadow-amber-500/20 ring-4 ring-amber-500/15 shrink-0 transition-transform group-hover:scale-105 duration-300">
                   <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
@@ -764,7 +765,7 @@ const App: React.FC = () => {
                   </p>
                 </div>
               </div>
-              <div className="bg-slate-950/60 border border-white/10 px-4 py-2 rounded-xl backdrop-blur-md flex items-center gap-2 self-start md:self-auto text-[10px] font-black uppercase tracking-widest text-blue-300">
+              <div className="bg-slate-950/60 border border-white/10 px-4 py-2 rounded-none backdrop-blur-md flex items-center gap-2 self-start md:self-auto text-[10px] font-black uppercase tracking-widest text-blue-300">
                 <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></div>
                 <span>Secured Workspace Active</span>
               </div>
@@ -775,7 +776,13 @@ const App: React.FC = () => {
         {/* Content Area with perfect padding and max-width column centering */}
         <div className="max-w-5xl mx-auto px-8 md:px-12 pt-8 pb-32">
           <div className={isDarkMode ? 'dark-theme-content' : ''}>
-            {renderContent()}
+            <AppErrorBoundary
+              resetKey={activeTab}
+              fallbackTitle="Module Loading Error"
+              onReset={() => setActiveTab('dashboard')}
+            >
+              {renderContent()}
+            </AppErrorBoundary>
           </div>
         </div>
 
@@ -790,10 +797,10 @@ const App: React.FC = () => {
           } px-8`}
         >
           {isGISBotOpen && (
-            <div className="flex flex-col h-full bg-slate-900 rounded-t-[3rem] shadow-[0_-20px_80px_rgba(0,0,0,0.4)] border-t border-x border-white/10 overflow-hidden animate-in slide-in-from-bottom duration-700">
+            <div className="flex flex-col h-full bg-slate-900 rounded-none shadow-[0_-20px_80px_rgba(0,0,0,0.4)] border-t border-x border-white/10 overflow-hidden animate-in slide-in-from-bottom duration-700">
               <div className="px-10 py-6 border-b border-white/5 flex items-center justify-between bg-[#0A1221] backdrop-blur-3xl">
                 <div className="flex items-center gap-6">
-                  <div className="w-14 h-14 bg-amber-500 rounded-2xl flex items-center justify-center text-white shadow-2xl shadow-amber-500/20">
+                  <div className="w-14 h-14 bg-amber-500 rounded-none flex items-center justify-center text-white shadow-2xl shadow-amber-500/20">
                     <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                     </svg>
@@ -817,14 +824,14 @@ const App: React.FC = () => {
                       href="https://geobots.xyz/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:bg-white/5 transition-all border border-white/10"
+                      className="w-10 h-10 rounded-none flex items-center justify-center text-slate-400 hover:bg-white/5 transition-all border border-white/10"
                       title="Open in Full Window"
                     >
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                     </a>
                     <button 
                       onClick={toggleGISBot}
-                      className="w-10 h-10 rounded-xl flex items-center justify-center text-rose-400 hover:bg-rose-500/10 transition-all border border-rose-500/20"
+                      className="w-10 h-10 rounded-none flex items-center justify-center text-rose-400 hover:bg-rose-500/10 transition-all border border-rose-500/20"
                       title="Minimize Analyzer"
                     >
                       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" /></svg>

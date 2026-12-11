@@ -34,7 +34,7 @@ const PlanningManager: React.FC<PlanningManagerProps> = ({ isDarkMode }) => {
           <button 
             onClick={handleStressTest}
             disabled={isStressTesting}
-            className={`px-6 py-3 rounded-2xl font-bold transition-all flex items-center gap-2 ${
+            className={`px-6 py-3 rounded-none font-bold transition-all flex items-center gap-2 ${
               isStressTesting 
                 ? 'bg-rose-500/10 text-rose-500 cursor-not-allowed border border-rose-500/20' 
                 : 'bg-slate-900 text-white hover:bg-slate-800 shadow-xl shadow-slate-900/10'
@@ -49,8 +49,8 @@ const PlanningManager: React.FC<PlanningManagerProps> = ({ isDarkMode }) => {
       {/* High Density KPI Rail */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {planningStats.map((stat, i) => (
-          <div key={i} className={`p-6 rounded-[2rem] border transition-all hover:shadow-lg ${isDarkMode ? 'bg-slate-900 border-slate-800 hover:border-blue-500/30' : 'bg-white border-slate-100 hover:border-blue-200'}`}>
-            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 ${isDarkMode ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' : 'bg-blue-50 text-blue-600 border border-blue-100'}`}>
+          <div key={i} className={`p-6 rounded-none border transition-all hover:shadow-lg ${isDarkMode ? 'bg-slate-900 border-slate-800 hover:border-blue-500/30' : 'bg-white border-slate-100 hover:border-blue-200'}`}>
+            <div className={`w-12 h-12 rounded-none flex items-center justify-center mb-4 ${isDarkMode ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' : 'bg-blue-50 text-blue-600 border border-blue-100'}`}>
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={stat.icon} />
               </svg>
@@ -60,7 +60,7 @@ const PlanningManager: React.FC<PlanningManagerProps> = ({ isDarkMode }) => {
               <span className={`text-2xl font-black ${isDarkMode ? 'text-slate-100' : 'text-slate-800'}`}>{stat.val}</span>
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">{stat.unit}</span>
             </div>
-            <div className={`mt-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[9px] font-black uppercase tracking-widest ${
+            <div className={`mt-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[9px] font-black uppercase tracking-widest ${
               stat.trend.includes('+') ? 'bg-emerald-50 text-emerald-600' : 'bg-blue-50 text-blue-600'
             }`}>
               {stat.trend}
@@ -71,7 +71,7 @@ const PlanningManager: React.FC<PlanningManagerProps> = ({ isDarkMode }) => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 h-[600px]">
         {/* Spatial BI Engine (Map View) */}
-        <div className={`lg:col-span-2 rounded-[2.5rem] border shadow-sm overflow-hidden relative group transition-colors ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
+        <div className={`lg:col-span-2 rounded-none border shadow-sm overflow-hidden relative group transition-colors ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
           <div className="absolute top-6 left-6 z-[20] flex flex-col gap-2">
             {[
               { id: 'population', label: 'Demographics Heatmap', icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857' },
@@ -81,7 +81,7 @@ const PlanningManager: React.FC<PlanningManagerProps> = ({ isDarkMode }) => {
               <button 
                 key={layer.id}
                 onClick={() => setActiveLayer(layer.id as any)}
-                className={`flex items-center gap-3 px-4 py-2.5 rounded-xl border text-[10px] font-black uppercase tracking-widest transition-all backdrop-blur-md shadow-lg ${
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-none border text-[10px] font-black uppercase tracking-widest transition-all backdrop-blur-md shadow-lg ${
                   activeLayer === layer.id 
                     ? 'bg-blue-600 text-white border-blue-500' 
                     : (isDarkMode ? 'bg-slate-950/80 text-slate-400 border-slate-800' : 'bg-white/80 text-slate-600 border-slate-100')
@@ -97,7 +97,7 @@ const PlanningManager: React.FC<PlanningManagerProps> = ({ isDarkMode }) => {
             <HealthMap variant="optimizer" />
             {isStressTesting && (
               <div className="absolute inset-0 bg-rose-500/10 backdrop-blur-[1px] pointer-events-none z-[30] flex items-center justify-center">
-                 <div className="bg-rose-600 text-white px-8 py-4 rounded-3xl shadow-2xl flex items-center gap-4 animate-bounce border border-rose-400">
+                 <div className="bg-rose-600 text-white px-8 py-4 rounded-none shadow-2xl flex items-center gap-4 animate-bounce border border-rose-400">
                     <div className="w-4 h-4 bg-white rounded-full animate-ping"></div>
                     <span className="text-sm font-black uppercase tracking-[0.2em]">Regional Overload: Simulating Surge Impact</span>
                  </div>
@@ -107,7 +107,7 @@ const PlanningManager: React.FC<PlanningManagerProps> = ({ isDarkMode }) => {
         </div>
 
         {/* Tactical Planning Panel */}
-        <div className={`rounded-[2.5rem] border shadow-sm p-8 overflow-y-auto custom-scrollbar transition-colors ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
+        <div className={`rounded-none border shadow-sm p-8 overflow-y-auto custom-scrollbar transition-colors ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
           <div className="mb-8">
             <h3 className={`text-xl font-bold mb-1 transition-colors ${isDarkMode ? 'text-slate-100' : 'text-slate-800'}`}>Optimization Targets</h3>
             <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">Prioritized System Improvements</p>
@@ -117,13 +117,13 @@ const PlanningManager: React.FC<PlanningManagerProps> = ({ isDarkMode }) => {
             {MOCK_SERVICE_AREAS.map(area => {
               const stress = area.efficiencyScore < 80 ? 'high' : area.efficiencyScore < 90 ? 'med' : 'low';
               return (
-                <div key={area.id} className={`p-5 rounded-3xl border transition-all hover:-translate-y-1 ${isDarkMode ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200 shadow-sm'}`}>
+                <div key={area.id} className={`p-5 rounded-none border transition-all hover:-translate-y-1 ${isDarkMode ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200 shadow-sm'}`}>
                   <div className="flex justify-between items-start mb-4">
                     <div>
                       <h4 className={`text-sm font-black transition-colors ${isDarkMode ? 'text-slate-200' : 'text-slate-800'}`}>{area.name}</h4>
                       <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">District Area SA-3</p>
                     </div>
-                    <div className={`px-2 py-0.5 rounded-lg text-[9px] font-black uppercase tracking-widest ${
+                    <div className={`px-2 py-0.5 rounded-none text-[9px] font-black uppercase tracking-widest ${
                       stress === 'high' ? 'bg-rose-500/10 text-rose-500' : stress === 'med' ? 'bg-amber-500/10 text-amber-500' : 'bg-emerald-500/10 text-emerald-500'
                     }`}>
                       {stress} Load
@@ -142,7 +142,7 @@ const PlanningManager: React.FC<PlanningManagerProps> = ({ isDarkMode }) => {
                     </div>
                   </div>
 
-                  <button className={`w-full mt-6 py-2.5 rounded-xl border text-[9px] font-black uppercase tracking-[0.2em] transition-all ${
+                  <button className={`w-full mt-6 py-2.5 rounded-none border text-[9px] font-black uppercase tracking-[0.2em] transition-all ${
                     isDarkMode ? 'bg-slate-900 border-slate-800 text-slate-400 hover:text-emerald-400 hover:border-emerald-500/30' : 'bg-white border-slate-200 text-slate-500 hover:text-emerald-600 hover:border-emerald-500'
                   }`}>
                     Allocate Resources
@@ -152,7 +152,7 @@ const PlanningManager: React.FC<PlanningManagerProps> = ({ isDarkMode }) => {
             })}
           </div>
 
-          <div className={`mt-8 p-6 rounded-3xl border transition-colors ${isDarkMode ? 'bg-blue-900/10 border-blue-500/20' : 'bg-blue-50 border-blue-100'}`}>
+          <div className={`mt-8 p-6 rounded-none border transition-colors ${isDarkMode ? 'bg-blue-900/10 border-blue-500/20' : 'bg-blue-50 border-blue-100'}`}>
              <h5 className={`text-xs font-black uppercase tracking-widest mb-3 flex items-center gap-2 ${isDarkMode ? 'text-blue-400' : 'text-blue-600'}`}>
                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                Planning Insight

@@ -35,7 +35,7 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
             Integrated Manufacturing Execution (MES), Resource Planning (ERP), and Supply Chain (SCM) for regional health nodes.
           </p>
         </div>
-        <div className="flex gap-2 p-1 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl overflow-x-auto">
+        <div className="flex gap-2 p-1 bg-white/10 backdrop-blur-md rounded-none border border-white/10 shadow-xl overflow-x-auto">
           {[
             { id: 'mes', label: 'Manufacturing (MES)', icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16' },
             { id: 'erp', label: 'Resources (ERP)', icon: 'M9 17v-2a2 2 0 012-2h3m4 9V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.667' },
@@ -45,7 +45,7 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
             <button
               key={tab.id}
               onClick={() => setActiveSection(tab.id as any)}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-none text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
                 activeSection === tab.id 
                   ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/20' 
                   : 'text-slate-400 hover:text-amber-500'
@@ -61,7 +61,7 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
       {activeSection === 'mes' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
-            <div className={`p-8 rounded-[2.5rem] border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
+            <div className={`p-8 rounded-none border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
               <div className="flex items-center justify-between mb-8">
                 <div>
                    <h3 className="text-xl font-bold mb-1">Execution Pipeline</h3>
@@ -69,7 +69,7 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
                 </div>
                 <button 
                   onClick={handleSimulatePlan}
-                  className="px-6 py-2.5 bg-slate-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-slate-800 transition-all flex items-center gap-2"
+                  className="px-6 py-2.5 bg-slate-900 text-white rounded-none text-[10px] font-black uppercase tracking-widest hover:bg-slate-800 transition-all flex items-center gap-2"
                 >
                   {isSimulationRunning && <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></div>}
                   {isSimulationRunning ? 'Running Optimizers...' : 'Optimize Batch Flow'}
@@ -78,10 +78,10 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
 
               <div className="space-y-4">
                 {MOCK_PRODUCTION_ORDERS.map(order => (
-                  <div key={order.id} className={`p-6 rounded-3xl border transition-all hover:-translate-y-1 ${isDarkMode ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-100'}`}>
+                  <div key={order.id} className={`p-6 rounded-none border transition-all hover:-translate-y-1 ${isDarkMode ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-100'}`}>
                     <div className="flex justify-between items-center mb-4">
                        <div className="flex items-center gap-3">
-                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-black ${getStatusColor(order.status)}`}>
+                          <div className={`w-10 h-10 rounded-none flex items-center justify-center font-black ${getStatusColor(order.status)}`}>
                              {order.itemName.charAt(0)}
                           </div>
                           <div>
@@ -89,7 +89,7 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
                              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Priority: {order.priority}</p>
                           </div>
                        </div>
-                       <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${getStatusColor(order.status)}`}>
+                       <span className={`px-3 py-1 rounded-none text-[9px] font-black uppercase tracking-widest ${getStatusColor(order.status)}`}>
                          {order.status}
                        </span>
                     </div>
@@ -114,7 +114,7 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
           </div>
 
           <div className="space-y-6">
-             <div className={`p-8 rounded-[2.5rem] border shadow-sm ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
+             <div className={`p-8 rounded-none border shadow-sm ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
                 <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-6">Equipment Lifecycle</h4>
                 <div className="space-y-6">
                    {[
@@ -138,10 +138,10 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
                      </div>
                    ))}
                 </div>
-                <button className="w-full mt-8 py-3 bg-blue-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/20">Open Equipment Console</button>
+                <button className="w-full mt-8 py-3 bg-blue-600 text-white rounded-none text-[10px] font-black uppercase tracking-widest hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/20">Open Equipment Console</button>
              </div>
 
-             <div className="bg-slate-900 rounded-[2.5rem] p-8 text-white relative overflow-hidden group shadow-2xl">
+             <div className="bg-slate-900 rounded-none p-8 text-white relative overflow-hidden group shadow-2xl">
                 <div className="absolute -right-8 -top-8 w-24 h-24 bg-amber-500/10 rounded-full group-hover:scale-150 transition-transform"></div>
                 <h5 className="text-[10px] font-black text-amber-400 uppercase tracking-widest mb-3">Industrial Directive</h5>
                 <p className="text-xs leading-relaxed opacity-80 font-medium italic">
@@ -160,7 +160,7 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
             { label: 'Workforce Efficiency', val: '94.8%', trend: 'Steady', sub: 'Regional Average' },
             { label: 'Regulatory Compliance', val: '100%', trend: 'Locked', sub: 'Audit Ready' }
           ].map((stat, i) => (
-            <div key={i} className={`p-8 rounded-[2.5rem] border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
+            <div key={i} className={`p-8 rounded-none border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">{stat.label}</p>
               <h4 className="text-3xl font-black mb-1">{stat.val}</h4>
               <div className="flex justify-between items-center">
@@ -170,7 +170,7 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
             </div>
           ))}
 
-          <div className={`lg:col-span-4 p-8 rounded-[2.5rem] border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
+          <div className={`lg:col-span-4 p-8 rounded-none border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
              <h3 className="text-xl font-bold mb-6">Financial Allocation & Resource Modeling</h3>
              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                 <div className="space-y-6">
@@ -187,7 +187,7 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
                       ))}
                    </div>
                 </div>
-                <div className="bg-slate-50 rounded-3xl p-8 border border-slate-100 flex items-center justify-center">
+                <div className="bg-slate-50 rounded-none p-8 border border-slate-100 flex items-center justify-center">
                    <div className="text-center">
                       <div className="w-32 h-32 rounded-full border-[12px] border-blue-500 border-r-emerald-500 border-b-amber-500 border-l-slate-200 flex items-center justify-center mb-4 mx-auto">
                         <span className="text-lg font-black text-slate-800">100%</span>
@@ -203,9 +203,9 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
       {activeSection === 'scm' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
-            <div className={`rounded-[3rem] border shadow-sm overflow-hidden h-[500px] relative transition-colors ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
+            <div className={`rounded-none border shadow-sm overflow-hidden h-[500px] relative transition-colors ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
               <div className="absolute top-8 left-8 z-[20] flex flex-col gap-2">
-                 <div className="bg-white/90 backdrop-blur px-6 py-3 rounded-2xl shadow-2xl border border-slate-100">
+                 <div className="bg-white/90 backdrop-blur px-6 py-3 rounded-none shadow-2xl border border-slate-100">
                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Global Logistics Flow</p>
                    <h3 className="text-sm font-black text-slate-800 uppercase italic">Real-time SCM Asset Tracking</h3>
                  </div>
@@ -215,12 +215,12 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
           </div>
           
           <div className="space-y-6">
-             <div className={`p-8 rounded-[2.5rem] border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
+             <div className={`p-8 rounded-none border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
                 <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-6">Active Logistics Fleet</h4>
                 <div className="space-y-4">
                    {MOCK_TRANSPORTS.filter(t => t.type === 'logistics-truck').map(unit => (
-                     <div key={unit.id} className="p-5 rounded-3xl bg-slate-50 border border-slate-100 flex items-center gap-4 group hover:border-blue-200 transition-all">
-                        <div className="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-blue-500">
+                     <div key={unit.id} className="p-5 rounded-none bg-slate-50 border border-slate-100 flex items-center gap-4 group hover:border-blue-200 transition-all">
+                        <div className="w-10 h-10 bg-white rounded-none shadow-sm flex items-center justify-center text-blue-500">
                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 v2M7 7h10" /></svg>
                         </div>
                         <div className="flex-1 min-w-0">
@@ -231,10 +231,10 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
                      </div>
                    ))}
                 </div>
-                <button className="w-full mt-8 py-3 bg-emerald-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-emerald-700 transition-all shadow-xl shadow-emerald-500/20">Open Fleet Command</button>
+                <button className="w-full mt-8 py-3 bg-emerald-600 text-white rounded-none text-[10px] font-black uppercase tracking-widest hover:bg-emerald-700 transition-all shadow-xl shadow-emerald-500/20">Open Fleet Command</button>
              </div>
 
-             <div className={`p-8 rounded-[2.5rem] border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
+             <div className={`p-8 rounded-none border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
                 <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-6">Asset Capacity Pulse</h4>
                 <div className="space-y-6">
                    <div>
@@ -263,7 +263,7 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
 
       {activeSection === 'assets' && (
         <div className="space-y-8">
-           <div className={`p-10 rounded-[3rem] border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
+           <div className={`p-10 rounded-none border shadow-sm transition-colors ${isDarkMode ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
               <div className="flex items-center justify-between mb-10">
                  <div>
                     <h3 className="text-2xl font-black italic uppercase tracking-tighter">Regional Health Assets</h3>
@@ -283,12 +283,12 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {MOCK_INVENTORY.map(item => (
-                  <div key={item.id} className="p-8 rounded-[2rem] bg-slate-50/50 border border-slate-100 hover:shadow-xl hover:bg-white hover:border-emerald-200 transition-all group">
+                  <div key={item.id} className="p-8 rounded-none bg-slate-50/50 border border-slate-100 hover:shadow-xl hover:bg-white hover:border-emerald-200 transition-all group">
                      <div className="flex justify-between items-start mb-6">
-                        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center font-black text-xl transition-transform group-hover:scale-110 ${getStatusColor(item.status)}`}>
+                        <div className={`w-14 h-14 rounded-none flex items-center justify-center font-black text-xl transition-transform group-hover:scale-110 ${getStatusColor(item.status)}`}>
                            {item.name.charAt(0)}
                         </div>
-                        <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${getStatusColor(item.status)}`}>
+                        <span className={`px-3 py-1 rounded-none text-[9px] font-black uppercase tracking-widest ${getStatusColor(item.status)}`}>
                            {item.status}
                         </span>
                      </div>
@@ -313,9 +313,9 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
       )}
 
       {activeSection !== 'scm' && (
-        <div className={`rounded-[3rem] border shadow-sm overflow-hidden h-[420px] relative transition-colors ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
+        <div className={`rounded-none border shadow-sm overflow-hidden h-[420px] relative transition-colors ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
           <div className="absolute top-6 left-6 z-[20]">
-            <div className="bg-white/95 backdrop-blur px-5 py-2.5 rounded-2xl shadow-lg border border-slate-100">
+            <div className="bg-white/95 backdrop-blur px-5 py-2.5 rounded-none shadow-lg border border-slate-100">
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Regional Pharma Telemetry</p>
               <h3 className="text-xs font-black text-slate-800 uppercase italic">Google Maps Distribution Network</h3>
             </div>

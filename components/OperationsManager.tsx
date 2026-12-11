@@ -43,12 +43,12 @@ const OperationsManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
           <h2 className={`text-2xl font-bold transition-colors ${isDark ? 'text-blue-50' : 'text-slate-800'}`}>Operational Management</h2>
           <p className={`${isDark ? 'text-blue-200/60' : 'text-slate-500'}`}>Real-time oversight of resources, logistics, and compliance frameworks.</p>
         </div>
-        <div className={`flex p-1 rounded-2xl shadow-xl overflow-hidden border ${isDark ? 'bg-[#1b263b] border-blue-800/30 backdrop-blur-md' : 'bg-slate-100 border-slate-200 bg-white/50'}`}>
+        <div className={`flex p-1 rounded-none shadow-xl overflow-hidden border ${isDark ? 'bg-[#1b263b] border-blue-800/30 backdrop-blur-md' : 'bg-slate-100 border-slate-200 bg-white/50'}`}>
           {['inventory', 'transports', 'services', 'compliance', 'safety'].map(view => (
             <button 
               key={view}
               onClick={() => setActiveView(view as any)}
-              className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
+              className={`px-4 py-2 rounded-none text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
                 activeView === view 
                   ? (view === 'safety' ? 'bg-blue-600 text-white shadow-lg' : 'bg-emerald-600 text-white shadow-lg') 
                   : (isDark ? 'text-blue-300/60 hover:text-emerald-400' : 'text-slate-600 hover:text-emerald-600')
@@ -71,7 +71,7 @@ const OperationsManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                   <button
                     key={cat}
                     onClick={() => setActiveCompliance(cat)}
-                    className={`px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap ${
+                    className={`px-6 py-2.5 rounded-none text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap ${
                       activeCompliance === cat 
                         ? 'bg-slate-900 text-white border-slate-900 shadow-md' 
                         : 'bg-white text-slate-500 border-slate-100 hover:border-emerald-200'
@@ -84,13 +84,13 @@ const OperationsManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {filteredCompliance.map(kpi => (
-                  <div key={kpi.id} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow group">
+                  <div key={kpi.id} className="bg-white p-6 rounded-none border border-slate-100 shadow-sm hover:shadow-md transition-shadow group">
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{kpi.category} KPI</p>
                         <h4 className="text-lg font-bold text-slate-800">{kpi.name}</h4>
                       </div>
-                      <span className={`px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${getStatusColor(kpi.status)}`}>
+                      <span className={`px-2.5 py-1 rounded-none text-[9px] font-black uppercase tracking-widest ${getStatusColor(kpi.status)}`}>
                         {kpi.status}
                       </span>
                     </div>
@@ -113,7 +113,7 @@ const OperationsManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                 ))}
               </div>
               
-              <div className="bg-slate-900 rounded-[2.5rem] p-8 text-white relative overflow-hidden group shadow-2xl">
+              <div className="bg-slate-900 rounded-none p-8 text-white relative overflow-hidden group shadow-2xl">
                 <div className="absolute -right-8 -top-8 w-24 h-24 bg-emerald-500/10 rounded-full group-hover:scale-150 transition-transform"></div>
                 <h5 className="text-[10px] font-black text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944" /></svg>
@@ -126,7 +126,7 @@ const OperationsManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
             </div>
           )}
 
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <div className="bg-white rounded-none shadow-sm border border-slate-100 overflow-hidden">
             {activeView === 'inventory' && (
               <table className="w-full text-left">
                 <thead className="bg-slate-50 border-b border-slate-100">
@@ -142,7 +142,7 @@ const OperationsManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                     <tr key={item.id} className="hover:bg-slate-50/50 transition-colors">
                       <td className="px-6 py-4 font-bold text-slate-800 text-sm">{item.name}</td>
                       <td className="px-6 py-4 text-[10px] font-bold uppercase text-slate-400">{item.category}</td>
-                      <td className="px-6 py-4"><span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${getStatusColor(item.status)}`}>{item.status}</span></td>
+                      <td className="px-6 py-4"><span className={`px-2.5 py-1 rounded-none text-[10px] font-bold uppercase ${getStatusColor(item.status)}`}>{item.status}</span></td>
                       <td className="px-6 py-4 text-right text-xs text-slate-400">{item.lastRestocked}</td>
                     </tr>
                   ))}
@@ -165,7 +165,7 @@ const OperationsManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                     <tr key={unit.id} onClick={() => handleVehicleClick(unit)} className="hover:bg-slate-50 cursor-pointer group transition-colors">
                       <td className="px-8 py-6 font-bold text-slate-800">{unit.plate}</td>
                       <td className="px-8 py-6 text-xs font-medium text-slate-600 capitalize">{unit.type.replace('-', ' ')}</td>
-                      <td className="px-8 py-6"><span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${getStatusColor(unit.status)}`}>{unit.status}</span></td>
+                      <td className="px-8 py-6"><span className={`px-2.5 py-1 rounded-none text-[10px] font-bold uppercase ${getStatusColor(unit.status)}`}>{unit.status}</span></td>
                       <td className="px-8 py-6 text-right"><span className="text-[10px] font-black text-blue-600 uppercase tracking-widest group-hover:underline">Open Telemetry</span></td>
                     </tr>
                   ))}
@@ -187,7 +187,7 @@ const OperationsManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                     <tr key={srv.id} className="hover:bg-slate-50/50 transition-colors">
                       <td className="px-6 py-4 font-bold text-slate-800 text-sm">{srv.name}</td>
                       <td className="px-6 py-4 text-xs font-medium text-slate-400">{srv.specialty}</td>
-                      <td className="px-6 py-4 text-right"><span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${getStatusColor(srv.status)}`}>{srv.status}</span></td>
+                      <td className="px-6 py-4 text-right"><span className={`px-2.5 py-1 rounded-none text-[10px] font-bold uppercase ${getStatusColor(srv.status)}`}>{srv.status}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -200,13 +200,13 @@ const OperationsManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
       {/* Detailed Vehicle Modal */}
       {selectedVehicle && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-300">
-          <div className="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="bg-white w-full max-w-2xl rounded-none shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             <div className="p-8 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 bg-slate-900 text-white rounded-2xl flex items-center justify-center shadow-lg"><svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1-1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1" /></svg></div>
+                <div className="w-14 h-14 bg-slate-900 text-white rounded-none flex items-center justify-center shadow-lg"><svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1-1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1" /></svg></div>
                 <div><h3 className="text-2xl font-bold text-slate-800">Unit ID: {selectedVehicle.plate}</h3><p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{selectedVehicle.type}</p></div>
               </div>
-              <button onClick={() => setSelectedVehicle(null)} className="w-12 h-12 flex items-center justify-center rounded-2xl bg-slate-50 text-slate-400 hover:text-rose-500 transition-colors">×</button>
+              <button onClick={() => setSelectedVehicle(null)} className="w-12 h-12 flex items-center justify-center rounded-none bg-slate-50 text-slate-400 hover:text-rose-500 transition-colors">×</button>
             </div>
 
             <div className="flex-1 overflow-y-auto p-8 space-y-8 custom-scrollbar">
@@ -218,18 +218,18 @@ const OperationsManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
               ) : (
                 <>
                   <div className="grid grid-cols-2 gap-6">
-                    <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100">
+                    <div className="p-6 bg-slate-50 rounded-none border border-slate-100">
                       <p className="text-[10px] text-slate-400 font-black uppercase mb-2">Assigned Operator</p>
                       <p className="text-lg font-bold text-slate-800">{selectedVehicle.driverName || 'NEXIS Core'}</p>
                     </div>
-                    <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100">
+                    <div className="p-6 bg-slate-50 rounded-none border border-slate-100">
                       <p className="text-[10px] text-slate-400 font-black uppercase mb-2">Payload Details</p>
                       <p className="text-lg font-bold text-slate-800">{selectedVehicle.currentPayload || 'Operational Ready'}</p>
                     </div>
                   </div>
 
                   {vehicleReport && (
-                    <div className="p-8 rounded-[2.5rem] bg-blue-50 border border-blue-100">
+                    <div className="p-8 rounded-none bg-blue-50 border border-blue-100">
                        <h4 className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-3">AI Integrity Summary</h4>
                        <p className="text-sm leading-relaxed text-blue-800 font-medium italic">"{vehicleReport}"</p>
                     </div>
@@ -237,15 +237,15 @@ const OperationsManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
 
                   <div>
                     <div className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></div>Telemetry Coordinates</div>
-                    <div className="bg-slate-900 text-emerald-400 p-5 rounded-3xl font-mono text-sm shadow-inner flex justify-between"><span>LAT: {selectedVehicle.lat.toFixed(6)}</span><span>LNG: {selectedVehicle.lng.toFixed(6)}</span></div>
+                    <div className="bg-slate-900 text-emerald-400 p-5 rounded-none font-mono text-sm shadow-inner flex justify-between"><span>LAT: {selectedVehicle.lat.toFixed(6)}</span><span>LNG: {selectedVehicle.lng.toFixed(6)}</span></div>
                   </div>
 
                   <div>
                     <div className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div>Fleet Maintenance History</div>
                     <div className="space-y-3">
                       {selectedVehicle.maintenanceLogs?.map((log, i) => (
-                        <div key={i} className="flex gap-4 p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">
-                          <div className="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">✓</div>
+                        <div key={i} className="flex gap-4 p-5 bg-white border border-slate-100 rounded-none shadow-sm">
+                          <div className="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-none flex items-center justify-center shrink-0">✓</div>
                           <div className="flex-1">
                             <p className="text-sm font-bold text-slate-800">{log.description}</p>
                             <p className="text-xs text-slate-400 font-medium">{log.date} • {log.technician}</p>

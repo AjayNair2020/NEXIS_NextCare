@@ -125,7 +125,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogo
             }
           }}
           title={isCollapsed ? item.label : undefined}
-          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 group relative ${
+          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-none transition-all duration-300 group relative ${
             isExactActive
               ? (isDarkMode ? 'bg-blue-600/30 text-blue-100 font-bold border border-blue-500/30' : 'bg-amber-50 text-amber-700 font-bold shadow-sm')
               : isChildActive
@@ -133,7 +133,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogo
                 : (isDarkMode ? 'text-blue-400 hover:bg-white/5 hover:text-blue-50' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700')
           } ${isCollapsed ? 'justify-center' : ''} ${isSubItem ? 'pl-8 py-1.5' : ''}`}
         >
-          <div className={`p-1.5 rounded-lg transition-colors shrink-0 relative ${
+          <div className={`p-1.5 rounded-none transition-colors shrink-0 relative ${
             isExactActive 
               ? 'bg-amber-500 text-white shadow-lg' 
               : isChildActive 
@@ -191,7 +191,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogo
           className={`relative z-10 flex items-center gap-3 w-full cursor-pointer group/logo ${isCollapsed ? 'justify-center' : 'justify-start'}`}
           title="Return to Clinical Command Dashboard"
         >
-          <div className="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center text-white shadow-lg shrink-0 ring-4 ring-amber-500/10 transition-transform group-hover/logo:scale-110">
+          <div className="w-10 h-10 bg-amber-500 rounded-none flex items-center justify-center text-white shadow-lg shrink-0 ring-4 ring-amber-500/10 transition-transform group-hover/logo:scale-110">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
           </div>
           {!isCollapsed && (
@@ -205,7 +205,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogo
       </nav>
 
       <div className={`p-4 border-t transition-all ${isDarkMode ? 'border-blue-900/30' : 'border-slate-100'}`}>
-        <div className={`rounded-[1.5rem] p-5 border relative overflow-hidden group shadow-inner transition-all duration-500 ${isDarkMode ? 'bg-[#1a263e] border-blue-800' : 'bg-slate-50 border-slate-100'} ${isCollapsed ? 'p-3 items-center flex flex-col gap-4' : ''}`}>
+        <div className={`rounded-none p-5 border relative overflow-hidden group shadow-inner transition-all duration-500 ${isDarkMode ? 'bg-[#1a263e] border-blue-800' : 'bg-slate-50 border-slate-100'} ${isCollapsed ? 'p-3 items-center flex flex-col gap-4' : ''}`}>
           
           {!isCollapsed && (
             <button 
@@ -221,7 +221,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogo
           {!isCollapsed ? (
             <>
               <div className="flex items-center gap-3 mb-1">
-                 <div className="w-8 h-8 rounded-lg bg-[#23324a] border border-blue-700/30 flex items-center justify-center text-white font-black text-[10px]">
+                 <div className="w-8 h-8 rounded-none bg-[#23324a] border border-blue-700/30 flex items-center justify-center text-white font-black text-[10px]">
                     {user.fullName.split(' ').map(n => n[0]).join('')}
                  </div>
                  {isProfileExpanded && (
@@ -242,7 +242,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogo
                   {canAccessRBAC && (
                     <button 
                       onClick={() => setActiveTab('rbac')}
-                      className={`w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${activeTab === 'rbac' ? 'bg-amber-500 text-white shadow-lg' : (isDarkMode ? 'bg-white/5 text-blue-200 hover:text-amber-400' : 'bg-white border border-slate-200 text-slate-500 hover:text-amber-600')}`}
+                      className={`w-full flex items-center justify-center gap-2 px-3 py-2 rounded-none text-[10px] font-black uppercase tracking-widest transition-all ${activeTab === 'rbac' ? 'bg-amber-500 text-white shadow-lg' : (isDarkMode ? 'bg-white/5 text-blue-200 hover:text-amber-400' : 'bg-white border border-slate-200 text-slate-500 hover:text-amber-600')}`}
                     >
                       RBAC Console
                     </button>
@@ -260,13 +260,13 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogo
             </>
           ) : (
             <div className="space-y-4 flex flex-col items-center">
-              <div className="w-8 h-8 rounded-lg bg-[#23324a] flex items-center justify-center text-white font-black text-[10px]">
+              <div className="w-8 h-8 rounded-none bg-[#23324a] flex items-center justify-center text-white font-black text-[10px]">
                 {user.fullName.split(' ').map(n => n[0]).join('')}
               </div>
               <button 
                 onClick={onLogout}
                 title="Terminate Session"
-                className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 hover:bg-rose-500 hover:text-white transition-all"
+                className="w-8 h-8 rounded-none bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 hover:bg-rose-500 hover:text-white transition-all"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7" /></svg>
               </button>

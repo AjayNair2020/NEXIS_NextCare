@@ -30,7 +30,7 @@ const OrcHitaGovernance: React.FC<OrcHitaGovernanceProps> = ({ isDarkMode = fals
           <p className={`font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Orchestration of Democratic Participatory Feedback Loops for City Health Operations.</p>
         </div>
         <div className="flex gap-4">
-           <div className={`px-4 py-2 rounded-2xl border flex items-center gap-3 ${isDark ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-emerald-50 border-emerald-100 text-emerald-700'}`}>
+           <div className={`px-4 py-2 rounded-none border flex items-center gap-3 ${isDark ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-emerald-50 border-emerald-100 text-emerald-700'}`}>
               <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
               <span className="text-[10px] font-black uppercase tracking-widest">Feedback Sync: Nominal</span>
            </div>
@@ -46,7 +46,7 @@ const OrcHitaGovernance: React.FC<OrcHitaGovernanceProps> = ({ isDarkMode = fals
                 <button 
                   key={loop.id}
                   onClick={() => setActiveLoop(loop.id)}
-                  className={`w-full text-left p-6 rounded-[2.5rem] border transition-all relative overflow-hidden group ${
+                  className={`w-full text-left p-6 rounded-none border transition-all relative overflow-hidden group ${
                     activeLoop === loop.id 
                       ? 'bg-blue-600 text-white border-blue-500 shadow-2xl scale-[1.02]' 
                       : (isDark ? 'bg-[#23324a] border-blue-800 hover:border-blue-500/30' : 'bg-white border-slate-200/60 hover:border-blue-100 shadow-sm')
@@ -54,7 +54,7 @@ const OrcHitaGovernance: React.FC<OrcHitaGovernanceProps> = ({ isDarkMode = fals
                 >
                    <div className="absolute -right-4 -top-4 w-20 h-20 bg-white/5 rounded-full group-hover:scale-150 transition-transform"></div>
                    <div className="flex justify-between items-start mb-3 relative z-10">
-                      <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg border ${
+                      <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-none border ${
                         activeLoop === loop.id ? 'bg-white/20 border-white/30 text-white' : (isDark ? 'bg-slate-900 text-amber-400 border-white/5' : 'bg-slate-100 text-slate-700 border-slate-200')
                       }`}>
                         {loop.pulse}
@@ -72,7 +72,7 @@ const OrcHitaGovernance: React.FC<OrcHitaGovernanceProps> = ({ isDarkMode = fals
 
         {/* Intelligence Orchestration Workspace */}
         <div className="lg:col-span-2 space-y-8">
-           <div className={`p-10 rounded-[3rem] border transition-all ${isDark ? 'bg-[#23324a] border-blue-800 shadow-2xl text-white' : 'bg-white border-slate-200/60 shadow-sm text-slate-800'}`}>
+           <div className={`p-10 rounded-none border transition-all ${isDark ? 'bg-[#23324a] border-blue-800 shadow-2xl text-white' : 'bg-white border-slate-200/60 shadow-sm text-slate-800'}`}>
               <div className="flex items-center justify-between mb-10">
                  <div>
                     <h3 className="text-xl font-black uppercase italic tracking-tighter">Loop Orchestration Core</h3>
@@ -81,7 +81,7 @@ const OrcHitaGovernance: React.FC<OrcHitaGovernanceProps> = ({ isDarkMode = fals
                  <button 
                   onClick={handleOrchestrate}
                   disabled={isOrchestrating}
-                  className={`px-8 py-4 rounded-2xl font-black uppercase tracking-[0.2em] text-[10px] transition-all flex items-center gap-3 shadow-2xl ${
+                  className={`px-8 py-4 rounded-none font-black uppercase tracking-[0.2em] text-[10px] transition-all flex items-center gap-3 shadow-2xl ${
                     isOrchestrating 
                       ? 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/30' 
                       : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-500/20'
@@ -103,7 +103,7 @@ const OrcHitaGovernance: React.FC<OrcHitaGovernanceProps> = ({ isDarkMode = fals
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
                  {MOCK_ORCHITA_KPIs.map(kpi => (
-                   <div key={kpi.id} className={`p-8 rounded-[2rem] border transition-all ${isDark ? 'bg-slate-950/40 border-blue-900/50 text-white' : 'bg-slate-50 border-slate-200/60 shadow-inner text-slate-800'}`}>
+                   <div key={kpi.id} className={`p-8 rounded-none border transition-all ${isDark ? 'bg-slate-950/40 border-blue-900/50 text-white' : 'bg-slate-50 border-slate-200/60 shadow-inner text-slate-800'}`}>
                       <p className={`text-[10px] font-black uppercase tracking-widest mb-2 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{kpi.name}</p>
                       <div className="flex items-baseline gap-3 mb-4">
                          <span className={`text-4xl font-black ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>{kpi.value}</span>
@@ -114,20 +114,20 @@ const OrcHitaGovernance: React.FC<OrcHitaGovernanceProps> = ({ isDarkMode = fals
                  ))}
               </div>
 
-              <div className={`p-8 rounded-[2.5rem] border ${isDark ? 'bg-blue-600/10 border-blue-500/20' : 'bg-blue-50 border-blue-100'}`}>
+              <div className={`p-8 rounded-none border ${isDark ? 'bg-blue-600/10 border-blue-500/20' : 'bg-blue-50 border-blue-100'}`}>
                  <h4 className={`text-[10px] font-black uppercase tracking-widest mb-4 ${isDark ? 'text-blue-400' : 'text-blue-700'}`}>AI Democratic Protocol Suggestion</h4>
                  <p className={`text-sm leading-relaxed font-medium italic ${isDark ? 'text-blue-100' : 'text-blue-900'}`}>
                     "Feedback from the SoMa Mobility Loop indicates a 14% increase in respiratory complaints. Citizen consensus suggests reallocating 5% of Urban Health Funds to localized green-transit corridors in Q3."
                  </p>
                  <div className="mt-6 flex gap-4">
-                    <button className="px-4 py-2 bg-blue-600 text-white rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-blue-700 transition-all shadow-lg">Validate Proposal</button>
-                    <button className={`px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest border transition-all ${isDark ? 'border-white/10 text-white hover:bg-white/5' : 'border-slate-300 text-slate-700 hover:bg-slate-50'}`}>Open Citizen Forum</button>
+                    <button className="px-4 py-2 bg-blue-600 text-white rounded-none text-[9px] font-black uppercase tracking-widest hover:bg-blue-700 transition-all shadow-lg">Validate Proposal</button>
+                    <button className={`px-4 py-2 rounded-none text-[9px] font-black uppercase tracking-widest border transition-all ${isDark ? 'border-white/10 text-white hover:bg-white/5' : 'border-slate-300 text-slate-700 hover:bg-slate-50'}`}>Open Citizen Forum</button>
                  </div>
               </div>
            </div>
 
            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className={`p-8 rounded-[2.5rem] border ${isDark ? 'bg-slate-900 border-blue-800' : 'bg-white border-slate-200/60 shadow-sm'}`}>
+              <div className={`p-8 rounded-none border ${isDark ? 'bg-slate-900 border-blue-800' : 'bg-white border-slate-200/60 shadow-sm'}`}>
                  <h4 className={`text-[10px] font-black uppercase tracking-widest mb-6 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Orchestration Tools</h4>
                  <div className="grid grid-cols-2 gap-4">
                     {[
@@ -136,14 +136,14 @@ const OrcHitaGovernance: React.FC<OrcHitaGovernanceProps> = ({ isDarkMode = fals
                       { label: 'Conflict Resolver', icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
                       { label: 'Equity Matrix', icon: 'M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z' }
                     ].map(tool => (
-                      <button key={tool.label} className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition-all group ${isDark ? 'bg-slate-950 border-blue-900/50 hover:border-amber-500/50' : 'bg-slate-50 border-slate-200/60 hover:bg-white'}`}>
+                      <button key={tool.label} className={`flex flex-col items-center justify-center p-4 rounded-none border transition-all group ${isDark ? 'bg-slate-950 border-blue-900/50 hover:border-amber-500/50' : 'bg-slate-50 border-slate-200/60 hover:bg-white'}`}>
                          <svg className={`w-5 h-5 group-hover:text-amber-500 transition-colors mb-2 ${isDark ? 'text-slate-400' : 'text-slate-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={tool.icon} /></svg>
                          <span className={`text-[9px] font-black uppercase tracking-tighter group-hover:text-slate-200 transition-colors ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>{tool.label}</span>
                       </button>
                     ))}
                  </div>
               </div>
-              <div className={`p-8 rounded-[2.5rem] border flex flex-col justify-center ${isDark ? 'bg-slate-900 border-blue-800' : 'bg-emerald-50 border-emerald-200/60 shadow-sm'}`}>
+              <div className={`p-8 rounded-none border flex flex-col justify-center ${isDark ? 'bg-slate-900 border-blue-800' : 'bg-emerald-50 border-emerald-200/60 shadow-sm'}`}>
                  <p className={`text-[10px] font-black uppercase tracking-widest mb-2 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>Urban Resilience Matrix</p>
                  <h4 className={`text-3xl font-black mb-2 ${isDark ? 'text-white' : 'text-slate-800'}`}>Sovereign 1.0</h4>
                  <p className={`text-[11px] leading-relaxed font-medium italic ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>"Ensuring democratic integrity in urban health systems through participatory intelligence."</p>

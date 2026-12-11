@@ -375,12 +375,12 @@ const TeleMedicineManager: React.FC = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       {/* Module Title Banner */}
-      <div className="bg-gradient-to-r from-blue-900 via-[#1e293b] to-slate-900 rounded-3xl p-8 border border-blue-800/40 text-white relative overflow-hidden shadow-2xl">
+      <div className="bg-gradient-to-r from-blue-900 via-[#1e293b] to-slate-900 rounded-none p-8 border border-blue-800/40 text-white relative overflow-hidden shadow-2xl">
         <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial-gradient from-amber-500/10 via-transparent to-transparent pointer-events-none"></div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[10px] font-black uppercase tracking-widest border border-blue-500/30">
+              <span className="px-3 py-1 rounded-none bg-blue-500/20 text-blue-300 text-[10px] font-black uppercase tracking-widest border border-blue-500/30">
                 ✦ Satellite TeleMedicine Core ✦
               </span>
             </div>
@@ -393,7 +393,7 @@ const TeleMedicineManager: React.FC = () => {
           </div>
           <button 
             onClick={() => setShowAddForm(true)}
-            className="flex items-center gap-2 px-5 py-3 bg-amber-500 hover:bg-amber-600 active:scale-95 transition-all text-white font-black uppercase text-xs tracking-widest rounded-2xl shadow-lg shadow-amber-500/20"
+            className="flex items-center gap-2 px-5 py-3 bg-amber-500 hover:bg-amber-600 active:scale-95 transition-all text-white font-black uppercase text-xs tracking-widest rounded-none shadow-lg shadow-amber-500/20"
           >
             <Plus className="w-4 h-4 stroke-[3]" />
             New Mobile Incident Intake
@@ -405,7 +405,7 @@ const TeleMedicineManager: React.FC = () => {
         
         {/* Left Side: Seafarer Queue */}
         <div className="lg:col-span-4 flex flex-col gap-4">
-          <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-3xl p-5 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-none p-5 shadow-sm space-y-4">
             <h3 className="text-xs font-black uppercase text-slate-800 dark:text-blue-50 tracking-widest flex items-center gap-2">
               <Smartphone className="w-4 h-4 text-amber-500" />
               Active Synced Seafarers
@@ -418,7 +418,7 @@ const TeleMedicineManager: React.FC = () => {
                 placeholder="Search crew or complaints..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
               <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-slate-400" />
             </div>
@@ -439,7 +439,7 @@ const TeleMedicineManager: React.FC = () => {
                       setSelectedPatientId(p.id);
                       setAiAnalysis('');
                     }}
-                    className={`w-full p-4 rounded-2xl border text-left transition-all duration-300 relative group flex justify-between items-start ${
+                    className={`w-full p-4 rounded-none border text-left transition-all duration-300 relative group flex justify-between items-start ${
                       isSelected 
                         ? 'bg-amber-500/10 border-amber-500 shadow-md ring-1 ring-amber-500/20' 
                         : 'bg-slate-50/50 dark:bg-slate-950/20 border-slate-100 dark:border-blue-900/10 hover:border-amber-500/50 hover:bg-white dark:hover:bg-[#1a263e]'
@@ -450,7 +450,7 @@ const TeleMedicineManager: React.FC = () => {
                         <p className={`text-xs font-black uppercase truncate ${isSelected ? 'text-amber-500' : 'text-slate-900 dark:text-blue-50'}`}>
                           {p.fullName}
                         </p>
-                        <span className={`text-[8px] font-black uppercase px-2 py-0.5 rounded-full border ${triageColors[p.triageStatus]}`}>
+                        <span className={`text-[8px] font-black uppercase px-2 py-0.5 rounded-none border ${triageColors[p.triageStatus]}`}>
                           {p.triageStatus}
                         </span>
                       </div>
@@ -471,14 +471,14 @@ const TeleMedicineManager: React.FC = () => {
           </div>
 
           {/* Quick Dispense Inventory Log */}
-          <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-3xl p-5 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-none p-5 shadow-sm space-y-4">
             <h3 className="text-xs font-black uppercase text-slate-800 dark:text-blue-50 tracking-widest flex items-center gap-2">
               <FileSpreadsheet className="w-4 h-4 text-emerald-500" />
               Onboard Rx Log (24h)
             </h3>
             <div className="space-y-2 max-h-[220px] overflow-y-auto custom-scrollbar">
               {dispensedLog.map(log => (
-                <div key={log.id} className="p-3 bg-slate-50 dark:bg-slate-950/40 rounded-xl border border-slate-100 dark:border-blue-900/10 text-[10px]">
+                <div key={log.id} className="p-3 bg-slate-50 dark:bg-slate-950/40 rounded-none border border-slate-100 dark:border-blue-900/10 text-[10px]">
                   <div className="flex justify-between font-black uppercase text-slate-700 dark:text-blue-200">
                     <span>{log.name}</span>
                     <span className="text-slate-400 font-semibold">{log.date}</span>
@@ -500,12 +500,12 @@ const TeleMedicineManager: React.FC = () => {
         <div className="lg:col-span-8 space-y-8">
           
           {/* Section 1: Mobile Profile & Real-Time Bio-Sync Vitals */}
-          <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-3xl p-6 shadow-sm space-y-6">
+          <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-none p-6 shadow-sm space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 dark:border-blue-900/20 pb-4 gap-4">
               
               {/* Profile Block */}
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-blue-950 border border-slate-200 dark:border-blue-800/30 flex items-center justify-center text-slate-800 dark:text-white font-black text-lg">
+                <div className="w-12 h-12 rounded-none bg-slate-100 dark:bg-blue-950 border border-slate-200 dark:border-blue-800/30 flex items-center justify-center text-slate-800 dark:text-white font-black text-lg">
                   {selectedPatient.fullName.split(' ').map(n => n[0]).join('')}
                 </div>
                 <div>
@@ -513,7 +513,7 @@ const TeleMedicineManager: React.FC = () => {
                     <h3 className="text-lg font-black uppercase text-slate-900 dark:text-blue-50">
                       {selectedPatient.fullName}
                     </h3>
-                    <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[10px] text-slate-500 font-bold">
+                    <span className="px-2 py-0.5 rounded-none bg-slate-100 dark:bg-slate-900 text-[10px] text-slate-500 font-bold">
                       {selectedPatient.gender}, {selectedPatient.age}
                     </span>
                   </div>
@@ -528,7 +528,7 @@ const TeleMedicineManager: React.FC = () => {
               </div>
 
               {/* Wearable Connectivity Indicator */}
-              <div className="bg-slate-50 dark:bg-slate-950/40 border border-slate-100 dark:border-blue-900/20 rounded-2xl p-3 flex items-center gap-4 shrink-0 text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="bg-slate-50 dark:bg-slate-950/40 border border-slate-100 dark:border-blue-900/20 rounded-none p-3 flex items-center gap-4 shrink-0 text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <div className="space-y-1">
                   <div className="flex items-center gap-1">
                     <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping"></span>
@@ -547,7 +547,7 @@ const TeleMedicineManager: React.FC = () => {
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
               
               {/* Heart Rate */}
-              <div className="p-4 bg-rose-500/5 border border-rose-500/20 rounded-2xl space-y-2 flex flex-col justify-between">
+              <div className="p-4 bg-rose-500/5 border border-rose-500/20 rounded-none space-y-2 flex flex-col justify-between">
                 <div className="flex justify-between items-center text-rose-500">
                   <span className="text-[9px] font-black uppercase tracking-wider">Heart Rate</span>
                   <Heart className="w-4 h-4 fill-current animate-pulse" />
@@ -563,7 +563,7 @@ const TeleMedicineManager: React.FC = () => {
               </div>
 
               {/* BP */}
-              <div className="p-4 bg-blue-500/5 border border-blue-500/20 rounded-2xl space-y-2 flex flex-col justify-between">
+              <div className="p-4 bg-blue-500/5 border border-blue-500/20 rounded-none space-y-2 flex flex-col justify-between">
                 <div className="flex justify-between items-center text-blue-500">
                   <span className="text-[9px] font-black uppercase tracking-wider">Blood Pressure</span>
                   <Activity className="w-4 h-4" />
@@ -579,7 +579,7 @@ const TeleMedicineManager: React.FC = () => {
               </div>
 
               {/* SpO2 */}
-              <div className="p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-2xl space-y-2 flex flex-col justify-between">
+              <div className="p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-none space-y-2 flex flex-col justify-between">
                 <div className="flex justify-between items-center text-emerald-500">
                   <span className="text-[9px] font-black uppercase tracking-wider">Oxygen (SpO2)</span>
                   <TrendingUp className="w-4 h-4" />
@@ -595,7 +595,7 @@ const TeleMedicineManager: React.FC = () => {
               </div>
 
               {/* Temp */}
-              <div className="p-4 bg-amber-500/5 border border-amber-500/20 rounded-2xl space-y-2 flex flex-col justify-between">
+              <div className="p-4 bg-amber-500/5 border border-amber-500/20 rounded-none space-y-2 flex flex-col justify-between">
                 <div className="flex justify-between items-center text-amber-500">
                   <span className="text-[9px] font-black uppercase tracking-wider">Temperature</span>
                   <Thermometer className="w-4 h-4" />
@@ -611,7 +611,7 @@ const TeleMedicineManager: React.FC = () => {
               </div>
 
               {/* Hydration */}
-              <div className="p-4 bg-cyan-500/5 border border-cyan-500/20 rounded-2xl space-y-2 flex flex-col justify-between">
+              <div className="p-4 bg-cyan-500/5 border border-cyan-500/20 rounded-none space-y-2 flex flex-col justify-between">
                 <div className="flex justify-between items-center text-cyan-500">
                   <span className="text-[9px] font-black uppercase tracking-wider">Hydration Index</span>
                   <Droplet className="w-4 h-4" />
@@ -633,13 +633,13 @@ const TeleMedicineManager: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             
             {/* Complaint details */}
-            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-3xl p-6 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-none p-6 shadow-sm space-y-4">
               <h3 className="text-sm font-black uppercase text-slate-800 dark:text-blue-50 tracking-widest flex items-center gap-2">
                 <FileText className="w-4 h-4 text-amber-500" />
                 Active Complaint & Symptomatic Log
               </h3>
               
-              <div className="p-4 bg-slate-50 dark:bg-slate-950/40 border border-slate-100 dark:border-blue-900/10 rounded-2xl space-y-3">
+              <div className="p-4 bg-slate-50 dark:bg-slate-950/40 border border-slate-100 dark:border-blue-900/10 rounded-none space-y-3">
                 <div className="flex justify-between items-center text-[10px] font-black uppercase text-slate-400">
                   <span>Onset: {selectedPatient.symptomOnset}</span>
                   <span className="text-rose-500">Pain Scale: {selectedPatient.painLevel}/10</span>
@@ -654,14 +654,14 @@ const TeleMedicineManager: React.FC = () => {
 
               {/* Pain & Fatigue Risk Factors */}
               <div className="grid grid-cols-2 gap-4 text-[10px] font-black uppercase tracking-wider">
-                <div className="p-3 bg-red-500/5 rounded-xl border border-red-500/10">
+                <div className="p-3 bg-red-500/5 rounded-none border border-red-500/10">
                   <p className="text-slate-400 mb-1">Pain Index (Wearable)</p>
                   <div className="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                     <div className="bg-rose-500 h-full" style={{ width: `${selectedPatient.painLevel * 10}%` }}></div>
                   </div>
                   <p className="text-rose-500 mt-2 font-bold text-right">{selectedPatient.painLevel}/10 High</p>
                 </div>
-                <div className="p-3 bg-amber-500/5 rounded-xl border border-amber-500/10">
+                <div className="p-3 bg-amber-500/5 rounded-none border border-amber-500/10">
                   <p className="text-slate-400 mb-1">Fatigue Coefficient</p>
                   <div className="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                     <div className="bg-amber-500 h-full" style={{ width: `${selectedPatient.fatigueIndex}%` }}></div>
@@ -672,7 +672,7 @@ const TeleMedicineManager: React.FC = () => {
             </div>
 
             {/* Vitals History Trend Chart */}
-            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-3xl p-6 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-none p-6 shadow-sm space-y-4">
               <div className="flex justify-between items-center">
                 <h3 className="text-sm font-black uppercase text-slate-800 dark:text-blue-50 tracking-widest flex items-center gap-2">
                   <TrendingUp className="w-4 h-4 text-blue-500" />
@@ -691,7 +691,7 @@ const TeleMedicineManager: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#3b82f610" />
                     <XAxis dataKey="time" stroke="#94a3b8" fontSize={9} />
                     <YAxis stroke="#94a3b8" domain={['dataMin - 10', 'dataMax + 10']} fontSize={9} />
-                    <Tooltip contentStyle={{ background: '#0f172a', border: 'none', borderRadius: '8px', color: '#fff', fontSize: '10px' }} />
+                    <Tooltip contentStyle={{ background: '#0f172a', border: 'none', borderRadius: '0px', color: '#fff', fontSize: '10px' }} />
                     <Area type="monotone" dataKey="Heart Rate" stroke="#ef4444" strokeWidth={2.5} fillOpacity={1} fill="url(#colorHr)" />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -703,7 +703,7 @@ const TeleMedicineManager: React.FC = () => {
           </div>
 
           {/* Section 3: AI Clinical Symptom Diagnostic Analysis */}
-          <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-3xl p-6 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-none p-6 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-blue-900/20 pb-4">
               <div>
                 <h3 className="text-sm font-black uppercase text-slate-800 dark:text-blue-50 tracking-widest flex items-center gap-2">
@@ -716,7 +716,7 @@ const TeleMedicineManager: React.FC = () => {
               <button
                 onClick={handleRunAnalysis}
                 disabled={isAiLoading}
-                className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#FF9933] hover:bg-amber-600 disabled:bg-slate-400 active:scale-95 transition-all text-white text-[10px] font-black uppercase tracking-wider rounded-xl shadow-md"
+                className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#FF9933] hover:bg-amber-600 disabled:bg-slate-400 active:scale-95 transition-all text-white text-[10px] font-black uppercase tracking-wider rounded-none shadow-md"
               >
                 {isAiLoading ? (
                   <>
@@ -733,7 +733,7 @@ const TeleMedicineManager: React.FC = () => {
             </div>
 
             {aiAnalysis ? (
-              <div className="p-6 bg-slate-50 dark:bg-slate-950/40 border border-slate-100 dark:border-blue-900/10 rounded-2xl text-xs space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
+              <div className="p-6 bg-slate-50 dark:bg-slate-950/40 border border-slate-100 dark:border-blue-900/10 rounded-none text-xs space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
                 <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-emerald-500 mb-2">
                   <UserCheck className="w-4 h-4" />
                   ✦ Verified Clinical AI Output Sync Completed
@@ -760,7 +760,7 @@ const TeleMedicineManager: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <div className="text-center py-12 bg-slate-50 dark:bg-slate-950/20 rounded-2xl border border-dashed border-slate-200 dark:border-blue-900/10 text-slate-400 space-y-2">
+              <div className="text-center py-12 bg-slate-50 dark:bg-slate-950/20 rounded-none border border-dashed border-slate-200 dark:border-blue-900/10 text-slate-400 space-y-2">
                 <AlertCircle className="w-8 h-8 mx-auto text-slate-400/80" />
                 <p className="text-xs font-black uppercase tracking-wider text-slate-500">No Assessment Loaded</p>
                 <p className="text-[10px] text-slate-400 max-w-sm mx-auto">
@@ -774,7 +774,7 @@ const TeleMedicineManager: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             
             {/* Medical History */}
-            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-3xl p-6 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-none p-6 shadow-sm space-y-4">
               <h3 className="text-sm font-black uppercase text-slate-800 dark:text-blue-50 tracking-widest flex items-center gap-2">
                 <Clock className="w-4 h-4 text-blue-500" />
                 Declarative Medical History
@@ -785,7 +785,7 @@ const TeleMedicineManager: React.FC = () => {
                   <p className="text-[10px] font-black uppercase text-slate-400 tracking-wider mb-2">Diagnosed Conditions & History</p>
                   <div className="flex flex-wrap gap-2">
                     {selectedPatient.history.map((h, idx) => (
-                      <span key={idx} className="px-3 py-1 bg-blue-500/5 dark:bg-blue-500/10 border border-blue-500/10 rounded-xl text-[10px] text-blue-600 dark:text-blue-300 font-bold uppercase">
+                      <span key={idx} className="px-3 py-1 bg-blue-500/5 dark:bg-blue-500/10 border border-blue-500/10 rounded-none text-[10px] text-blue-600 dark:text-blue-300 font-bold uppercase">
                         {h}
                       </span>
                     ))}
@@ -796,7 +796,7 @@ const TeleMedicineManager: React.FC = () => {
                   <p className="text-[10px] font-black uppercase text-rose-400 tracking-wider mb-2">Primary Allergen Risk Profile</p>
                   <div className="flex flex-wrap gap-2">
                     {selectedPatient.allergies.map((a, idx) => (
-                      <span key={idx} className="px-3 py-1 bg-rose-500/5 dark:bg-rose-500/10 border border-rose-500/20 rounded-xl text-[10px] text-rose-500 font-black uppercase tracking-widest flex items-center gap-1">
+                      <span key={idx} className="px-3 py-1 bg-rose-500/5 dark:bg-rose-500/10 border border-rose-500/20 rounded-none text-[10px] text-rose-500 font-black uppercase tracking-widest flex items-center gap-1">
                         <ShieldAlert className="w-3 h-3" />
                         {a}
                       </span>
@@ -822,7 +822,7 @@ const TeleMedicineManager: React.FC = () => {
             </div>
 
             {/* Past Incidents */}
-            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-3xl p-6 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-none p-6 shadow-sm space-y-4">
               <h3 className="text-sm font-black uppercase text-slate-800 dark:text-blue-50 tracking-widest flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-rose-500" />
                 Historic Shipboard Incident Patterns
@@ -831,7 +831,7 @@ const TeleMedicineManager: React.FC = () => {
               <div className="space-y-3 max-h-[220px] overflow-y-auto custom-scrollbar">
                 {selectedPatient.pastIncidents.length > 0 ? (
                   selectedPatient.pastIncidents.map((incident, idx) => (
-                    <div key={idx} className="p-3.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-100 dark:border-blue-900/10 rounded-2xl text-[10px] space-y-2">
+                    <div key={idx} className="p-3.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-100 dark:border-blue-900/10 rounded-none text-[10px] space-y-2">
                       <div className="flex justify-between items-center font-black uppercase">
                         <span className="text-rose-500">{incident.type}</span>
                         <span className="text-slate-400">{incident.date}</span>
@@ -855,17 +855,17 @@ const TeleMedicineManager: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             
             {/* Live Video Uplink Simulator */}
-            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-3xl p-6 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-none p-6 shadow-sm space-y-4">
               <h3 className="text-sm font-black uppercase text-slate-800 dark:text-blue-50 tracking-widest flex items-center gap-2">
                 <Video className="w-4 h-4 text-[#FF9933]" />
                 Sat-Comms Video Call Uplink
               </h3>
 
               {isUplinkActive ? (
-                <div className="bg-slate-950 rounded-2xl overflow-hidden aspect-video relative flex flex-col justify-between p-4 text-white border border-blue-900/50">
+                <div className="bg-slate-950 rounded-none overflow-hidden aspect-video relative flex flex-col justify-between p-4 text-white border border-blue-900/50">
                   
                   {/* Watermark */}
-                  <div className="absolute top-4 left-4 flex items-center gap-1 bg-slate-900/80 px-2 py-1 rounded-lg text-[8px] font-black uppercase tracking-widest text-emerald-400 border border-emerald-500/20">
+                  <div className="absolute top-4 left-4 flex items-center gap-1 bg-slate-900/80 px-2 py-1 rounded-none text-[8px] font-black uppercase tracking-widest text-emerald-400 border border-emerald-500/20">
                     <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping"></span>
                     Live Satellite Link
                   </div>
@@ -876,7 +876,7 @@ const TeleMedicineManager: React.FC = () => {
                   </div>
 
                   {/* Telemetry Stream Overlay */}
-                  <div className="absolute bottom-4 left-4 bg-slate-900/80 p-3 rounded-xl text-[9px] font-black uppercase border border-blue-900/30 space-y-1">
+                  <div className="absolute bottom-4 left-4 bg-slate-900/80 p-3 rounded-none text-[9px] font-black uppercase border border-blue-900/30 space-y-1">
                     <p className="text-[#FF9933]">{selectedPatient.fullName}</p>
                     <p className="text-slate-400">{selectedPatient.vessel} • CABIN B-12</p>
                     <div className="flex items-center gap-1 text-rose-500">
@@ -887,19 +887,19 @@ const TeleMedicineManager: React.FC = () => {
 
                   {/* Call Controls */}
                   <div className="z-10 flex justify-between items-center w-full mt-auto">
-                    <div className="text-xs bg-black/40 px-3 py-1 rounded-lg font-mono">
+                    <div className="text-xs bg-black/40 px-3 py-1 rounded-none font-mono">
                       {formatUplinkTime(uplinkSeconds)}
                     </div>
                     <button 
                       onClick={() => setIsUplinkActive(false)}
-                      className="px-5 py-1.5 bg-rose-600 hover:bg-rose-700 font-black uppercase text-[10px] tracking-wider rounded-xl shadow-lg"
+                      className="px-5 py-1.5 bg-rose-600 hover:bg-rose-700 font-black uppercase text-[10px] tracking-wider rounded-none shadow-lg"
                     >
                       Disconnect Uplink
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="bg-slate-100 dark:bg-slate-950/40 rounded-2xl aspect-video flex flex-col items-center justify-center p-8 text-center border border-dashed border-slate-200 dark:border-blue-900/10 space-y-3">
+                <div className="bg-slate-100 dark:bg-slate-950/40 rounded-none aspect-video flex flex-col items-center justify-center p-8 text-center border border-dashed border-slate-200 dark:border-blue-900/10 space-y-3">
                   <PhoneCall className="w-10 h-10 text-amber-500 animate-bounce" />
                   <div>
                     <h4 className="text-xs font-black uppercase text-slate-800 dark:text-blue-50 tracking-wider">Establish Satellite Video Link</h4>
@@ -909,7 +909,7 @@ const TeleMedicineManager: React.FC = () => {
                   </div>
                   <button 
                     onClick={() => setIsUplinkActive(true)}
-                    className="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-black uppercase text-[10px] tracking-widest rounded-xl shadow-md active:scale-95 transition-all"
+                    className="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-black uppercase text-[10px] tracking-widest rounded-none shadow-md active:scale-95 transition-all"
                   >
                     Initiate Satellite Uplink
                   </button>
@@ -918,7 +918,7 @@ const TeleMedicineManager: React.FC = () => {
             </div>
 
             {/* Medication chest dispenser */}
-            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-3xl p-6 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/30 rounded-none p-6 shadow-sm space-y-4">
               <h3 className="text-sm font-black uppercase text-slate-800 dark:text-blue-50 tracking-widest flex items-center gap-2">
                 <Smartphone className="w-4 h-4 text-emerald-500" />
                 Medical Chest Rx Dispatcher
@@ -930,7 +930,7 @@ const TeleMedicineManager: React.FC = () => {
                   <select
                     value={prescribedMed}
                     onChange={(e) => setPrescribedMed(e.target.value)}
-                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
                     required
                   >
                     <option value="">-- Choose certified medication --</option>
@@ -950,14 +950,14 @@ const TeleMedicineManager: React.FC = () => {
                     onChange={(e) => setPrescriptionNote(e.target.value)}
                     placeholder="e.g. Administer 1 capsule twice daily after meals for 5 days. Absolute rest in cabin."
                     rows={2}
-                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={!prescribedMed}
-                  className="w-full flex items-center justify-center gap-1.5 py-3 bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-200 dark:disabled:bg-slate-800 text-white text-[10px] font-black uppercase tracking-widest rounded-xl shadow-lg transition-all"
+                  className="w-full flex items-center justify-center gap-1.5 py-3 bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-200 dark:disabled:bg-slate-800 text-white text-[10px] font-black uppercase tracking-widest rounded-none shadow-lg transition-all"
                 >
                   <Check className="w-3.5 h-3.5 stroke-[3]" />
                   Dispatch Prescription to Crew Cabin
@@ -973,7 +973,7 @@ const TeleMedicineManager: React.FC = () => {
       {/* Intake Drawer Modal */}
       {showAddForm && (
         <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4 animate-in fade-in duration-300">
-          <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/40 rounded-3xl w-full max-w-xl p-6 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+          <div className="bg-white dark:bg-[#111d2b] border border-slate-200 dark:border-blue-900/40 rounded-none w-full max-w-xl p-6 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
             <div className="flex justify-between items-center border-b border-slate-100 dark:border-blue-900/20 pb-4 mb-4 shrink-0">
               <h3 className="text-sm font-black uppercase text-slate-900 dark:text-blue-50 tracking-widest">
                 New Mobile Incident Intake
@@ -996,7 +996,7 @@ const TeleMedicineManager: React.FC = () => {
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder="e.g. John Doe"
                     required
-                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
                 <div>
@@ -1007,7 +1007,7 @@ const TeleMedicineManager: React.FC = () => {
                     onChange={(e) => setFormRole(e.target.value)}
                     placeholder="e.g. Chief Engineer"
                     required
-                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
               </div>
@@ -1021,7 +1021,7 @@ const TeleMedicineManager: React.FC = () => {
                     onChange={(e) => setFormAge(Number(e.target.value))}
                     min={18}
                     max={70}
-                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800 dark:text-slate-200"
+                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800 dark:text-slate-200"
                   />
                 </div>
                 <div>
@@ -1029,7 +1029,7 @@ const TeleMedicineManager: React.FC = () => {
                   <select
                     value={formGender}
                     onChange={(e) => setFormGender(e.target.value as any)}
-                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800 dark:text-slate-200"
+                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800 dark:text-slate-200"
                   >
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
@@ -1042,7 +1042,7 @@ const TeleMedicineManager: React.FC = () => {
                     type="text"
                     value={formVessel}
                     onChange={(e) => setFormVessel(e.target.value)}
-                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800 dark:text-slate-200"
+                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800 dark:text-slate-200"
                   />
                 </div>
               </div>
@@ -1055,7 +1055,7 @@ const TeleMedicineManager: React.FC = () => {
                   onChange={(e) => setFormComplaint(e.target.value)}
                   placeholder="e.g. Throbbing localized pain or dizziness"
                   required
-                  className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800 dark:text-slate-200"
+                  className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800 dark:text-slate-200"
                 />
               </div>
 
@@ -1066,7 +1066,7 @@ const TeleMedicineManager: React.FC = () => {
                   onChange={(e) => setFormDetails(e.target.value)}
                   rows={2}
                   placeholder="Describe specific symptoms, fever trends, or other mobile declarations..."
-                  className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800 dark:text-slate-200"
+                  className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800 dark:text-slate-200"
                 />
               </div>
 
@@ -1077,7 +1077,7 @@ const TeleMedicineManager: React.FC = () => {
                     type="text"
                     value={formOnset}
                     onChange={(e) => setFormOnset(e.target.value)}
-                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800 dark:text-slate-200"
+                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800 dark:text-slate-200"
                   />
                 </div>
                 <div>
@@ -1094,28 +1094,28 @@ const TeleMedicineManager: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-4 bg-slate-50 dark:bg-slate-950/20 border border-slate-100 dark:border-blue-900/10 rounded-2xl space-y-3">
+              <div className="p-4 bg-slate-50 dark:bg-slate-950/20 border border-slate-100 dark:border-blue-900/10 rounded-none space-y-3">
                 <p className="text-[10px] font-black uppercase text-slate-400">Mobile Wearable Biometrics Input</p>
                 <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
                   <div>
                     <label className="block text-[8px] font-bold text-slate-400">HR (BPM)</label>
-                    <input type="number" value={formHR} onChange={(e) => setFormHR(Number(e.target.value))} className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg text-xs" />
+                    <input type="number" value={formHR} onChange={(e) => setFormHR(Number(e.target.value))} className="w-full p-2 bg-white dark:bg-slate-900 rounded-none text-xs" />
                   </div>
                   <div>
                     <label className="block text-[8px] font-bold text-slate-400">BP</label>
-                    <input type="text" value={formBP} onChange={(e) => setFormBP(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg text-xs" />
+                    <input type="text" value={formBP} onChange={(e) => setFormBP(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-900 rounded-none text-xs" />
                   </div>
                   <div>
                     <label className="block text-[8px] font-bold text-slate-400">SpO2 (%)</label>
-                    <input type="number" value={formO2} onChange={(e) => setFormO2(Number(e.target.value))} className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg text-xs" />
+                    <input type="number" value={formO2} onChange={(e) => setFormO2(Number(e.target.value))} className="w-full p-2 bg-white dark:bg-slate-900 rounded-none text-xs" />
                   </div>
                   <div>
                     <label className="block text-[8px] font-bold text-slate-400">Temp (°C)</label>
-                    <input type="number" step="0.1" value={formTemp} onChange={(e) => setFormTemp(Number(e.target.value))} className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg text-xs" />
+                    <input type="number" step="0.1" value={formTemp} onChange={(e) => setFormTemp(Number(e.target.value))} className="w-full p-2 bg-white dark:bg-slate-900 rounded-none text-xs" />
                   </div>
                   <div>
                     <label className="block text-[8px] font-bold text-slate-400">Hydration (%)</label>
-                    <input type="number" value={formHydration} onChange={(e) => setFormHydration(Number(e.target.value))} className="w-full p-2 bg-white dark:bg-slate-900 rounded-lg text-xs" />
+                    <input type="number" value={formHydration} onChange={(e) => setFormHydration(Number(e.target.value))} className="w-full p-2 bg-white dark:bg-slate-900 rounded-none text-xs" />
                   </div>
                 </div>
               </div>
@@ -1128,7 +1128,7 @@ const TeleMedicineManager: React.FC = () => {
                     value={formHistory}
                     onChange={(e) => setFormHistory(e.target.value)}
                     placeholder="e.g. Mild Hypertension, Asthma"
-                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800"
+                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800"
                   />
                 </div>
                 <div>
@@ -1138,14 +1138,14 @@ const TeleMedicineManager: React.FC = () => {
                     value={formAllergies}
                     onChange={(e) => setFormAllergies(e.target.value)}
                     placeholder="e.g. Penicillin, Peanuts"
-                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-xl text-xs text-slate-800"
+                    className="w-full p-2.5 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-blue-900/20 rounded-none text-xs text-slate-800"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-black uppercase tracking-widest rounded-xl shadow-lg mt-4"
+                className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-black uppercase tracking-widest rounded-none shadow-lg mt-4"
               >
                 Intake Crew Incident & Sync Wearable
               </button>

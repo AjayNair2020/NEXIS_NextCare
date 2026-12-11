@@ -432,7 +432,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
   <title>Health Certificate - ${cert.certificateNumber}</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 40px; color: #0f172a; background: #fff; }
-    .cert-box { border: 4px double #0284c7; padding: 32px; max-width: 800px; margin: 0 auto; border-radius: 8px; position: relative; }
+    .cert-box { border: 4px double #0284c7; padding: 32px; max-width: 800px; margin: 0 auto; border-radius: 0px; position: relative; }
     .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 80px; color: rgba(2, 132, 199, 0.04); font-weight: 900; pointer-events: none; }
     .header { text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 24px; }
     .title { font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; color: #0369a1; }
@@ -440,9 +440,9 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
     .label { font-size: 11px; text-transform: uppercase; font-weight: 800; color: #64748b; }
     .val { font-size: 14px; font-weight: 700; color: #0f172a; }
-    .status-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #dcfce7; color: #15803d; font-weight: 800; font-size: 12px; text-transform: uppercase; }
+    .status-badge { display: inline-block; padding: 4px 12px; border-radius: 0px; background: #dcfce7; color: #15803d; font-weight: 800; font-size: 12px; text-transform: uppercase; }
     .footer { border-top: 2px solid #e2e8f0; padding-top: 20px; margin-top: 24px; display: flex; justify-content: space-between; align-items: flex-end; }
-    .stamp-box { border: 2px dashed #0284c7; padding: 12px; border-radius: 8px; text-align: center; width: 180px; }
+    .stamp-box { border: 2px dashed #0284c7; padding: 12px; border-radius: 0px; text-align: center; width: 180px; }
   </style>
 </head>
 <body>
@@ -480,7 +480,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
         <div class="val">${cert.expiryDate || 'N/A'}</div>
       </div>
     </div>
-    <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px;">
+    <div style="background: #f8fafc; padding: 16px; border-radius: 0px; border: 1px solid #e2e8f0; margin-bottom: 20px;">
       <div class="label">Medical Determination</div>
       <div style="font-size: 16px; font-weight: 900; color: #16a34a; margin-top: 4px;">
         ${cert.medicalReview?.fitnessOutcome ? cert.medicalReview.fitnessOutcome.replace(/_/g, ' ') : 'UNDER REVIEW'}
@@ -673,14 +673,14 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
       
       {/* Toast Notification */}
       {copyNotification && (
-        <div className="fixed bottom-6 right-6 z-50 bg-amber-500 text-slate-950 font-black px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 border border-amber-400 animate-in slide-in-from-bottom-2">
+        <div className="fixed bottom-6 right-6 z-50 bg-amber-500 text-slate-950 font-black px-4 py-2.5 rounded-none shadow-2xl flex items-center gap-2 border border-amber-400 animate-in slide-in-from-bottom-2">
           <CheckCircle2 className="w-4 h-4" />
           <span className="text-xs">{copyNotification}</span>
         </div>
       )}
 
       {/* Top Banner / Navigation Sub-Menu Bar */}
-      <div className={`p-4 md:p-6 rounded-2xl border backdrop-blur-md transition-all duration-300 shadow-sm ${
+      <div className={`p-4 md:p-6 rounded-none border backdrop-blur-md transition-all duration-300 shadow-sm ${
         isDarkMode ? 'bg-slate-900/80 border-slate-800/80' : 'bg-white/90 border-slate-200/90'
       }`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -701,7 +701,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                 setScannerInitialCertNumber(undefined);
                 setIsVerifyModalOpen(true);
               }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black transition-all border shadow-sm ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-none text-xs font-black transition-all border shadow-sm ${
                 isDarkMode 
                   ? 'bg-slate-800/90 border-slate-700 text-slate-200 hover:bg-slate-700' 
                   : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'
@@ -716,7 +716,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                 setNewRequestForm(prev => ({ ...prev, type: activeType }));
                 setIsRequestModalOpen(true);
               }}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 transition-all transform active:scale-95"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-none text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 transition-all transform active:scale-95"
             >
               <Plus className="w-4 h-4" />
               <span>Request Certificate</span>
@@ -728,7 +728,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
         <div className="mt-6 pt-5 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center gap-2">
           <button
             onClick={() => handleTabChange('phyCheckCert')}
-            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-black text-xs transition-all relative ${
+            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-none font-black text-xs transition-all relative ${
               currentTab === 'phyCheckCert'
                 ? (isDarkMode ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40 shadow-sm' : 'bg-amber-500 text-white shadow-md shadow-amber-500/20')
                 : (isDarkMode ? 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100')
@@ -736,7 +736,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
           >
             <Stethoscope className="w-4 h-4 shrink-0" />
             <span>PhyCheck & Certificate</span>
-            <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
+            <span className={`text-[10px] px-2 py-0.5 rounded-none font-black ${
               currentTab === 'phyCheckCert' 
                 ? (isDarkMode ? 'bg-amber-500/20 text-amber-300' : 'bg-white/20 text-white') 
                 : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -747,7 +747,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
 
           <button
             onClick={() => handleTabChange('phygitalCert')}
-            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-black text-xs transition-all relative ${
+            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-none font-black text-xs transition-all relative ${
               currentTab === 'phygitalCert'
                 ? (isDarkMode ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40 shadow-sm' : 'bg-amber-500 text-white shadow-md shadow-amber-500/20')
                 : (isDarkMode ? 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100')
@@ -755,7 +755,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
           >
             <Cpu className="w-4 h-4 shrink-0" />
             <span>Phygital Certificate</span>
-            <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
+            <span className={`text-[10px] px-2 py-0.5 rounded-none font-black ${
               currentTab === 'phygitalCert' 
                 ? (isDarkMode ? 'bg-amber-500/20 text-amber-300' : 'bg-white/20 text-white') 
                 : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -766,7 +766,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
 
           <button
             onClick={() => handleTabChange('labTestReport')}
-            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-black text-xs transition-all relative ${
+            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-none font-black text-xs transition-all relative ${
               currentTab === 'labTestReport'
                 ? (isDarkMode ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40 shadow-sm' : 'bg-amber-500 text-white shadow-md shadow-amber-500/20')
                 : (isDarkMode ? 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100')
@@ -774,7 +774,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
           >
             <FlaskConical className="w-4 h-4 shrink-0" />
             <span>Lab Test Report</span>
-            <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
+            <span className={`text-[10px] px-2 py-0.5 rounded-none font-black ${
               currentTab === 'labTestReport' 
                 ? (isDarkMode ? 'bg-amber-500/20 text-amber-300' : 'bg-white/20 text-white') 
                 : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -787,13 +787,13 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
 
       {/* Phygital Certificate Dedicated Camera QR Scanner Hero Banner */}
       {currentTab === 'phygitalCert' && (
-        <div className={`p-4 md:p-5 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm relative overflow-hidden ${
+        <div className={`p-4 md:p-5 rounded-none border flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm relative overflow-hidden ${
           isDarkMode 
             ? 'bg-gradient-to-r from-amber-500/15 via-slate-900 to-emerald-500/10 border-amber-500/30' 
             : 'bg-gradient-to-r from-amber-50 via-white to-emerald-50/50 border-amber-200'
         }`}>
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-500 border border-amber-500/30 flex items-center justify-center shrink-0 shadow-inner relative">
+            <div className="w-12 h-12 rounded-none bg-amber-500/20 text-amber-500 border border-amber-500/30 flex items-center justify-center shrink-0 shadow-inner relative">
               <Camera className="w-6 h-6" />
               <span className="absolute -top-1 -right-1 flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
@@ -805,7 +805,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                 <h4 className="text-sm md:text-base font-black tracking-tight">
                   Phygital Health Certificate QR Scanner
                 </h4>
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-none bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" /> Camera Permissions Active
                 </span>
                 <span className="text-[10px] font-mono text-slate-400 hidden sm:inline">
@@ -824,7 +824,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                 setScannerInitialCertNumber(undefined);
                 setIsVerifyModalOpen(true);
               }}
-              className="w-full md:w-auto flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/25 transition-all transform active:scale-95"
+              className="w-full md:w-auto flex items-center justify-center gap-2 px-5 py-2.5 rounded-none text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/25 transition-all transform active:scale-95"
             >
               <Camera className="w-4 h-4" />
               <span>Launch Live QR Scanner</span>
@@ -835,7 +835,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
 
       {/* Overview Statistics Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'} shadow-sm`}>
+        <div className={`p-4 rounded-none border ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'} shadow-sm`}>
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Total In Scope</span>
             <FileCheck className="w-4 h-4 text-amber-500" />
@@ -846,7 +846,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
           </span>
         </div>
 
-        <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'} shadow-sm`}>
+        <div className={`p-4 rounded-none border ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'} shadow-sm`}>
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Certified & Issued</span>
             <BadgeCheck className="w-4 h-4 text-emerald-500" />
@@ -857,7 +857,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
           <span className="text-[10px] text-slate-500 font-bold mt-1 block">Full legal validity & signed</span>
         </div>
 
-        <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'} shadow-sm`}>
+        <div className={`p-4 rounded-none border ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'} shadow-sm`}>
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Awaiting Medical Review</span>
             <Clock className="w-4 h-4 text-amber-500" />
@@ -868,7 +868,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
           <span className="text-[10px] text-amber-500/90 font-bold mt-1 block">Clinician review pipeline</span>
         </div>
 
-        <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'} shadow-sm`}>
+        <div className={`p-4 rounded-none border ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'} shadow-sm`}>
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Digital Hash Secured</span>
             <Lock className="w-4 h-4 text-blue-500" />
@@ -883,7 +883,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
         
         {/* Left Column: Certificate Records & Filtering */}
         <div className="xl:col-span-5 space-y-4">
-          <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'} shadow-sm space-y-3`}>
+          <div className={`p-4 rounded-none border ${isDarkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'} shadow-sm space-y-3`}>
             {/* Search Input */}
             <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -892,7 +892,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                 placeholder="Search certificate #, candidate, rank, vessel..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className={`w-full pl-9 pr-4 py-2 text-xs font-semibold rounded-lg border focus:outline-none focus:ring-2 focus:ring-amber-500/30 transition-all ${
+                className={`w-full pl-9 pr-4 py-2 text-xs font-semibold rounded-none border focus:outline-none focus:ring-2 focus:ring-amber-500/30 transition-all ${
                   isDarkMode 
                     ? 'bg-slate-800 border-slate-700 text-slate-100 placeholder:text-slate-500' 
                     : 'bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400'
@@ -906,7 +906,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                 <button
                   key={st}
                   onClick={() => setStatusFilter(st)}
-                  className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase whitespace-nowrap transition-all ${
+                  className={`px-3 py-1 rounded-none text-[10px] font-black uppercase whitespace-nowrap transition-all ${
                     statusFilter === st
                       ? (isDarkMode ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40' : 'bg-amber-500 text-white shadow-xs')
                       : (isDarkMode ? 'bg-slate-800/80 text-slate-400 hover:bg-slate-700' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')
@@ -921,7 +921,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
           {/* Certificate Cards List */}
           <div className="space-y-3">
             {filteredCerts.length === 0 ? (
-              <div className={`p-8 text-center rounded-xl border border-dashed ${isDarkMode ? 'border-slate-800 text-slate-500' : 'border-slate-200 text-slate-400'}`}>
+              <div className={`p-8 text-center rounded-none border border-dashed ${isDarkMode ? 'border-slate-800 text-slate-500' : 'border-slate-200 text-slate-400'}`}>
                 <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-50" />
                 <p className="text-xs font-bold">No certificates found matching criteria.</p>
                 <button
@@ -938,7 +938,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                   <div
                     key={cert.id}
                     onClick={() => setSelectedCert(cert)}
-                    className={`p-4 rounded-xl border cursor-pointer transition-all duration-200 relative group ${
+                    className={`p-4 rounded-none border cursor-pointer transition-all duration-200 relative group ${
                       isSelected
                         ? (isDarkMode ? 'bg-blue-950/30 border-amber-500/60 shadow-md ring-1 ring-amber-500/30' : 'bg-amber-50/50 border-amber-500/50 shadow-md')
                         : (isDarkMode ? 'bg-slate-900/40 border-slate-800/80 hover:bg-slate-800/60' : 'bg-white border-slate-200/80 hover:bg-slate-50')
@@ -947,7 +947,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className={`text-[10px] font-black px-2 py-0.5 rounded-md ${
+                          <span className={`text-[10px] font-black px-2 py-0.5 rounded-none ${
                             cert.status === 'certified' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' :
                             cert.status === 'in_review' ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20' :
                             'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
@@ -963,7 +963,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                       </div>
 
                       <div className="text-right shrink-0">
-                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-none ${
                           cert.priority === 'EMERGENCY' ? 'bg-rose-500/10 text-rose-500' :
                           cert.priority === 'EXPEDITED' ? 'bg-amber-500/10 text-amber-500' :
                           'bg-slate-100 dark:bg-slate-800 text-slate-500'
@@ -994,14 +994,14 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
         {/* Right Column: Active Certificate Deep Inspection, Reviews, Data Collection & Downloads/Print */}
         <div className="xl:col-span-7">
           {selectedCert ? (
-            <div className={`rounded-2xl border ${isDarkMode ? 'bg-slate-900/70 border-slate-800' : 'bg-white border-slate-200'} shadow-lg overflow-hidden`}>
+            <div className={`rounded-none border ${isDarkMode ? 'bg-slate-900/70 border-slate-800' : 'bg-white border-slate-200'} shadow-lg overflow-hidden`}>
               
               {/* Certificate Header Action Bar */}
               <div className={`p-6 border-b flex flex-wrap items-center justify-between gap-4 ${isDarkMode ? 'border-slate-800 bg-slate-950/40' : 'border-slate-100 bg-slate-50/70'}`}>
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-mono font-black text-amber-500 uppercase tracking-widest">{selectedCert.certificateNumber}</span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
+                    <span className={`text-[10px] font-black px-2 py-0.5 rounded-none ${
                       selectedCert.status === 'certified' ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
                     }`}>
                       {selectedCert.status.toUpperCase().replace('_', ' ')}
@@ -1015,7 +1015,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                   <button
                     onClick={() => handleDownloadHTML(selectedCert)}
                     title="Download Official Certificate Document (HTML/PDF)"
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-black transition-all border ${
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-none text-xs font-black transition-all border ${
                       isDarkMode ? 'bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-200' : 'bg-white border-slate-200 hover:bg-slate-100 text-slate-700 shadow-xs'
                     }`}
                   >
@@ -1026,7 +1026,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                   <button
                     onClick={() => handleDownloadJSON(selectedCert)}
                     title="Download Cryptographic JSON-LD Proof"
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-black transition-all border ${
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-none text-xs font-black transition-all border ${
                       isDarkMode ? 'bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-200' : 'bg-white border-slate-200 hover:bg-slate-100 text-slate-700 shadow-xs'
                     }`}
                   >
@@ -1036,7 +1036,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
 
                   <button
                     onClick={() => setIsPrintModalOpen(true)}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-none text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 transition-all"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>Print Certificate</span>
@@ -1053,12 +1053,12 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
               <div className="p-6 space-y-6">
 
                 {/* Pillar 1: Candidate & Certificate Metadata */}
-                <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-950/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                <div className={`p-4 rounded-none border ${isDarkMode ? 'bg-slate-950/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center text-white font-black text-sm shrink-0 border border-white/10 shadow-md">
+                      <div className="w-12 h-12 rounded-none bg-slate-800 flex items-center justify-center text-white font-black text-sm shrink-0 border border-white/10 shadow-md">
                         {selectedCert.patient.photoUrl ? (
-                          <img src={selectedCert.patient.photoUrl} alt={selectedCert.patient.fullName} className="w-full h-full object-cover rounded-xl" />
+                          <img src={selectedCert.patient.photoUrl} alt={selectedCert.patient.fullName} className="w-full h-full object-cover rounded-none" />
                         ) : (
                           selectedCert.patient.fullName.split(' ').map(n => n[0]).join('')
                         )}
@@ -1103,25 +1103,25 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                   {/* Vitals Summary Grid */}
                   {selectedCert.dataCollection?.vitals && (
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      <div className={`p-3 rounded-xl border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+                      <div className={`p-3 rounded-none border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
                         <div className="text-[10px] text-slate-400 font-bold uppercase">Blood Pressure</div>
                         <div className="text-base font-black mt-1 text-emerald-500">{selectedCert.dataCollection.vitals.bloodPressure}</div>
                         <div className="text-[9px] text-slate-400">mmHg (Normal)</div>
                       </div>
 
-                      <div className={`p-3 rounded-xl border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+                      <div className={`p-3 rounded-none border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
                         <div className="text-[10px] text-slate-400 font-bold uppercase">Heart Rate</div>
                         <div className="text-base font-black mt-1">{selectedCert.dataCollection.vitals.heartRate} <span className="text-xs font-normal">bpm</span></div>
                         <div className="text-[9px] text-slate-400">Resting pulse</div>
                       </div>
 
-                      <div className={`p-3 rounded-xl border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+                      <div className={`p-3 rounded-none border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
                         <div className="text-[10px] text-slate-400 font-bold uppercase">Oxygen Saturation</div>
                         <div className="text-base font-black mt-1 text-blue-500">{selectedCert.dataCollection.vitals.spo2}%</div>
                         <div className="text-[9px] text-slate-400">SpO2 Ambient</div>
                       </div>
 
-                      <div className={`p-3 rounded-xl border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+                      <div className={`p-3 rounded-none border ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
                         <div className="text-[10px] text-slate-400 font-bold uppercase">BMI / Weight</div>
                         <div className="text-base font-black mt-1">{selectedCert.dataCollection.vitals.bmi}</div>
                         <div className="text-[9px] text-slate-400">{selectedCert.dataCollection.vitals.weightKg} kg / {selectedCert.dataCollection.vitals.heightCm} cm</div>
@@ -1131,7 +1131,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
 
                   {/* Physical Exam Specific Findings if PhyCheck */}
                   {selectedCert.dataCollection?.physicalExam && (
-                    <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-200'} space-y-2`}>
+                    <div className={`p-4 rounded-none border ${isDarkMode ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-200'} space-y-2`}>
                       <div className="text-xs font-black uppercase tracking-wider text-slate-400">Physical Exam Criteria (ILO/WHO Maritime)</div>
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs pt-1">
                         <div>
@@ -1164,7 +1164,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
 
                   {/* Lab Test Panels if Lab Report */}
                   {selectedCert.dataCollection?.labPanels && selectedCert.dataCollection.labPanels.length > 0 && (
-                    <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-200'} space-y-2`}>
+                    <div className={`p-4 rounded-none border ${isDarkMode ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-200'} space-y-2`}>
                       <div className="text-xs font-black uppercase tracking-wider text-slate-400">Diagnostic Laboratory Results</div>
                       <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs">
@@ -1183,7 +1183,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                                 <td className="py-2 font-mono font-black">{lp.result} {lp.unit}</td>
                                 <td className="py-2 text-slate-400">{lp.referenceRange}</td>
                                 <td className="py-2 text-right">
-                                  <span className={`px-2 py-0.5 rounded text-[10px] font-black ${
+                                  <span className={`px-2 py-0.5 rounded-none text-[10px] font-black ${
                                     lp.flag === 'NORMAL' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-500'
                                   }`}>
                                     {lp.flag}
@@ -1199,29 +1199,29 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
 
                   {/* Phygital Security specifics if Phygital */}
                   {selectedCert.dataCollection?.phygitalSecurity && (
-                    <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-200'} space-y-3`}>
+                    <div className={`p-4 rounded-none border ${isDarkMode ? 'bg-slate-900/40 border-slate-800' : 'bg-white border-slate-200'} space-y-3`}>
                       <div className="flex items-center justify-between">
                         <div className="text-xs font-black uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
                           <Cpu className="w-4 h-4" />
                           <span>Phygital Cryptographic Ledger Token</span>
                         </div>
-                        <span className="text-[10px] font-mono text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded font-black">
+                        <span className="text-[10px] font-mono text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-none font-black">
                           Block #{selectedCert.dataCollection.phygitalSecurity.ledgerBlockHeight}
                         </span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div className={`p-3 rounded-lg ${isDarkMode ? 'bg-slate-950' : 'bg-slate-100'}`}>
+                        <div className={`p-3 rounded-none ${isDarkMode ? 'bg-slate-950' : 'bg-slate-100'}`}>
                           <div className="text-[10px] text-slate-400 font-bold uppercase">NFC Chip UID</div>
                           <div className="font-mono font-bold text-amber-400 mt-0.5">{selectedCert.dataCollection.phygitalSecurity.nfcChipUid}</div>
                         </div>
-                        <div className={`p-3 rounded-lg ${isDarkMode ? 'bg-slate-950' : 'bg-slate-100'}`}>
+                        <div className={`p-3 rounded-none ${isDarkMode ? 'bg-slate-950' : 'bg-slate-100'}`}>
                           <div className="text-[10px] text-slate-400 font-bold uppercase">Biometric Match Token</div>
                           <div className="font-mono font-bold text-blue-400 mt-0.5 truncate">{selectedCert.dataCollection.phygitalSecurity.biometricHash}</div>
                         </div>
                       </div>
                       <div>
                         <div className="text-[10px] text-slate-400 uppercase font-bold">SHA-256 Tamper Proof Hash</div>
-                        <div className="flex items-center justify-between p-2 rounded-lg font-mono text-[11px] bg-slate-950 text-slate-300 border border-slate-800 mt-1">
+                        <div className="flex items-center justify-between p-2 rounded-none font-mono text-[11px] bg-slate-950 text-slate-300 border border-slate-800 mt-1">
                           <span className="truncate mr-2">{selectedCert.dataCollection.phygitalSecurity.cryptographicHash}</span>
                           <button
                             onClick={() => handleCopy(selectedCert.dataCollection?.phygitalSecurity?.cryptographicHash || '', 'Cryptographic Hash')}
@@ -1234,14 +1234,14 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                       </div>
 
                       {/* Scannable QR Code & Camera Scanner Trigger */}
-                      <div className={`p-3 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 border ${
+                      <div className={`p-3 rounded-none flex flex-col sm:flex-row items-center justify-between gap-3 border ${
                         isDarkMode ? 'bg-slate-950/70 border-slate-800' : 'bg-slate-50 border-slate-200'
                       }`}>
                         <div className="flex items-center gap-3">
                           <CertificateQrCode
                             value={selectedCert.dataCollection.phygitalSecurity.qrVerificationUrl || selectedCert.certificateNumber}
                             size={68}
-                            className="bg-white p-1 rounded-lg border border-slate-200 shrink-0"
+                            className="bg-white p-1 rounded-none border border-slate-200 shrink-0"
                           />
                           <div>
                             <span className="text-[10px] font-black uppercase text-amber-500 block flex items-center gap-1">
@@ -1263,7 +1263,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                               setScannerInitialCertNumber(selectedCert.certificateNumber);
                               setIsVerifyModalOpen(true);
                             }}
-                            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition-all"
+                            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition-all"
                           >
                             <Camera className="w-3.5 h-3.5" />
                             <span>Scan with Camera</span>
@@ -1272,7 +1272,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                           <button
                             type="button"
                             onClick={() => handleCopy(selectedCert.dataCollection?.phygitalSecurity?.qrVerificationUrl || '', 'QR Verification Link')}
-                            className={`flex-1 sm:flex-none flex items-center justify-center gap-1 px-3 py-1 rounded-lg text-[10px] font-bold border transition-all ${
+                            className={`flex-1 sm:flex-none flex items-center justify-center gap-1 px-3 py-1 rounded-none text-[10px] font-bold border transition-all ${
                               isDarkMode ? 'border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
                             }`}
                           >
@@ -1286,7 +1286,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                 </div>
 
                 {/* Pillar 3: Medical Review & Sign-off Console */}
-                <div className={`p-5 rounded-xl border ${
+                <div className={`p-5 rounded-none border ${
                   selectedCert.medicalReview?.approved 
                     ? (isDarkMode ? 'bg-emerald-950/20 border-emerald-900/50' : 'bg-emerald-50/50 border-emerald-200')
                     : (isDarkMode ? 'bg-amber-950/20 border-amber-900/50' : 'bg-amber-50/50 border-amber-200')
@@ -1306,7 +1306,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                       ) : (
                         <button
                           onClick={() => setIsReviewModalOpen(true)}
-                          className="px-3 py-1.5 rounded-lg text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition-all"
+                          className="px-3 py-1.5 rounded-none text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition-all"
                         >
                           Review & Sign
                         </button>
@@ -1330,7 +1330,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                   </div>
 
                   {selectedCert.medicalReview?.clinicalFindingsSummary && (
-                    <p className="mt-3 text-xs text-slate-300 italic bg-black/20 p-2.5 rounded-lg">
+                    <p className="mt-3 text-xs text-slate-300 italic bg-black/20 p-2.5 rounded-none">
                       "{selectedCert.medicalReview.clinicalFindingsSummary}"
                     </p>
                   )}
@@ -1348,7 +1348,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
               </div>
             </div>
           ) : (
-            <div className={`p-12 text-center rounded-2xl border border-dashed ${isDarkMode ? 'border-slate-800' : 'border-slate-200'}`}>
+            <div className={`p-12 text-center rounded-none border border-dashed ${isDarkMode ? 'border-slate-800' : 'border-slate-200'}`}>
               <FileText className="w-12 h-12 mx-auto text-slate-400 mb-3" />
               <h4 className="text-base font-bold">Select a Certificate</h4>
               <p className="text-xs text-slate-400 mt-1">Choose a certificate from the list on the left to inspect, collect clinical data, sign review, or trigger print and downloads.</p>
@@ -1363,7 +1363,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
       {/* ========================================================= */}
       {isRequestModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-          <div className={`w-full max-w-xl p-6 rounded-2xl border shadow-2xl max-h-[90vh] overflow-y-auto ${
+          <div className={`w-full max-w-xl p-6 rounded-none border shadow-2xl max-h-[90vh] overflow-y-auto ${
             isDarkMode ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex items-center justify-between border-b pb-4 mb-4 dark:border-slate-800">
@@ -1390,7 +1390,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                       type="button"
                       key={c.id}
                       onClick={() => setNewRequestForm(prev => ({ ...prev, type: c.id as CertificateType }))}
-                      className={`p-3 rounded-xl border text-center font-bold flex flex-col items-center gap-1.5 transition-all ${
+                      className={`p-3 rounded-none border text-center font-bold flex flex-col items-center gap-1.5 transition-all ${
                         newRequestForm.type === c.id 
                           ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-md' 
                           : 'bg-slate-800/40 border-slate-700 text-slate-400 hover:bg-slate-800'
@@ -1413,7 +1413,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                     placeholder="e.g. Capt. Michael Adams"
                     value={newRequestForm.fullName}
                     onChange={(e) => setNewRequestForm(prev => ({ ...prev, fullName: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border bg-slate-800/50 border-slate-700 font-bold focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    className="w-full px-3 py-2 rounded-none border bg-slate-800/50 border-slate-700 font-bold focus:outline-none focus:ring-1 focus:ring-amber-500"
                   />
                 </div>
                 <div>
@@ -1424,7 +1424,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                     placeholder="e.g. SB-SG-881902"
                     value={newRequestForm.seamanBookOrId}
                     onChange={(e) => setNewRequestForm(prev => ({ ...prev, seamanBookOrId: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border bg-slate-800/50 border-slate-700 font-bold focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    className="w-full px-3 py-2 rounded-none border bg-slate-800/50 border-slate-700 font-bold focus:outline-none focus:ring-1 focus:ring-amber-500"
                   />
                 </div>
               </div>
@@ -1436,7 +1436,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                     type="date"
                     value={newRequestForm.dob}
                     onChange={(e) => setNewRequestForm(prev => ({ ...prev, dob: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border bg-slate-800/50 border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-none border bg-slate-800/50 border-slate-700 font-bold"
                   />
                 </div>
                 <div>
@@ -1445,7 +1445,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                     type="text"
                     value={newRequestForm.nationality}
                     onChange={(e) => setNewRequestForm(prev => ({ ...prev, nationality: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border bg-slate-800/50 border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-none border bg-slate-800/50 border-slate-700 font-bold"
                   />
                 </div>
                 <div>
@@ -1453,7 +1453,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                   <select
                     value={newRequestForm.gender}
                     onChange={(e) => setNewRequestForm(prev => ({ ...prev, gender: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border bg-slate-800/50 border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-none border bg-slate-800/50 border-slate-700 font-bold"
                   >
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
@@ -1470,7 +1470,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                     placeholder="e.g. Chief Mate"
                     value={newRequestForm.rankOrRole}
                     onChange={(e) => setNewRequestForm(prev => ({ ...prev, rankOrRole: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border bg-slate-800/50 border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-none border bg-slate-800/50 border-slate-700 font-bold"
                   />
                 </div>
                 <div>
@@ -1480,7 +1480,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                     placeholder="e.g. NEXIS Voyager (IMO 9876543)"
                     value={newRequestForm.vesselOrCompany}
                     onChange={(e) => setNewRequestForm(prev => ({ ...prev, vesselOrCompany: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-lg border bg-slate-800/50 border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-none border bg-slate-800/50 border-slate-700 font-bold"
                   />
                 </div>
               </div>
@@ -1492,7 +1492,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                   placeholder="e.g. STCW Reg. I/9 Biennial Medical Examination"
                   value={newRequestForm.purpose}
                   onChange={(e) => setNewRequestForm(prev => ({ ...prev, purpose: e.target.value }))}
-                  className="w-full px-3 py-2 rounded-lg border bg-slate-800/50 border-slate-700 font-bold"
+                  className="w-full px-3 py-2 rounded-none border bg-slate-800/50 border-slate-700 font-bold"
                 />
               </div>
 
@@ -1500,13 +1500,13 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                 <button
                   type="button"
                   onClick={() => setIsRequestModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-slate-400 hover:text-slate-200 font-bold"
+                  className="px-4 py-2 rounded-none text-slate-400 hover:text-slate-200 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow-lg shadow-amber-500/20"
+                  className="px-6 py-2 rounded-none bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow-lg shadow-amber-500/20"
                 >
                   Create & Initiate Data Collection
                 </button>
@@ -1521,7 +1521,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
       {/* ========================================================= */}
       {isReviewModalOpen && selectedCert && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-          <div className={`w-full max-w-lg p-6 rounded-2xl border shadow-2xl ${
+          <div className={`w-full max-w-lg p-6 rounded-none border shadow-2xl ${
             isDarkMode ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex items-center justify-between border-b pb-4 mb-4 dark:border-slate-800">
@@ -1535,14 +1535,14 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
             </div>
 
             <div className="space-y-4 text-xs">
-              <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700">
+              <div className="p-3 rounded-none bg-slate-800/50 border border-slate-700">
                 <div className="font-bold text-slate-300">Candidate: {selectedCert.patient.fullName}</div>
                 <div className="text-slate-400 text-[11px]">{selectedCert.title} ({selectedCert.certificateNumber})</div>
               </div>
 
               <div>
                 <label className="block font-black text-slate-400 uppercase text-[10px] mb-1">Fitness Determination</label>
-                <select className="w-full px-3 py-2 rounded-lg border bg-slate-800 border-slate-700 font-bold text-emerald-400">
+                <select className="w-full px-3 py-2 rounded-none border bg-slate-800 border-slate-700 font-bold text-emerald-400">
                   <option value="FIT_UNRESTRICTED">FIT FOR DUTY (Without Limitations)</option>
                   <option value="FIT_WITH_LIMITATIONS">FIT WITH RESTRICTIONS (e.g. Corrective Lenses)</option>
                   <option value="TEMPORARILY_UNFIT">TEMPORARILY UNFIT (Pending Re-check)</option>
@@ -1554,11 +1554,11 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                 <textarea 
                   rows={3} 
                   defaultValue="All physical parameters, vision acuity, audiometry, and organ system assessments comply with International Maritime Health standards." 
-                  className="w-full px-3 py-2 rounded-lg border bg-slate-800 border-slate-700 text-slate-200" 
+                  className="w-full px-3 py-2 rounded-none border bg-slate-800 border-slate-700 text-slate-200" 
                 />
               </div>
 
-              <div className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-[11px] flex items-center gap-2">
+              <div className="p-3 rounded-none border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-[11px] flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 shrink-0" />
                 <span>By signing, you confirm that this examination adheres to ILO/WHO guidelines and affix an irreversible cryptographic signature.</span>
               </div>
@@ -1566,13 +1566,13 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
               <div className="flex items-center justify-between pt-4 border-t dark:border-slate-800">
                 <button
                   onClick={() => setIsReviewModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-slate-400 hover:text-slate-200 font-bold"
+                  className="px-4 py-2 rounded-none text-slate-400 hover:text-slate-200 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={() => handleApproveCertificate(selectedCert.id)}
-                  className="px-6 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg shadow-emerald-500/20 flex items-center gap-2"
+                  className="px-6 py-2 rounded-none bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg shadow-emerald-500/20 flex items-center gap-2"
                 >
                   <Check className="w-4 h-4" />
                   <span>Affix Signature & Certify</span>
@@ -1588,7 +1588,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
       {/* ========================================================= */}
       {isDataCollectionModalOpen && selectedCert && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-          <div className={`w-full max-w-lg p-6 rounded-2xl border shadow-2xl ${
+          <div className={`w-full max-w-lg p-6 rounded-none border shadow-2xl ${
             isDarkMode ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex items-center justify-between border-b pb-4 mb-4 dark:border-slate-800">
@@ -1608,7 +1608,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                   <input 
                     type="text" 
                     defaultValue={selectedCert.dataCollection.vitals?.bloodPressure || '120/80'} 
-                    className="w-full px-3 py-2 rounded-lg border bg-slate-800 border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-none border bg-slate-800 border-slate-700 font-bold"
                   />
                 </div>
                 <div>
@@ -1616,7 +1616,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                   <input 
                     type="number" 
                     defaultValue={selectedCert.dataCollection.vitals?.heartRate || 72} 
-                    className="w-full px-3 py-2 rounded-lg border bg-slate-800 border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-none border bg-slate-800 border-slate-700 font-bold"
                   />
                 </div>
               </div>
@@ -1627,7 +1627,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                   <input 
                     type="number" 
                     defaultValue={selectedCert.dataCollection.vitals?.spo2 || 99} 
-                    className="w-full px-3 py-2 rounded-lg border bg-slate-800 border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-none border bg-slate-800 border-slate-700 font-bold"
                   />
                 </div>
                 <div>
@@ -1636,7 +1636,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                     type="number" 
                     step="0.1"
                     defaultValue={selectedCert.dataCollection.vitals?.tempCelsius || 36.6} 
-                    className="w-full px-3 py-2 rounded-lg border bg-slate-800 border-slate-700 font-bold"
+                    className="w-full px-3 py-2 rounded-none border bg-slate-800 border-slate-700 font-bold"
                   />
                 </div>
               </div>
@@ -1644,7 +1644,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
               <div className="flex items-center justify-between pt-4 border-t dark:border-slate-800">
                 <button
                   onClick={() => setIsDataCollectionModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-slate-400 font-bold"
+                  className="px-4 py-2 rounded-none text-slate-400 font-bold"
                 >
                   Cancel
                 </button>
@@ -1658,7 +1658,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                     setCopyNotification('Clinical readings updated successfully!');
                     setTimeout(() => setCopyNotification(null), 3000);
                   }}
-                  className="px-6 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow-md"
+                  className="px-6 py-2 rounded-none bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow-md"
                 >
                   Save Vitals & Proceed
                 </button>
@@ -1673,7 +1673,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
       {/* ========================================================= */}
       {isPrintModalOpen && selectedCert && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
-          <div className="w-full max-w-3xl max-h-[92vh] flex flex-col bg-slate-900 rounded-2xl border border-slate-700 shadow-2xl overflow-hidden">
+          <div className="w-full max-w-3xl max-h-[92vh] flex flex-col bg-slate-900 rounded-none border border-slate-700 shadow-2xl overflow-hidden">
             
             {/* Toolbar */}
             <div className="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
@@ -1684,14 +1684,14 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
               <div className="flex items-center gap-3">
                 <button
                   onClick={handlePrint}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md transition-all"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-none text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md transition-all"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Send to Printer / Save PDF</span>
                 </button>
                 <button
                   onClick={() => setIsPrintModalOpen(false)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-white"
+                  className="p-1.5 rounded-none text-slate-400 hover:text-white"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1700,7 +1700,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
 
             {/* Printable Document Canvas */}
             <div className="p-6 md:p-8 overflow-y-auto flex justify-center bg-slate-800/40">
-              <div id="printable-certificate" className="w-full max-w-2xl bg-white text-slate-900 p-8 rounded-xl shadow-2xl border-4 border-double border-sky-800 relative select-text">
+              <div id="printable-certificate" className="w-full max-w-2xl bg-white text-slate-900 p-8 rounded-none shadow-2xl border-4 border-double border-sky-800 relative select-text">
                 
                 {/* Security Watermark */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-5 rotate-[-25deg]">
@@ -1719,7 +1719,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                     CERTIFICATE ID: <span className="font-bold text-slate-800">{selectedCert.certificateNumber}</span>
                   </p>
                   <div className="mt-2">
-                    <span className="inline-block px-3 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
+                    <span className="inline-block px-3 py-0.5 rounded-none text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
                       {selectedCert.status === 'certified' ? 'OFFICIALLY VALID & CERTIFIED' : 'PENDING FINAL SIGN-OFF'}
                     </span>
                   </div>
@@ -1755,7 +1755,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
 
                 {/* Vitals Summary Box */}
                 {selectedCert.dataCollection?.vitals && (
-                  <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 mb-6 text-xs">
+                  <div className="bg-slate-50 p-4 rounded-none border border-slate-200 mb-6 text-xs">
                     <div className="text-[10px] font-black uppercase text-slate-500 mb-2">Physiological Telemetry & Vitals at Examination</div>
                     <div className="grid grid-cols-4 gap-2 text-center">
                       <div>
@@ -1779,7 +1779,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                 )}
 
                 {/* Medical Assessment Ruling */}
-                <div className="bg-sky-50/60 p-4 rounded-lg border border-sky-200 mb-6 text-xs">
+                <div className="bg-sky-50/60 p-4 rounded-none border border-sky-200 mb-6 text-xs">
                   <div className="text-[10px] font-black uppercase text-sky-800">Medical Fitness Attestation</div>
                   <div className="text-base font-black text-emerald-700 mt-1">
                     {selectedCert.medicalReview?.fitnessOutcome ? selectedCert.medicalReview.fitnessOutcome.replace(/_/g, ' ') : 'FIT FOR SEA SERVICE'}
@@ -1810,7 +1810,7 @@ export const HealthCertificateManager: React.FC<HealthCertificateManagerProps> =
                     </div>
 
                     <div className="text-center">
-                      <div className="border-2 border-dashed border-sky-700 p-2.5 rounded-lg bg-sky-50 text-[10px] font-black text-sky-900">
+                      <div className="border-2 border-dashed border-sky-700 p-2.5 rounded-none bg-sky-50 text-[10px] font-black text-sky-900">
                         <div>NEXIS GLOBAL SEAL</div>
                         <div className="text-[8px] font-mono text-slate-500 mt-0.5">HASH: {selectedCert.medicalReview?.digitalSignatureHash?.slice(0, 16) || '0x8f29c4ba77'}</div>
                       </div>

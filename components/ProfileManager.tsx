@@ -3,7 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { PatientProfile, EmergencyContact, Medication, SecurityProtocol, EHRRecord } from '../types';
 import { MOCK_PATIENTS, MOCK_MEDICATIONS, MOCK_SECURITY_PROTOCOLS, MOCK_EHR_RECORDS } from '../constants';
 import { GoogleGenAI } from "@google/genai";
-import { getMedicationSafetyReview, optimizeClinicalNote } from '../services/gemini';
+import { getMedicationSafetyReview, optimizeClinicalNote, getGeminiApiKey } from '../services/gemini';
 import { UniversalPaymentGateway } from './UniversalPaymentGateway';
 import { BiometricSummaryWidget } from './BiometricSummaryWidget';
 
@@ -102,7 +102,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
   const generateAISummary = async () => {
     setIsAnalyzing(true);
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
       const response = await ai.models.generateContent({
         model: "gemini-3-flash-preview",
         contents: `Analyze and provide a clear, concise health summary for a patient with these medical records: ${JSON.stringify(ehrRecords)}. 
@@ -173,12 +173,12 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
           <h2 className={`text-2xl font-bold tracking-tight transition-colors ${isDark ? 'text-blue-50' : 'text-slate-800'}`}>Health Profile Center</h2>
           <p className="text-slate-500">Clinical records, medication adherence, and security protocols.</p>
         </div>
-        <div className={`flex p-1 rounded-2xl shadow-xl overflow-x-auto border ${isDark ? 'bg-white/10 border-blue-800/30 backdrop-blur-md' : 'bg-slate-100 border-slate-200'}`}>
+        <div className={`flex p-1 rounded-none shadow-xl overflow-x-auto border ${isDark ? 'bg-white/10 border-blue-800/30 backdrop-blur-md' : 'bg-slate-100 border-slate-200'}`}>
           {['profiles', 'meds', 'records', 'subscription', 'security'].map(view => (
             <button 
               key={view}
               onClick={() => setActiveView(view as any)}
-              className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeView === view ? 'bg-amber-500 text-white shadow-lg' : (isDark ? 'text-blue-300/60 hover:text-amber-400' : 'text-slate-600 hover:text-amber-500')}`}
+              className={`px-4 py-2 rounded-none text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeView === view ? 'bg-amber-500 text-white shadow-lg' : (isDark ? 'text-blue-300/60 hover:text-amber-400' : 'text-slate-600 hover:text-amber-500')}`}
             >
               {view === 'records' ? 'Medical Records' : view === 'subscription' ? 'Subscription Plans' : view}
             </button>
@@ -192,14 +192,14 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
       {activeView === 'profiles' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-in fade-in slide-in-from-top-4">
           {profiles.map(profile => (
-            <div key={profile.id} className={`rounded-2xl shadow-xl border hover:shadow-2xl hover:-translate-y-1 transition-all overflow-hidden group ${isDark ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-200'}`}>
+            <div key={profile.id} className={`rounded-none shadow-xl border hover:shadow-2xl hover:-translate-y-1 transition-all overflow-hidden group ${isDark ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-200'}`}>
               <div className="p-6">
                 <div className="flex justify-between items-start mb-4">
-                  <div className="w-12 h-12 bg-amber-500/20 border border-amber-500/30 rounded-xl flex items-center justify-center text-amber-500 font-bold text-xl ring-4 ring-amber-500/5">
+                  <div className="w-12 h-12 bg-amber-500/20 border border-amber-500/30 rounded-none flex items-center justify-center text-amber-500 font-bold text-xl ring-4 ring-amber-500/5">
                     {profile.fullName.charAt(0)}
                   </div>
                   {profile.isPrimary && (
-                    <span className="bg-amber-100/10 text-amber-500 border border-amber-500/30 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Primary</span>
+                    <span className="bg-amber-100/10 text-amber-500 border border-amber-500/30 text-[10px] font-bold px-2 py-1 rounded-none uppercase tracking-wider">Primary</span>
                   )}
                 </div>
                 <h3 className={`text-lg font-bold mb-1 ${isDark ? 'text-blue-50' : 'text-slate-800'}`}>{profile.fullName}</h3>
@@ -209,11 +209,11 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
                 </div>
               </div>
               <div className={`px-6 py-4 flex gap-3 border-t ${isDark ? 'bg-[#1b263b] border-blue-800' : 'bg-slate-50 border-slate-100'}`}>
-                <button onClick={() => handleEdit(profile)} className={`flex-1 py-2 rounded-lg text-sm font-semibold hover:bg-amber-600 transition-all shadow-sm border ${isDark ? 'bg-[#23324a] border-blue-700 text-blue-100' : 'bg-white border-slate-200 text-slate-700'}`}>Edit Details</button>
+                <button onClick={() => handleEdit(profile)} className={`flex-1 py-2 rounded-none text-sm font-semibold hover:bg-amber-600 transition-all shadow-sm border ${isDark ? 'bg-[#23324a] border-blue-700 text-blue-100' : 'bg-white border-slate-200 text-slate-700'}`}>Edit Details</button>
               </div>
             </div>
           ))}
-          <button onClick={handleAdd} className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center transition-all group ${isDark ? 'border-blue-800 text-blue-500/40 bg-[#23324a]/20 hover:border-amber-500/40 hover:text-amber-500' : 'border-slate-300 text-slate-400 bg-slate-50 hover:border-amber-500 hover:text-amber-600'}`}>
+          <button onClick={handleAdd} className={`border-2 border-dashed rounded-none p-6 flex flex-col items-center justify-center transition-all group ${isDark ? 'border-blue-800 text-blue-500/40 bg-[#23324a]/20 hover:border-amber-500/40 hover:text-amber-500' : 'border-slate-300 text-slate-400 bg-slate-50 hover:border-amber-500 hover:text-amber-600'}`}>
             <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-3 transition-colors ${isDark ? 'bg-blue-900/20 group-hover:bg-amber-950/20' : 'bg-slate-100 group-hover:bg-amber-50'}`}><svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg></div>
             <p className="font-semibold text-sm">Add New Member</p>
           </button>
@@ -228,7 +228,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
                <button 
                 onClick={syncWithEHR}
                 disabled={isSyncingEHR}
-                className="flex items-center gap-2 px-4 py-2 bg-amber-500/10 text-amber-500 rounded-xl border border-amber-500/20 text-[10px] font-black uppercase tracking-widest hover:bg-amber-600 hover:text-white transition-all disabled:opacity-50 shadow-lg shadow-amber-500/5"
+                className="flex items-center gap-2 px-4 py-2 bg-amber-500/10 text-amber-500 rounded-none border border-amber-500/20 text-[10px] font-black uppercase tracking-widest hover:bg-amber-600 hover:text-white transition-all disabled:opacity-50 shadow-lg shadow-amber-500/5"
                >
                  {isSyncingEHR ? (
                    <>
@@ -246,8 +246,8 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
 
             <div className="space-y-4">
               {ehrRecords.map((record) => (
-                <div key={record.id} className="bg-[#23324a] p-6 rounded-3xl shadow-[0_10px_30px_rgba(0,0,0,0.15)] border border-blue-800 flex gap-6 hover:shadow-2xl hover:border-blue-700 transition-all group">
-                   <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${getRecordColor(record.type, true)}`}>
+                <div key={record.id} className="bg-[#23324a] p-6 rounded-none shadow-[0_10px_30px_rgba(0,0,0,0.15)] border border-blue-800 flex gap-6 hover:shadow-2xl hover:border-blue-700 transition-all group">
+                   <div className={`w-14 h-14 rounded-none flex items-center justify-center shrink-0 ${getRecordColor(record.type, true)}`}>
                       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={getRecordIcon(record.type)} />
                       </svg>
@@ -259,7 +259,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
                            <button 
                             onClick={() => handleOptimizeNote(record.id, record.notes || '')}
                             disabled={isOptimizingNoteId === record.id}
-                            className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${isOptimizingNoteId === record.id ? 'bg-amber-500/20 text-amber-500 cursor-wait' : 'bg-white/5 text-blue-400 hover:bg-amber-500 hover:text-white'}`}
+                            className={`px-3 py-1 rounded-none text-[9px] font-black uppercase tracking-widest transition-all ${isOptimizingNoteId === record.id ? 'bg-amber-500/20 text-amber-500 cursor-wait' : 'bg-white/5 text-blue-400 hover:bg-amber-500 hover:text-white'}`}
                            >
                               {isOptimizingNoteId === record.id ? 'Refining...' : 'AI Refine Note'}
                            </button>
@@ -267,12 +267,12 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
                         </div>
                       </div>
                       <div className="flex items-center gap-3 mb-3">
-                         <span className={`px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-tighter ${getRecordColor(record.type, true)}`}>{record.type}</span>
+                         <span className={`px-2 py-0.5 rounded-none text-[9px] font-black uppercase tracking-tighter ${getRecordColor(record.type, true)}`}>{record.type}</span>
                          <span className="text-[10px] text-blue-400/70 font-bold uppercase">{record.status}</span>
                       </div>
                       
                       {record.type === 'lab' && record.value && (
-                        <div className="bg-[#1b263b] p-4 rounded-2xl mb-3 flex items-center justify-between border border-blue-800/50">
+                        <div className="bg-[#1b263b] p-4 rounded-none mb-3 flex items-center justify-between border border-blue-800/50">
                            <div>
                               <p className="text-[9px] font-black text-blue-400/40 uppercase mb-0.5">Measurement</p>
                               <p className="text-xl font-black text-blue-50">{record.value} <span className="text-sm text-blue-400/60">{record.unit}</span></p>
@@ -296,7 +296,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
           </div>
 
           <div className="space-y-6">
-             <div className="bg-[#23324a] rounded-[2.5rem] p-8 text-white relative overflow-hidden group shadow-2xl border border-blue-700/50">
+             <div className="bg-[#23324a] rounded-none p-8 text-white relative overflow-hidden group shadow-2xl border border-blue-700/50">
                 <div className="absolute -right-8 -top-8 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                 <h4 className="text-[10px] font-black text-amber-400 uppercase tracking-widest mb-6 flex items-center gap-2">
                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
@@ -318,7 +318,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
                       <p className="text-xs text-blue-200/60 font-medium mb-6">Need a concise summary of your longitudinal medical history?</p>
                       <button 
                         onClick={generateAISummary}
-                        className="w-full py-4 bg-amber-500 text-white rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-amber-600 transition-all shadow-xl shadow-amber-500/20"
+                        className="w-full py-4 bg-amber-500 text-white rounded-none font-black uppercase tracking-widest text-[10px] hover:bg-amber-600 transition-all shadow-xl shadow-amber-500/20"
                       >
                         Generate Clinical Overview
                       </button>
@@ -326,7 +326,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
                 )}
              </div>
 
-             <div className="bg-[#23324a] p-6 rounded-3xl shadow-lg border border-blue-800">
+             <div className="bg-[#23324a] p-6 rounded-none shadow-lg border border-blue-800">
                 <h4 className="text-[10px] font-black text-blue-300/40 uppercase tracking-widest mb-6">Patient Bio-Identity</h4>
                 <div className="space-y-4">
                    <div className="flex justify-between items-center py-3 border-b border-blue-800/50">
@@ -355,7 +355,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
                <button 
                 onClick={handleSafetyReview}
                 disabled={isReviewingMeds}
-                className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-blue-700 transition-all disabled:opacity-50 shadow-lg shadow-blue-500/20"
+                className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-none text-[10px] font-black uppercase tracking-widest hover:bg-blue-700 transition-all disabled:opacity-50 shadow-lg shadow-blue-500/20"
                >
                  {isReviewingMeds ? (
                    <>
@@ -372,8 +372,8 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
             </div>
 
             {medications.map(med => (
-              <div key={med.id} className="bg-[#23324a] p-6 rounded-3xl shadow-sm border border-blue-800 flex items-center gap-6 group hover:shadow-md transition-shadow">
-                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-2xl shadow-inner ${med.category === 'maintenance' ? 'bg-blue-900/40 text-blue-400' : 'bg-amber-950/30 text-amber-500'}`}>
+              <div key={med.id} className="bg-[#23324a] p-6 rounded-none shadow-sm border border-blue-800 flex items-center gap-6 group hover:shadow-md transition-shadow">
+                <div className={`w-16 h-16 rounded-none flex items-center justify-center text-2xl shadow-inner ${med.category === 'maintenance' ? 'bg-blue-900/40 text-blue-400' : 'bg-amber-950/30 text-amber-500'}`}>
                   <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                   </svg>
@@ -381,7 +381,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
                     <h4 className="text-lg font-bold text-blue-50">{med.name}</h4>
-                    <span className="text-[10px] font-black uppercase text-blue-300/40 bg-white/5 px-2 py-0.5 rounded">{med.category}</span>
+                    <span className="text-[10px] font-black uppercase text-blue-300/40 bg-white/5 px-2 py-0.5 rounded-none">{med.category}</span>
                   </div>
                   <p className="text-sm text-blue-200/60 font-medium">{med.dosage} • {med.frequency}</p>
                   <div className="mt-4 flex items-center gap-4">
@@ -396,7 +396,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
                    <p className="text-lg font-bold text-blue-50 mb-3">{med.nextDose}</p>
                    <button 
                     onClick={() => logDose(med.id)}
-                    className="w-full py-2 px-4 bg-white/5 text-blue-200 text-xs font-bold rounded-xl hover:bg-amber-600 hover:text-white transition-colors border border-white/5"
+                    className="w-full py-2 px-4 bg-white/5 text-blue-200 text-xs font-bold rounded-none hover:bg-amber-600 hover:text-white transition-colors border border-white/5"
                    >
                      Log Dose
                    </button>
@@ -405,7 +405,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
             ))}
 
             {safetyReview && (
-              <div className="mt-10 p-8 rounded-[2.5rem] bg-rose-950/20 border border-rose-900/30 animate-in slide-in-from-bottom-4 duration-500">
+              <div className="mt-10 p-8 rounded-none bg-rose-950/20 border border-rose-900/30 animate-in slide-in-from-bottom-4 duration-500">
                  <div className="flex items-center justify-between mb-6">
                     <h4 className="text-xs font-black text-rose-400 uppercase tracking-[0.2em] flex items-center gap-2">
                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
@@ -421,7 +421,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
           </div>
 
           <div className="space-y-6">
-             <div className="bg-gradient-to-br from-amber-500 to-orange-600 p-8 rounded-[2.5rem] text-white shadow-xl shadow-amber-900/10 relative overflow-hidden group">
+             <div className="bg-gradient-to-br from-amber-500 to-orange-600 p-8 rounded-none text-white shadow-xl shadow-amber-900/10 relative overflow-hidden group">
                 <div className="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:scale-125 transition-transform duration-1000"></div>
                 <h4 className="text-xs font-black uppercase tracking-widest mb-4 opacity-80">Adherence Score</h4>
                 <div className="flex items-baseline gap-2 mb-2">
@@ -437,7 +437,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
       {activeView === 'subscription' && (
         <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
           {activeUpgradePlan ? (
-            <div className="max-w-xl mx-auto bg-[#1b263b] p-8 rounded-[2.5rem] border border-blue-800 shadow-2xl relative">
+            <div className="max-w-xl mx-auto bg-[#1b263b] p-8 rounded-none border border-blue-800 shadow-2xl relative">
               <div className="flex justify-between items-center mb-6">
                 <h3 className="text-lg font-black text-blue-50 uppercase tracking-wider">UPGRADE SECURE HANDSHAKE</h3>
                 <button 
@@ -460,7 +460,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
           ) : (
             <div className="space-y-8">
               {/* Current Active Plan Status Banner */}
-              <div className="bg-gradient-to-r from-blue-950 via-[#131f37] to-slate-950 border border-amber-500/30 p-8 rounded-[2.5rem] flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-2xl">
+              <div className="bg-gradient-to-r from-blue-950 via-[#131f37] to-slate-950 border border-amber-500/30 p-8 rounded-none flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-2xl">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
                     <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
@@ -471,7 +471,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
                   </h4>
                   <p className="text-xs text-blue-300/60 mt-1">Sovereign clinical license activated for Alex Care. Billed via secure UPI ledger.</p>
                 </div>
-                <div className="bg-[#23324a] px-6 py-3 rounded-2xl border border-blue-800/80 text-center md:text-right">
+                <div className="bg-[#23324a] px-6 py-3 rounded-none border border-blue-800/80 text-center md:text-right">
                   <p className="text-[10px] text-blue-400 font-black uppercase mb-0.5">Next Renewal Date</p>
                   <p className="text-sm font-bold text-blue-50">August 06, 2026</p>
                 </div>
@@ -509,13 +509,13 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
                   return (
                     <div 
                       key={tier.id} 
-                      className={`bg-gradient-to-b ${tier.color} p-8 rounded-[2.5rem] border shadow-xl flex flex-col justify-between group transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl ${isCurrent ? 'border-emerald-500 ring-2 ring-emerald-500/10' : 'border-blue-900/40'}`}
+                      className={`bg-gradient-to-b ${tier.color} p-8 rounded-none border shadow-xl flex flex-col justify-between group transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl ${isCurrent ? 'border-emerald-500 ring-2 ring-emerald-500/10' : 'border-blue-900/40'}`}
                     >
                       <div>
                         <div className="flex justify-between items-start mb-4">
                           <span className="text-xs font-black uppercase tracking-widest text-slate-400 group-hover:text-amber-500 transition-colors">{tier.name}</span>
                           {isCurrent && (
-                            <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider animate-pulse">ACTIVE PLAN</span>
+                            <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[9px] font-black uppercase px-2.5 py-1 rounded-none tracking-wider animate-pulse">ACTIVE PLAN</span>
                           )}
                         </div>
                         <div className="flex items-baseline gap-1 mb-4">
@@ -539,13 +539,13 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
 
                       <div className="mt-8">
                         {isCurrent ? (
-                          <div className="w-full text-center py-3.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-2xl text-xs font-black uppercase tracking-widest">
+                          <div className="w-full text-center py-3.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-none text-xs font-black uppercase tracking-widest">
                             Licensed active
                           </div>
                         ) : (
                           <button
                             onClick={() => setActiveUpgradePlan({ id: tier.id, name: tier.name, price: tier.price })}
-                            className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-2xl text-xs font-black uppercase tracking-[0.15em] transition-all shadow-xl shadow-amber-500/5 group-hover:shadow-amber-500/15"
+                            className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-none text-xs font-black uppercase tracking-[0.15em] transition-all shadow-xl shadow-amber-500/5 group-hover:shadow-amber-500/15"
                           >
                             Upgrade via UPI
                           </button>
@@ -557,9 +557,9 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
               </div>
 
               {/* Secure certification footer banner */}
-              <div className="bg-[#1b263b] border border-blue-900/30 p-6 rounded-3xl flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-slate-400">
+              <div className="bg-[#1b263b] border border-blue-900/30 p-6 rounded-none flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-slate-400">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-blue-950 flex items-center justify-center text-amber-500 font-black">₹</div>
+                  <div className="w-8 h-8 rounded-none bg-blue-950 flex items-center justify-center text-amber-500 font-black">₹</div>
                   <div>
                     <p className="font-bold text-blue-100">Localized Billing for India</p>
                     <p className="text-[10px] text-slate-500">Supports all major banks, UPI handles, and real-time QR payments.</p>
@@ -582,7 +582,7 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
             <h3 className={`text-sm font-black uppercase tracking-widest ${isDark ? 'text-blue-300/60' : 'text-slate-500'}`}>
               Platform Security Protocols & Cryptographic Assurances
             </h3>
-            <span className="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full text-[10px] font-black uppercase tracking-wider">
+            <span className="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-none text-[10px] font-black uppercase tracking-wider">
               System Hardened • 100% Compliant
             </span>
           </div>
@@ -591,18 +591,18 @@ const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
             {MOCK_SECURITY_PROTOCOLS.map(proto => (
               <div 
                 key={proto.id}
-                className={`p-6 rounded-3xl border shadow-xl flex flex-col justify-between ${
+                className={`p-6 rounded-none border shadow-xl flex flex-col justify-between ${
                   isDark ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-200'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-500">
+                    <span className="w-10 h-10 rounded-none bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-500">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                       </svg>
                     </span>
-                    <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                       {proto.status}
                     </span>
                   </div>

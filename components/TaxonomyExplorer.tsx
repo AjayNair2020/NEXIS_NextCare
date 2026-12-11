@@ -51,7 +51,7 @@ const TaxonomyExplorer: React.FC = () => {
               {node.children && node.children.length > 0 && (
                 <button 
                   onClick={() => toggleExpand(node.id)}
-                  className="p-1 hover:bg-slate-100 rounded text-slate-400 group-hover:text-slate-600 transition-colors"
+                  className="p-1 hover:bg-slate-100 rounded-none text-slate-400 group-hover:text-slate-600 transition-colors"
                 >
                   <svg className={`w-3 h-3 transform transition-transform ${expandedNodes.has(node.id) ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
@@ -60,7 +60,7 @@ const TaxonomyExplorer: React.FC = () => {
               )}
               <button 
                 onClick={() => handleNodeClick(node)}
-                className={`flex-1 text-left px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                className={`flex-1 text-left px-3 py-2 rounded-none text-sm font-medium transition-all ${
                   selectedNode?.id === node.id 
                     ? 'bg-emerald-50 text-emerald-700 shadow-sm border border-emerald-100' 
                     : 'text-slate-600 hover:bg-slate-50'
@@ -69,7 +69,7 @@ const TaxonomyExplorer: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <span>{node.name}</span>
                   {getRelatedIncidents(node.id).length > 0 && (
-                    <span className="bg-rose-100 text-rose-600 text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                    <span className="bg-rose-100 text-rose-600 text-[10px] font-bold px-1.5 py-0.5 rounded-none">
                       {getRelatedIncidents(node.id).length} Active
                     </span>
                   )}
@@ -85,7 +85,7 @@ const TaxonomyExplorer: React.FC = () => {
 
   return (
     <div className="flex h-[calc(100vh-140px)] gap-8 animate-in fade-in duration-500">
-      <div className="w-80 bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col min-h-0">
+      <div className="w-80 bg-white rounded-none shadow-sm border border-slate-100 p-6 flex flex-col min-h-0">
         <div className="mb-6">
           <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
             <svg className="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -100,11 +100,11 @@ const TaxonomyExplorer: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex-1 bg-white rounded-2xl shadow-sm border border-slate-100 p-8 flex flex-col min-h-0 overflow-y-auto custom-scrollbar">
+      <div className="flex-1 bg-white rounded-none shadow-sm border border-slate-100 p-8 flex flex-col min-h-0 overflow-y-auto custom-scrollbar">
         {selectedNode ? (
           <div className="max-w-4xl animate-in slide-in-from-bottom-4">
             <div className="flex items-center gap-6 mb-10 pb-8 border-b border-slate-50">
-              <div className={`w-20 h-20 rounded-3xl flex items-center justify-center text-white text-3xl shadow-2xl transition-all transform hover:scale-105 ${
+              <div className={`w-20 h-20 rounded-none flex items-center justify-center text-white text-3xl shadow-2xl transition-all transform hover:scale-105 ${
                 selectedNode.category === 'infectious' ? 'bg-gradient-to-br from-emerald-400 to-emerald-600 shadow-emerald-100' : 'bg-gradient-to-br from-blue-400 to-blue-600 shadow-blue-100'
               }`}>
                 {selectedNode.name.charAt(0)}
@@ -112,7 +112,7 @@ const TaxonomyExplorer: React.FC = () => {
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
                   <h2 className="text-3xl font-bold text-slate-800 tracking-tight">{selectedNode.name}</h2>
-                  <span className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full ${
+                  <span className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-none ${
                     selectedNode.category === 'infectious' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'
                   }`}>
                     {selectedNode.category}
@@ -137,7 +137,7 @@ const TaxonomyExplorer: React.FC = () => {
                   </div>
                   
                   {loadingImage ? (
-                    <div className="aspect-video bg-slate-50 rounded-[2.5rem] border border-slate-100 flex flex-col items-center justify-center gap-4 animate-pulse">
+                    <div className="aspect-video bg-slate-50 rounded-none border border-slate-100 flex flex-col items-center justify-center gap-4 animate-pulse">
                         <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-500">
                            <svg className="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24">
                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
@@ -147,12 +147,12 @@ const TaxonomyExplorer: React.FC = () => {
                         <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Scanning Anatomy...</span>
                     </div>
                   ) : illustrationUrl ? (
-                    <div className="group relative overflow-hidden rounded-[2.5rem] bg-white border border-slate-100 shadow-xl transition-all hover:shadow-2xl">
+                    <div className="group relative overflow-hidden rounded-none bg-white border border-slate-100 shadow-xl transition-all hover:shadow-2xl">
                       <img src={illustrationUrl} alt={`${selectedNode.name} illustration`} className="w-full aspect-video object-cover transition-transform duration-700 group-hover:scale-105" />
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/80 to-transparent p-6">
                          <div className="flex items-center justify-between">
                             <span className="text-[10px] font-black text-white uppercase tracking-widest">Simplified Anatomical Diagram</span>
-                            <span className="text-[8px] font-bold text-slate-300 uppercase px-2 py-0.5 border border-slate-500 rounded backdrop-blur-sm">Gemini AI Imagery</span>
+                            <span className="text-[8px] font-bold text-slate-300 uppercase px-2 py-0.5 border border-slate-500 rounded-none backdrop-blur-sm">Gemini AI Imagery</span>
                          </div>
                       </div>
                     </div>
@@ -166,7 +166,7 @@ const TaxonomyExplorer: React.FC = () => {
                       AI Medical Insights
                     </h4>
                     {insight && (
-                      <span className="text-[9px] font-black text-emerald-600 bg-emerald-50 px-2 py-1 rounded border border-emerald-100 uppercase tracking-widest">
+                      <span className="text-[9px] font-black text-emerald-600 bg-emerald-50 px-2 py-1 rounded-none border border-emerald-100 uppercase tracking-widest">
                         Clinical Confidence 94%
                       </span>
                     )}
@@ -175,24 +175,24 @@ const TaxonomyExplorer: React.FC = () => {
                   <div className={`transition-all duration-500 ${loading ? 'opacity-50' : 'opacity-100'}`}>
                     {loading ? (
                       <div className="space-y-6">
-                        <div className="p-8 bg-slate-50 rounded-3xl border border-slate-100 space-y-4">
-                          <div className="h-4 bg-slate-200 rounded w-full animate-pulse"></div>
-                          <div className="h-4 bg-slate-200 rounded w-11/12 animate-pulse"></div>
+                        <div className="p-8 bg-slate-50 rounded-none border border-slate-100 space-y-4">
+                          <div className="h-4 bg-slate-200 rounded-none w-full animate-pulse"></div>
+                          <div className="h-4 bg-slate-200 rounded-none w-11/12 animate-pulse"></div>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
-                          {[1,2,3,4].map(i => <div key={i} className="h-20 bg-slate-50 rounded-2xl animate-pulse"></div>)}
+                          {[1,2,3,4].map(i => <div key={i} className="h-20 bg-slate-50 rounded-none animate-pulse"></div>)}
                         </div>
                       </div>
                     ) : insight ? (
                       <div className="space-y-8">
-                        <div className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm leading-relaxed">
+                        <div className="bg-white p-8 rounded-none border border-slate-100 shadow-sm leading-relaxed">
                           <h5 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Definition & Significance</h5>
                           <p className="text-slate-700 text-sm md:text-base leading-7 font-medium mb-4">{insight.definition}</p>
                           <p className="text-slate-500 text-sm italic">{insight.clinicalSignificance}</p>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                           <div className="bg-slate-50 p-6 rounded-3xl border border-slate-100">
+                           <div className="bg-slate-50 p-6 rounded-none border border-slate-100">
                               <h5 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
                                 <svg className="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
                                 Clinical Presentation
@@ -206,7 +206,7 @@ const TaxonomyExplorer: React.FC = () => {
                                 ))}
                               </ul>
                            </div>
-                           <div className="bg-emerald-50/30 p-6 rounded-3xl border border-emerald-100">
+                           <div className="bg-emerald-50/30 p-6 rounded-none border border-emerald-100">
                               <h5 className="text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-4 flex items-center gap-2">
                                 <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
                                 Prevention Vectors
@@ -222,14 +222,14 @@ const TaxonomyExplorer: React.FC = () => {
                            </div>
                         </div>
 
-                        <div className="bg-slate-900 p-8 rounded-[2rem] text-white shadow-xl relative overflow-hidden group">
+                        <div className="bg-slate-900 p-8 rounded-none text-white shadow-xl relative overflow-hidden group">
                            <div className="absolute -right-8 -top-8 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
                            <h5 className="text-[10px] font-black text-emerald-400 uppercase tracking-widest mb-4">Core Clinical Protocol</h5>
                            <p className="text-sm font-medium leading-relaxed italic opacity-90">"{insight.primaryProtocol}"</p>
                         </div>
                       </div>
                     ) : (
-                      <div className="p-8 text-center bg-slate-50 rounded-3xl border border-dashed border-slate-200">
+                      <div className="p-8 text-center bg-slate-50 rounded-none border border-dashed border-slate-200">
                         <p className="text-sm text-slate-400 font-medium italic">NEXIS Intelligence Link Standby...</p>
                       </div>
                     )}
@@ -242,9 +242,9 @@ const TaxonomyExplorer: React.FC = () => {
                   <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Active Field Data</h4>
                   <div className="space-y-4">
                     {getRelatedIncidents(selectedNode.id).map(inc => (
-                      <div key={inc.id} className="p-5 bg-white border border-slate-100 rounded-2xl shadow-sm hover:border-rose-200 transition-all cursor-pointer group relative overflow-hidden">
+                      <div key={inc.id} className="p-5 bg-white border border-slate-100 rounded-none shadow-sm hover:border-rose-200 transition-all cursor-pointer group relative overflow-hidden">
                         <div className="flex justify-between items-start mb-3">
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-none uppercase ${
                             inc.severity === 'critical' ? 'bg-rose-100 text-rose-600' : 'bg-orange-100 text-orange-600'
                           }`}>{inc.severity}</span>
                           <span className="text-[10px] text-slate-400 font-medium">{inc.detectedAt}</span>
@@ -255,7 +255,7 @@ const TaxonomyExplorer: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-6 bg-slate-900 rounded-3xl text-white shadow-xl shadow-slate-200">
+                <div className="p-6 bg-slate-900 rounded-none text-white shadow-xl shadow-slate-200">
                   <h5 className="font-bold text-sm mb-3 flex items-center gap-2">
                     <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -265,7 +265,7 @@ const TaxonomyExplorer: React.FC = () => {
                   <p className="text-xs text-slate-400 leading-relaxed mb-6">
                     If you suspect exposure or are experiencing symptoms related to {selectedNode.name}, trigger the assessment protocol.
                   </p>
-                  <button className="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold text-xs transition-all shadow-lg shadow-emerald-500/20">
+                  <button className="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-none font-bold text-xs transition-all shadow-lg shadow-emerald-500/20">
                     Symptom Assessment
                   </button>
                 </div>

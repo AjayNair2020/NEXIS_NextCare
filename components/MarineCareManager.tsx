@@ -212,7 +212,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
         <div className="relative shrink-0 z-30">
           <button
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className={`flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl shadow-xl min-w-[260px] text-xs font-black uppercase tracking-widest transition-all focus:outline-none border ${isDark ? 'bg-[#1b263b] border-blue-800 text-blue-50 hover:bg-[#23324a]' : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-100'}`}
+            className={`flex items-center justify-between gap-4 px-5 py-3.5 rounded-none shadow-xl min-w-[260px] text-xs font-black uppercase tracking-widest transition-all focus:outline-none border ${isDark ? 'bg-[#1b263b] border-blue-800 text-blue-50 hover:bg-[#23324a]' : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-100'}`}
           >
             <div className="flex items-center gap-2.5">
               <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -239,7 +239,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                 className="fixed inset-0 z-10" 
                 onClick={() => setIsDropdownOpen(false)}
               />
-              <div className="absolute right-0 mt-2.5 w-full min-w-[260px] bg-white border border-slate-100 rounded-2xl shadow-2xl z-20 p-1.5 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="absolute right-0 mt-2.5 w-full min-w-[260px] bg-white border border-slate-100 rounded-none shadow-2xl z-20 p-1.5 animate-in fade-in slide-in-from-top-2 duration-200">
                 {tabsList.map(tab => (
                   <button
                     key={tab.id}
@@ -249,7 +249,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                       setAiInquiry('');
                       setIsDropdownOpen(false);
                     }}
-                    className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl text-left text-[10px] font-black uppercase tracking-widest transition-all ${
+                    className={`flex items-center gap-3 w-full px-4 py-3 rounded-none text-left text-[10px] font-black uppercase tracking-widest transition-all ${
                       activeTab === tab.id 
                         ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20' 
                         : 'text-slate-500 hover:bg-slate-50 hover:text-blue-600'
@@ -275,7 +275,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
           
           {/* TAB 1: Port Stations */}
           {activeTab === 'ports' && (
-            <div className="bg-white rounded-[2.5rem] border border-slate-100 p-8 shadow-xl space-y-6">
+            <div className="bg-white rounded-none border border-slate-100 p-8 shadow-xl space-y-6">
               <div>
                 <h3 className="text-xl font-bold text-slate-800">Global Port Medical Hubs</h3>
                 <p className="text-slate-500 text-xs mt-1">Real-time telemetry and capacity sync across strategic sovereign cargo and passenger ports.</p>
@@ -283,11 +283,11 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
 
               <div className="space-y-4">
                 {portStations.map(port => (
-                  <div key={port.id} className="p-5 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:border-blue-100 hover:bg-blue-50/10">
+                  <div key={port.id} className="p-5 bg-slate-50 border border-slate-100 rounded-none flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:border-blue-100 hover:bg-blue-50/10">
                     <div>
                       <div className="flex items-center gap-3">
                         <span className="font-bold text-slate-800 text-sm">{port.name}</span>
-                        <span className={`px-2 py-0.5 rounded-full text-[8px] font-black uppercase border ${getStatusColor(port.status)}`}>
+                        <span className={`px-2 py-0.5 rounded-none text-[8px] font-black uppercase border ${getStatusColor(port.status)}`}>
                           {port.status}
                         </span>
                       </div>
@@ -321,7 +321,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
 
           {/* TAB 2: Sea-Borne Clinical Treatment */}
           {activeTab === 'treatments' && (
-            <div className="bg-white rounded-[2.5rem] border border-slate-100 p-8 shadow-xl space-y-6">
+            <div className="bg-white rounded-none border border-slate-100 p-8 shadow-xl space-y-6">
               <div>
                 <h3 className="text-xl font-bold text-slate-800">Sea-Borne Specialized Treatment Protocols</h3>
                 <p className="text-slate-500 text-xs mt-1">First-line response guides for common and specialized deep-sea emergencies, diving operations, and sting vectors.</p>
@@ -329,9 +329,9 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {seaBorneIssues.map(issue => (
-                  <div key={issue.id} className="p-5 border border-slate-100 rounded-3xl bg-slate-50 hover:border-blue-200 transition-all space-y-3 relative group">
+                  <div key={issue.id} className="p-5 border border-slate-100 rounded-none bg-slate-50 hover:border-blue-200 transition-all space-y-3 relative group">
                     <div className="flex justify-between items-start">
-                      <span className="text-[9px] font-black uppercase text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">{issue.type}</span>
+                      <span className="text-[9px] font-black uppercase text-blue-600 bg-blue-50 px-2.5 py-1 rounded-none">{issue.type}</span>
                     </div>
                     <h4 className="font-bold text-slate-800 text-sm">{issue.name}</h4>
                     <p className="text-xs text-slate-500 leading-relaxed font-medium"><strong>Symptoms:</strong> {issue.symptoms}</p>
@@ -343,7 +343,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                         setAiInquiry(`Suggest detailed treatment and follow-up plan for: ${issue.name}. Symptoms present: ${issue.symptoms}`);
                         fetchAiAdvice(`Onboard clinical guide for ${issue.name}. Symptoms: ${issue.symptoms}. Protocol constraints: No major hospital within 48 hours.`);
                       }}
-                      className="w-full py-2 bg-blue-600/5 text-blue-600 hover:bg-blue-600 hover:text-white rounded-xl text-[9px] font-black uppercase tracking-widest mt-2 transition-all"
+                      className="w-full py-2 bg-blue-600/5 text-blue-600 hover:bg-blue-600 hover:text-white rounded-none text-[9px] font-black uppercase tracking-widest mt-2 transition-all"
                     >
                       Analyze with AI Specialist
                     </button>
@@ -355,13 +355,13 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
 
           {/* TAB 3: Fatigue & Sleep Tracker */}
           {activeTab === 'fatigue' && (
-            <div className="bg-white rounded-[2.5rem] border border-slate-100 p-8 shadow-xl space-y-6">
+            <div className="bg-white rounded-none border border-slate-100 p-8 shadow-xl space-y-6">
               <div>
                 <h3 className="text-xl font-bold text-slate-800">Circadian watch fatigue index</h3>
                 <p className="text-slate-500 text-xs mt-1">Evaluate the fatigue levels of watch-standers and crew members based on shifts, hours, and weeks at sea.</p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-50 p-6 rounded-3xl border border-slate-100">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-50 p-6 rounded-none border border-slate-100">
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-slate-400 uppercase">Watch Hours / Day</label>
                   <input 
@@ -408,13 +408,13 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
               <div className="flex flex-col md:flex-row gap-6 items-center">
                 <button 
                   onClick={calculateFatigue}
-                  className="px-8 py-4 bg-blue-600 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/10"
+                  className="px-8 py-4 bg-blue-600 text-white rounded-none text-xs font-black uppercase tracking-widest hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/10"
                 >
                   Run Circadian Analysis
                 </button>
 
                 {fatigueIndex !== null && (
-                  <div className="flex-1 flex items-center gap-6 p-4 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                  <div className="flex-1 flex items-center gap-6 p-4 bg-white border border-slate-100 rounded-none shadow-sm">
                     <div className="text-center shrink-0">
                       <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-1">Fatigue score</p>
                       <span className={`text-2xl font-black ${fatigueIndex > 65 ? 'text-rose-500' : fatigueIndex > 40 ? 'text-amber-500' : 'text-emerald-500'}`}>
@@ -434,13 +434,13 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
             <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
               
               {/* Mental Isolation Strain Evaluator */}
-              <div className="bg-white rounded-[2.5rem] border border-slate-100 p-8 shadow-xl space-y-6">
+              <div className="bg-white rounded-none border border-slate-100 p-8 shadow-xl space-y-6">
                 <div>
                   <h3 className="text-xl font-bold text-slate-800">Psychological isolation & strain tracker</h3>
                   <p className="text-slate-500 text-xs mt-1">Deep-sea environments can induce extreme psychological isolation. Use our interactive metric check-in to generate shipboard coping plans.</p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-3xl">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-none">
                   <div className="space-y-2">
                     <label className="text-[10px] font-black text-slate-400 uppercase">Self-Reported Mood / Well-being</label>
                     <input 
@@ -471,13 +471,13 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                 <div className="flex flex-col md:flex-row gap-6 items-center">
                   <button 
                     onClick={calculateMentalHealth}
-                    className="px-8 py-4 bg-blue-600 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-blue-700 transition-all shadow-lg"
+                    className="px-8 py-4 bg-blue-600 text-white rounded-none text-xs font-black uppercase tracking-widest hover:bg-blue-700 transition-all shadow-lg"
                   >
                     Evaluate Coping Strategy
                   </button>
 
                   {mentalAdvice && (
-                    <div className="flex-1 p-5 bg-blue-50 border border-blue-100 rounded-2xl text-xs font-bold text-blue-800 leading-relaxed">
+                    <div className="flex-1 p-5 bg-blue-50 border border-blue-100 rounded-none text-xs font-bold text-blue-800 leading-relaxed">
                       {mentalAdvice}
                     </div>
                   )}
@@ -485,7 +485,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
               </div>
 
               {/* Women's Specialized Care */}
-              <div className="bg-white rounded-[2.5rem] border border-slate-100 p-8 shadow-xl space-y-6">
+              <div className="bg-white rounded-none border border-slate-100 p-8 shadow-xl space-y-6">
                 <div>
                   <h3 className="text-xl font-bold text-slate-800 flex items-center gap-3">
                     <div className="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></div>
@@ -496,7 +496,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {womenCareServices.map((service, index) => (
-                    <div key={index} className="p-5 border border-slate-100 bg-slate-50 rounded-2xl space-y-2 hover:border-rose-100 hover:bg-rose-50/10 transition-colors">
+                    <div key={index} className="p-5 border border-slate-100 bg-slate-50 rounded-none space-y-2 hover:border-rose-100 hover:bg-rose-50/10 transition-colors">
                       <span className="text-[8px] font-black text-rose-500 uppercase tracking-wider">Protocol {index + 1}</span>
                       <h4 className="font-bold text-slate-800 text-xs">{service.title}</h4>
                       <p className="text-[11px] text-slate-500 leading-relaxed font-medium">{service.description}</p>
@@ -509,7 +509,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
 
           {/* TAB 5: Galley & Nutrition */}
           {activeTab === 'wellness' && (
-            <div className="bg-white rounded-[2.5rem] border border-slate-100 p-8 shadow-xl space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+            <div className="bg-white rounded-none border border-slate-100 p-8 shadow-xl space-y-8 animate-in slide-in-from-bottom-4 duration-500">
               <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
                 <div>
                   <h3 className="text-xl font-bold text-slate-800">Fresh water & galley nutrition planner</h3>
@@ -517,7 +517,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                 </div>
                 <button 
                   onClick={() => fetchAiAdvice('Fresh water maintenance and crew sodium/electrolyte optimization during long tropical transits.')}
-                  className="px-6 py-2.5 border border-blue-100 text-blue-600 rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-blue-50 transition-colors shrink-0"
+                  className="px-6 py-2.5 border border-blue-100 text-blue-600 rounded-none text-[9px] font-black uppercase tracking-widest hover:bg-blue-50 transition-colors shrink-0"
                 >
                   Generate Diet Blueprint (AI)
                 </button>
@@ -526,7 +526,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
                 {/* Water Purity Log */}
-                <div className="p-6 border border-slate-100 bg-slate-50 rounded-3xl space-y-4">
+                <div className="p-6 border border-slate-100 bg-slate-50 rounded-none space-y-4">
                   <h4 className="font-bold text-slate-800 text-sm flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-blue-500"></span>
                     Water Purity Vector
@@ -545,13 +545,13 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                       <span className="font-bold text-emerald-600">0.4 mg/L (Optimal)</span>
                     </div>
                   </div>
-                  <div className="text-[9px] font-black text-emerald-600 bg-emerald-50 py-1.5 px-3 rounded-xl uppercase tracking-widest text-center">
+                  <div className="text-[9px] font-black text-emerald-600 bg-emerald-50 py-1.5 px-3 rounded-none uppercase tracking-widest text-center">
                     Tank Integrity Synchronized
                   </div>
                 </div>
 
                 {/* Scurvy / Deficiency prevention */}
-                <div className="p-6 border border-slate-100 bg-slate-50 rounded-3xl space-y-4">
+                <div className="p-6 border border-slate-100 bg-slate-50 rounded-none space-y-4">
                   <h4 className="font-bold text-slate-800 text-sm flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
                     Micro-nutrient Balance
@@ -570,13 +570,13 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                       <span className="font-bold text-amber-600">Re-order required</span>
                     </div>
                   </div>
-                  <div className="text-[9px] font-black text-amber-600 bg-amber-50 py-1.5 px-3 rounded-xl uppercase tracking-widest text-center">
+                  <div className="text-[9px] font-black text-amber-600 bg-amber-50 py-1.5 px-3 rounded-none uppercase tracking-widest text-center">
                     Nutrition Checklist Updated
                   </div>
                 </div>
 
                 {/* Fresh food life estimate */}
-                <div className="p-6 border border-slate-100 bg-slate-50 rounded-3xl space-y-4">
+                <div className="p-6 border border-slate-100 bg-slate-50 rounded-none space-y-4">
                   <h4 className="font-bold text-slate-800 text-sm flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-rose-400"></span>
                     Cold storage telemetry
@@ -595,7 +595,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                       <span className="font-bold text-emerald-600">14 Days Remaining</span>
                     </div>
                   </div>
-                  <div className="text-[9px] font-black text-rose-600 bg-rose-50 py-1.5 px-3 rounded-xl uppercase tracking-widest text-center">
+                  <div className="text-[9px] font-black text-rose-600 bg-rose-50 py-1.5 px-3 rounded-none uppercase tracking-widest text-center">
                     Defrost cycle check needed in 2d
                   </div>
                 </div>
@@ -606,9 +606,9 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
 
           {/* TAB 6: Emergency Medevac Dispatch */}
           {activeTab === 'emergency' && (
-            <div className="bg-white rounded-[2.5rem] border border-slate-100 p-8 shadow-xl space-y-8 animate-in slide-in-from-bottom-4 duration-500">
-              <div className="flex items-center gap-4 p-5 bg-rose-50 border border-rose-100 rounded-3xl">
-                <div className="w-12 h-12 rounded-2xl bg-rose-600 flex items-center justify-center text-white animate-pulse shrink-0">
+            <div className="bg-white rounded-none border border-slate-100 p-8 shadow-xl space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+              <div className="flex items-center gap-4 p-5 bg-rose-50 border border-rose-100 rounded-none">
+                <div className="w-12 h-12 rounded-none bg-rose-600 flex items-center justify-center text-white animate-pulse shrink-0">
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                   </svg>
@@ -621,7 +621,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Dispatch Trigger Panel */}
-                <div className="p-8 border border-rose-100 bg-rose-50/10 rounded-[2rem] space-y-6 text-center">
+                <div className="p-8 border border-rose-100 bg-rose-50/10 rounded-none space-y-6 text-center">
                   <p className="text-xs text-slate-500 leading-relaxed font-semibold">
                     Activating the MarineCARE Rescue Beacon triggers real-time telemetry streaming to international rescue coordinates, syncing with sovereign coast guards.
                   </p>
@@ -629,12 +629,12 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                   {medevacStatus === 'idle' ? (
                     <button 
                       onClick={triggerMedevac}
-                      className="w-full py-5 bg-rose-600 text-white rounded-3xl font-black uppercase tracking-[0.2em] text-xs shadow-2xl shadow-rose-500/20 hover:bg-rose-700 transition-all active:scale-95"
+                      className="w-full py-5 bg-rose-600 text-white rounded-none font-black uppercase tracking-[0.2em] text-xs shadow-2xl shadow-rose-500/20 hover:bg-rose-700 transition-all active:scale-95"
                     >
                       Trigger Medevac Rescue Beacon
                     </button>
                   ) : (
-                    <div className="py-4 bg-emerald-500 text-white rounded-3xl font-black uppercase tracking-[0.2em] text-xs shadow-xl">
+                    <div className="py-4 bg-emerald-500 text-white rounded-none font-black uppercase tracking-[0.2em] text-xs shadow-xl">
                       Rescue Mission Active
                     </div>
                   )}
@@ -646,7 +646,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                 </div>
 
                 {/* Telemetry Stream Log */}
-                <div className="p-6 bg-slate-900 rounded-[2rem] shadow-inner text-emerald-400 font-mono text-xs flex flex-col justify-between h-[250px]">
+                <div className="p-6 bg-slate-900 rounded-none shadow-inner text-emerald-400 font-mono text-xs flex flex-col justify-between h-[250px]">
                   <div className="space-y-2 overflow-y-auto custom-scrollbar flex-1 pr-2">
                     <p className="text-slate-500 font-bold uppercase tracking-wider">// TELEMETRY DISTRESS FEED</p>
                     {medevacStatus === 'idle' ? (
@@ -672,7 +672,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
         <div className="lg:col-span-1 space-y-8">
           
           {/* Insurance Verification Tool */}
-          <div className="bg-white rounded-[2.5rem] border border-slate-100 p-8 shadow-xl space-y-6">
+          <div className="bg-white rounded-none border border-slate-100 p-8 shadow-xl space-y-6">
             <div>
               <h4 className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-1 italic">Credential Check</h4>
               <h3 className="text-lg font-bold text-slate-800">Global Insurance Verification</h3>
@@ -687,28 +687,28 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                   value={insuranceId}
                   onChange={(e) => setInsuranceId(e.target.value)}
                   placeholder="e.g. S-992-MAR"
-                  className="w-full p-4 mt-2 bg-slate-50 border border-slate-100 rounded-2xl text-sm font-semibold text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
+                  className="w-full p-4 mt-2 bg-slate-50 border border-slate-100 rounded-none text-sm font-semibold text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
               <button 
                 type="submit" 
                 disabled={isVerifying}
-                className="w-full py-4 bg-blue-600 text-white hover:bg-blue-700 disabled:bg-slate-100 disabled:text-slate-400 rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl transition-colors"
+                className="w-full py-4 bg-blue-600 text-white hover:bg-blue-700 disabled:bg-slate-100 disabled:text-slate-400 rounded-none text-[10px] font-black uppercase tracking-widest shadow-xl transition-colors"
               >
                 {isVerifying ? 'Validating Policy...' : 'Verify Global Network'}
               </button>
             </form>
 
             {insuranceResult && (
-              <div className="p-6 border border-slate-100 bg-slate-50 rounded-3xl animate-in fade-in duration-300 space-y-4">
+              <div className="p-6 border border-slate-100 bg-slate-50 rounded-none animate-in fade-in duration-300 space-y-4">
                 <div className="flex justify-between items-center border-b pb-3">
                   <span className="text-[10px] font-black text-slate-400 uppercase">Provider</span>
                   <span className="text-xs font-bold text-slate-800">{insuranceResult.provider}</span>
                 </div>
                 <div className="flex justify-between items-center border-b pb-3">
                   <span className="text-[10px] font-black text-slate-400 uppercase">Status</span>
-                  <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase border ${getStatusColor(insuranceResult.status)}`}>
+                  <span className={`px-2 py-0.5 rounded-none text-[9px] font-black uppercase border ${getStatusColor(insuranceResult.status)}`}>
                     {insuranceResult.status}
                   </span>
                 </div>
@@ -725,7 +725,7 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
           </div>
 
           {/* AI Clinical Maritime advisor */}
-          <div className="bg-slate-900 text-white rounded-[2.5rem] p-8 shadow-2xl relative overflow-hidden group space-y-6">
+          <div className="bg-slate-900 text-white rounded-none p-8 shadow-2xl relative overflow-hidden group space-y-6">
             <div className="absolute -right-8 -top-8 w-24 h-24 bg-blue-500/10 rounded-full group-hover:scale-150 transition-transform"></div>
             
             <div>
@@ -739,20 +739,20 @@ const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) =
                 value={aiInquiry}
                 onChange={(e) => setAiInquiry(e.target.value)}
                 placeholder="Ask about decompression treatment, tropical heat stroke, galley sodium balance, isolation coping strategies..."
-                className="w-full h-24 p-4 bg-[#0d1626] border border-white/5 rounded-2xl text-xs font-medium text-slate-100 placeholder:text-blue-200/20 focus:outline-none focus:border-amber-500 resize-none"
+                className="w-full h-24 p-4 bg-[#0d1626] border border-white/5 rounded-none text-xs font-medium text-slate-100 placeholder:text-blue-200/20 focus:outline-none focus:border-amber-500 resize-none"
               />
 
               <button 
                 onClick={() => fetchAiAdvice(aiInquiry)}
                 disabled={isAiLoading || !aiInquiry}
-                className="w-full py-4 bg-amber-500 text-white rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-amber-500/10 hover:bg-amber-600 disabled:bg-white/5 disabled:text-slate-500 transition-colors"
+                className="w-full py-4 bg-amber-500 text-white rounded-none text-[10px] font-black uppercase tracking-widest shadow-xl shadow-amber-500/10 hover:bg-amber-600 disabled:bg-white/5 disabled:text-slate-500 transition-colors"
               >
                 {isAiLoading ? 'Analyzing Satellite Telemetry...' : 'Query Marine AI Link'}
               </button>
             </div>
 
             {aiAdvice && (
-              <div className="p-6 bg-[#0a1221] border border-white/5 rounded-3xl animate-in zoom-in-95 duration-300 text-xs leading-relaxed text-blue-100 font-medium italic relative z-10">
+              <div className="p-6 bg-[#0a1221] border border-white/5 rounded-none animate-in zoom-in-95 duration-300 text-xs leading-relaxed text-blue-100 font-medium italic relative z-10">
                 "{aiAdvice}"
               </div>
             )}

@@ -5,9 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXIS: MarineCare+ - Global Maritime Seafarer HealthCare Network</title>
+    <meta name="description" content="Global Maritime Seafarer HealthCare Network">
+    <meta property="og:title" content="NEXIS: MarineCare+">
+    <meta property="og:description" content="Global Maritime Seafarer HealthCare Network">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -21,16 +23,13 @@
         }
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
-            border-radius: 4px;
+            border-radius: 0px;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-        .leaflet-container {
-            width: 100%;
-            height: 100%;
-            border-radius: 1rem;
-            z-index: 1;
+        .animate-spin-slow {
+            animation: spin 6s linear infinite;
         }
         .patient-pulse {
             width: 12px;
@@ -151,22 +150,9 @@
             }
         }
     </style>
-<script type="importmap">
-{
-  "imports": {
-    "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "recharts": "https://esm.sh/recharts@^3.6.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
 </head>
 <body>
     <div id="root"></div>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script type="module" src="/index.tsx"></script>
+    <script type="module" src="/index.tsx"></script>
 </body>
 </html>
