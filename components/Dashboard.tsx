@@ -6,12 +6,22 @@ import HealthMap from './HealthMap';
 import { getDailyBriefing } from '../services/gemini';
 import AISafetyIntelligence from './AISafetyIntelligence';
 import GoogleMaritimeMap from './GoogleMaritimeMap';
+import SuperAdminGoogleMap from './SuperAdminGoogleMap';
+import { User } from '../types';
+import { SUPER_ADMIN_EMAIL } from '../constants';
 
 interface DashboardProps {
   isDarkMode?: boolean;
+  user?: User;
 }
 
-const Dashboard: React.FC<DashboardProps> = ({ isDarkMode }) => {
+const Dashboard: React.FC<DashboardProps> = ({ isDarkMode, user }) => {
+  const effectiveUser: User = user || {
+    id: 'super-admin-default',
+    email: SUPER_ADMIN_EMAIL,
+    fullName: 'Admin Ajay',
+    role: 'SUPER_ADMIN',
+  };
   const [selectedDate, setSelectedDate] = useState('2023-10-24');
   const [briefing, setBriefing] = useState<string | null>(null);
   const [isBriefingLoading, setIsBriefingLoading] = useState(true);
@@ -107,7 +117,10 @@ const Dashboard: React.FC<DashboardProps> = ({ isDarkMode }) => {
       </header>
 
       {activeTab === 'safety' ? (
-        <AISafetyIntelligence isDarkMode={isDarkMode} />
+        <div className="space-y-8">
+          <AISafetyIntelligence isDarkMode={isDarkMode} />
+          <SuperAdminGoogleMap panelId="safety" user={effectiveUser} isDarkMode={isDarkMode} />
+        </div>
       ) : (
         <>
           {/* Stats Grid */}
@@ -215,7 +228,7 @@ const Dashboard: React.FC<DashboardProps> = ({ isDarkMode }) => {
           </div>
           
           {/* Google Maritime Map Control */}
-          <GoogleMaritimeMap isDarkMode={isDarkMode} />
+          <GoogleMaritimeMap isDarkMode={isDarkMode} userEmail={effectiveUser.email} />
 
           {/* Program Lifecycle Planner */}
           <section className={`rounded-[2.5rem] border overflow-hidden transition-all duration-500 ${isDarkMode ? 'bg-[#23324a] border-blue-800 shadow-[0_20px_50px_rgba(0,0,0,0.3)]' : 'bg-white border-slate-100 shadow-sm'}`}>

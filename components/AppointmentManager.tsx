@@ -5,7 +5,8 @@ import { MOCK_APPOINTMENTS, MOCK_DOCTORS } from '../constants';
 import HealthMap from './HealthMap';
 import { generatePersonalizedReminder } from '../services/gemini';
 
-const AppointmentManager: React.FC = () => {
+const AppointmentManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
+  const isDark = isDarkMode;
   const [appointments, setAppointments] = useState<Appointment[]>(() => 
     MOCK_APPOINTMENTS.map(app => ({
       ...app,
@@ -104,8 +105,8 @@ const AppointmentManager: React.FC = () => {
     <div className="space-y-6 animate-in fade-in duration-500">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">Appointments</h2>
-          <p className="text-slate-500">Plan your visits with integrated logistics and smart reminders.</p>
+          <h2 className={`text-2xl font-bold transition-colors ${isDark ? 'text-blue-50' : 'text-slate-800'}`}>Appointments</h2>
+          <p className={`${isDark ? 'text-blue-200/60' : 'text-slate-500'}`}>Plan your visits with integrated logistics and smart reminders.</p>
         </div>
         <button 
           onClick={() => setIsBooking(true)}
@@ -119,15 +120,15 @@ const AppointmentManager: React.FC = () => {
       </div>
 
       {isBooking ? (
-        <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden animate-in slide-in-from-bottom-4 duration-500">
-          <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+        <div className={`max-w-2xl mx-auto rounded-2xl shadow-xl border overflow-hidden animate-in slide-in-from-bottom-4 duration-500 ${isDark ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
+          <div className={`p-6 border-b flex items-center justify-between ${isDark ? 'border-blue-800 bg-[#1b263b]' : 'border-slate-100 bg-slate-50/50'}`}>
             <div>
-              <h3 className="text-xl font-bold text-slate-800">New Logistics Booking</h3>
-              <p className="text-sm text-slate-500">We'll calculate the shortest route and health vector automatically.</p>
+              <h3 className={`text-xl font-bold ${isDark ? 'text-blue-50' : 'text-slate-800'}`}>New Logistics Booking</h3>
+              <p className={`text-sm ${isDark ? 'text-blue-300/60' : 'text-slate-500'}`}>We'll calculate the shortest route and health vector automatically.</p>
             </div>
             <button 
               onClick={() => setIsBooking(false)}
-              className="text-slate-400 hover:text-slate-600 p-2"
+              className={`${isDark ? 'text-blue-400 hover:text-white' : 'text-slate-400 hover:text-slate-600'} p-2`}
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -194,23 +195,23 @@ const AppointmentManager: React.FC = () => {
       ) : (
         <div className="space-y-6">
           {/* Spatial Awareness Map for Appointments */}
-          <div className="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden relative group">
+          <div className={`rounded-3xl shadow-sm overflow-hidden border relative group ${isDark ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-100'}`}>
              <div className="absolute top-6 left-6 z-[20]">
-                <div className="bg-white/90 backdrop-blur px-6 py-3 rounded-2xl shadow-2xl border border-slate-100">
+                <div className={`backdrop-blur px-6 py-3 rounded-2xl shadow-2xl border ${isDark ? 'bg-slate-900/90 border-slate-800' : 'bg-white/90 border-slate-100'}`}>
                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Patient Spatial Index</p>
-                   <h3 className="text-sm font-black text-slate-800 uppercase italic">Global Bio-Identity Tags</h3>
+                   <h3 className={`text-sm font-black uppercase italic ${isDark ? 'text-blue-50' : 'text-slate-800'}`}>Global Bio-Identity Tags</h3>
                 </div>
              </div>
              <div className="h-[400px] w-full relative">
-                <HealthMap variant="appointments" />
+                <HealthMap variant="appointments" isDarkMode={isDarkMode} />
              </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {appointments.map(app => (
-              <div key={app.id} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all group relative overflow-hidden flex flex-col">
+              <div key={app.id} className={`p-6 rounded-2xl shadow-sm hover:shadow-md transition-all group relative overflow-hidden flex flex-col border ${isDark ? 'bg-[#23324a] border-blue-800 text-white' : 'bg-white border-slate-100'}`}>
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center text-emerald-500 border border-slate-100 relative group-hover:scale-105 transition-transform">
+                  <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-emerald-500 border relative group-hover:scale-105 transition-transform ${isDark ? 'bg-slate-950 border-slate-800/80' : 'bg-slate-50 border-slate-100'}`}>
                     <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     </svg>
@@ -220,12 +221,12 @@ const AppointmentManager: React.FC = () => {
                   </div>
                   <div className="flex-1">
                     <div className="flex justify-between items-start mb-1">
-                      <h3 className="font-bold text-lg text-slate-800">{app.doctorName}</h3>
+                      <h3 className={`font-bold text-lg ${isDark ? 'text-blue-50' : 'text-slate-800'}`}>{app.doctorName}</h3>
                       <span className={`text-[10px] uppercase font-bold px-2.5 py-1 rounded-full ${getStatusStyle(app.status)}`}>
                         {app.status}
                       </span>
                     </div>
-                    <p className="text-emerald-600 text-sm font-medium mb-1">{app.specialty}</p>
+                    <p className="text-emerald-500 text-sm font-medium mb-1">{app.specialty}</p>
                     <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
                       {new Date(app.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} @ {app.time}
                     </p>
@@ -235,14 +236,14 @@ const AppointmentManager: React.FC = () => {
                 <div className="flex flex-wrap gap-2 mb-4">
                   <button 
                     onClick={() => setSelectedJourneyApp(app)}
-                    className="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all flex items-center gap-1.5"
+                    className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-1.5 ${isDark ? 'bg-blue-500/10 text-blue-400 hover:bg-blue-600 hover:text-white' : 'bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white'}`}
                   >
                     <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
                     Journey Map
                   </button>
                   <button 
                     onClick={() => setConfiguringReminderApp(app)}
-                    className="px-3 py-1.5 bg-slate-50 text-slate-600 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-slate-900 hover:text-white transition-all flex items-center gap-1.5"
+                    className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-1.5 ${isDark ? 'bg-slate-800 text-slate-300 hover:bg-slate-900 hover:text-white border border-slate-700' : 'bg-slate-50 text-slate-600 hover:bg-slate-900 hover:text-white'}`}
                   >
                     <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
                     Smart Reminders

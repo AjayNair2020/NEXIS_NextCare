@@ -27,7 +27,7 @@ interface EnhancedMessage extends Message {
   sources?: { uri: string; title: string }[];
 }
 
-const HealthAssistant: React.FC = () => {
+const HealthAssistant: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
   const [messages, setMessages] = useState<EnhancedMessage[]>([
     {
       id: '1',
@@ -279,7 +279,7 @@ const HealthAssistant: React.FC = () => {
     reader.readAsDataURL(file);
   };
 
-  const isDark = true;
+  const isDark = isDarkMode;
 
   return (
     <div className={`max-w-5xl mx-auto h-[calc(100vh-120px)] flex flex-col rounded-3xl shadow-2xl border overflow-hidden relative transition-colors duration-500 ${isDark ? 'bg-[#1b263b] border-blue-900/30' : 'bg-white border-slate-100'}`}>

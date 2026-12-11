@@ -201,13 +201,13 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
     let role: Role = selectedRole || 'PATIENT';
     let name = fullName || 'Guest User';
     
-    if (email === SUPER_ADMIN_EMAIL) {
+    if (email.trim().toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()) {
       role = 'SUPER_ADMIN';
       name = 'Admin Ajay';
-    } else if (email.includes('clinical')) {
+    } else if (email.toLowerCase().includes('clinical')) {
       role = 'CLINICAL_LEAD';
       name = 'Dr. Sarah Jenkins';
-    } else if (email.includes('logistics')) {
+    } else if (email.toLowerCase().includes('logistics')) {
       role = 'LOGISTICS_CHIEF';
       name = 'Chief Marcus Wright';
     }
@@ -226,7 +226,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
     let role: Role = 'PATIENT';
     let name = provider + ' User';
 
-    if (simulatedEmail === SUPER_ADMIN_EMAIL) {
+    if (simulatedEmail.trim().toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()) {
       role = 'SUPER_ADMIN';
       name = 'Admin Ajay';
     }
@@ -576,13 +576,41 @@ const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
     return (
       <div className="space-y-6">
         {loginMode === 'staff' ? (
-          <button 
-            onClick={() => handleSocialAuth('Microsoft')}
-            className="w-full py-5 bg-[#F8FAFC] border border-slate-200 text-slate-900 font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-slate-50 transition-all shadow-sm flex items-center justify-center gap-4 group"
-          >
-            <MicrosoftLogo />
-            AD SSO Pipeline
-          </button>
+          <div className="space-y-3">
+            <button 
+              type="button"
+              onClick={() => handleSocialAuth('Microsoft')}
+              className="w-full py-5 bg-[#F8FAFC] border border-slate-200 text-slate-900 font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-slate-50 transition-all shadow-sm flex items-center justify-center gap-4 group"
+            >
+              <MicrosoftLogo />
+              AD SSO Pipeline
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                onLogin(
+                  {
+                    id: `superadmin-${Date.now()}`,
+                    email: SUPER_ADMIN_EMAIL,
+                    fullName: 'Admin Ajay',
+                    role: 'SUPER_ADMIN',
+                  },
+                  raciConfig
+                )
+              }
+              className="w-full py-3.5 px-4 bg-slate-900 text-amber-400 border border-amber-500/30 rounded-2xl hover:bg-slate-800 transition-all shadow-md flex items-center justify-between text-left"
+            >
+              <div>
+                <p className="text-[9px] font-black uppercase tracking-widest text-amber-400">
+                  Super Admin Google Maps Access
+                </p>
+                <p className="text-xs font-bold text-white mt-0.5">{SUPER_ADMIN_EMAIL}</p>
+              </div>
+              <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg bg-amber-500 text-white">
+                Sign In
+              </span>
+            </button>
+          </div>
         ) : (
           <div className="grid grid-cols-3 gap-4 mb-8">
             {[

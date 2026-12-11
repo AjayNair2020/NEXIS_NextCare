@@ -112,8 +112,8 @@ const PreventiveHealthManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMod
             onClick={() => setActiveDomain(domain.id)}
             className={`flex items-center gap-3 px-6 py-3 rounded-2xl font-bold text-xs uppercase tracking-widest transition-all whitespace-nowrap border ${
               activeDomain === domain.id
-                ? 'bg-slate-900 text-white border-slate-900 shadow-xl'
-                : 'bg-white text-slate-500 border-slate-100 hover:border-emerald-200'
+                ? (isDarkMode ? 'bg-emerald-600 text-white border-emerald-600 shadow-xl' : 'bg-slate-900 text-white border-slate-900 shadow-xl')
+                : (isDarkMode ? 'bg-[#1b263b] text-blue-200 border-blue-900/30 hover:border-emerald-500' : 'bg-white text-slate-500 border-slate-100 hover:border-emerald-200')
             }`}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

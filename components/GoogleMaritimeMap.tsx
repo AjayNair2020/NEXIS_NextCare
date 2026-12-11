@@ -1,14 +1,24 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { APIProvider, Map, AdvancedMarker, Pin, InfoWindow } from '@vis.gl/react-google-maps';
+import {
+  Map as GoogleMap,
+  AdvancedMarker,
+  Pin,
+  InfoWindow,
+  ColorScheme,
+  useMap,
+  useMapsLibrary,
+  useAdvancedMarkerRef,
+} from '@vis.gl/react-google-maps';
+import { SUPER_ADMIN_EMAIL } from '../constants';
+import {
+  GMP_ATTRIBUTION_ID,
+  GMP_DEFAULT_MAP_ID,
+  hasValidGoogleMapsKey,
+  isSuperAdminAuthorized,
+} from '../utils/mapsConfig';
+import { EnsureMapsProvider, MapsKeyMissingSplash, useMapsUserEmail } from './MapsProviderWrapper';
 
-// API key setup from environment variable or AI Studio secrets
-const API_KEY =
-  process.env.GOOGLE_MAPS_PLATFORM_KEY ||
-  (import.meta as any).env?.VITE_GOOGLE_MAPS_PLATFORM_KEY ||
-  (globalThis as any).GOOGLE_MAPS_PLATFORM_KEY ||
-  '';
-
-const hasValidKey = Boolean(API_KEY) && API_KEY !== 'YOUR_API_KEY';
+const hasValidKey = hasValidGoogleMapsKey();
 
 interface Vessel {
   id: string;
@@ -143,135 +153,117 @@ const VESSEL_DATA: Vessel[] = [
   }
 ];
 
-interface GoogleMaritimeMapProps {
-  isDarkMode?: boolean;
+interface GoogleMapControllerProps {
+  selectedVessel: Vessel;
+  vessels: Vessel[];
+  showRoutes: boolean;
 }
 
-const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode }) => {
-  const [selectedVesselId, setSelectedVesselId] = useState<string>('MV-NEXIS-01');
-  const [mapMode, setMapMode] = useState<'google' | 'leaflet'>(hasValidKey ? 'google' : 'leaflet');
-  const [showRoutes, setShowRoutes] = useState<boolean>(true);
-  
-  // Ref for Leaflet Map
-  const leafletMapRef = useRef<HTMLDivElement>(null);
-  const leafletMapInstance = useRef<any>(null);
-  const leafletMarkersRef = useRef<any[]>([]);
-  const leafletPolylinesRef = useRef<any[]>([]);
+const GoogleMapController: React.FC<GoogleMapControllerProps> = ({
+  selectedVessel,
+  vessels,
+  showRoutes
+}) => {
+  const map = useMap();
+  const mapsLib = useMapsLibrary('maps');
+  const polylinesRef = useRef<Array<{ setMap: (m: unknown) => void }>>([]);
 
-  const selectedVessel = VESSEL_DATA.find(v => v.id === selectedVesselId) || VESSEL_DATA[0];
-
-  // Initialize and update Leaflet Map
   useEffect(() => {
-    if (mapMode === 'leaflet' && leafletMapRef.current) {
-      const L = (window as any).L;
-      if (!L) return;
-
-      // Clean up previous instance
-      if (leafletMapInstance.current) {
-        leafletMapInstance.current.remove();
-        leafletMapInstance.current = null;
-      }
-
-      // Create new map
-      leafletMapInstance.current = L.map(leafletMapRef.current, {
-        zoomControl: true,
-        attributionControl: true,
-      }).setView([selectedVessel.lat, selectedVessel.lng], 3);
-
-      // Choose map style based on dark mode
-      const tileUrl = isDarkMode
-        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-
-      L.tileLayer(tileUrl, {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        maxZoom: 18,
-      }).addTo(leafletMapInstance.current);
-
-      // Add Markers
-      leafletMarkersRef.current = [];
-      VESSEL_DATA.forEach(v => {
-        const isSelected = v.id === selectedVesselId;
-        const markerColor = isSelected ? '#3b82f6' : '#64748b';
-        
-        // Custom SVG pulse marker icon
-        const iconHtml = `
-          <div class="relative flex items-center justify-center">
-            <span class="animate-ping absolute inline-flex h-8 w-8 rounded-full opacity-40" style="background-color: ${markerColor}"></span>
-            <div class="relative rounded-full h-4.5 w-4.5 flex items-center justify-center border-2 border-white shadow-md text-[8px] font-black text-white" style="background-color: ${markerColor}">
-              🚢
-            </div>
-          </div>
-        `;
-
-        const customIcon = L.divIcon({
-          html: iconHtml,
-          className: 'custom-vessel-marker',
-          iconSize: [32, 32],
-          iconAnchor: [16, 16]
-        });
-
-        const marker = L.marker([v.lat, v.lng], { icon: customIcon })
-          .addTo(leafletMapInstance.current)
-          .bindPopup(`
-            <div class="p-1 font-sans">
-              <p class="font-black text-xs text-slate-800 uppercase tracking-wide">${v.name}</p>
-              <p class="text-[10px] text-slate-500 font-medium">${v.type}</p>
-              <div class="mt-2 border-t pt-1 flex justify-between gap-4 text-[10px]">
-                <span><strong>Avg HR:</strong> ${v.avgHeartRate} bpm</span>
-                <span><strong>Fatigue:</strong> ${v.fatigueIndex}%</span>
-              </div>
-            </div>
-          `);
-
-        marker.on('click', () => {
-          setSelectedVesselId(v.id);
-        });
-
-        leafletMarkersRef.current.push(marker);
-      });
-
-      // Add Routes
-      if (showRoutes) {
-        leafletPolylinesRef.current = [];
-        VESSEL_DATA.forEach(v => {
-          const isSelected = v.id === selectedVesselId;
-          const routeColor = isSelected ? '#3b82f6' : '#94a3b8';
-          const routeWeight = isSelected ? 4 : 1.5;
-          const routeOpacity = isSelected ? 0.85 : 0.4;
-          
-          const coords = v.routePath.map(pt => [pt.lat, pt.lng]);
-          
-          // Draw standard polyline
-          const polyline = L.polyline(coords, {
-            color: routeColor,
-            weight: routeWeight,
-            opacity: routeOpacity,
-            dashArray: isSelected ? '0' : '4, 4'
-          }).addTo(leafletMapInstance.current);
-
-          leafletPolylinesRef.current.push(polyline);
-        });
-      }
-
-      // Adjust view
-      leafletMapInstance.current.panTo([selectedVessel.lat, selectedVessel.lng]);
+    if (map) {
+      map.panTo({ lat: selectedVessel.lat, lng: selectedVessel.lng });
     }
+  }, [map, selectedVessel.lat, selectedVessel.lng]);
+
+  useEffect(() => {
+    polylinesRef.current.forEach((line) => line.setMap(null));
+    polylinesRef.current = [];
+
+    if (!map || !mapsLib || !showRoutes) return;
+
+    const lines = vessels.map((v) => {
+      const isSelected = v.id === selectedVessel.id;
+      return new mapsLib.Polyline({
+        path: v.routePath,
+        geodesic: true,
+        strokeColor: isSelected ? '#3b82f6' : '#94a3b8',
+        strokeOpacity: isSelected ? 0.85 : 0.45,
+        strokeWeight: isSelected ? 3.5 : 1.5,
+        map
+      });
+    });
+
+    polylinesRef.current = lines;
 
     return () => {
-      if (leafletMapInstance.current) {
-        leafletMapInstance.current.remove();
-        leafletMapInstance.current = null;
-      }
+      lines.forEach((line) => line.setMap(null));
+      polylinesRef.current = [];
     };
-  }, [mapMode, selectedVesselId, showRoutes, isDarkMode]);
+  }, [map, mapsLib, showRoutes, vessels, selectedVessel.id]);
 
-  // Handle map centering on selected vessel
-  useEffect(() => {
-    if (mapMode === 'leaflet' && leafletMapInstance.current) {
-      leafletMapInstance.current.panTo([selectedVessel.lat, selectedVessel.lng]);
-    }
-  }, [selectedVesselId, mapMode]);
+  return null;
+};
+
+interface VesselMarkerProps {
+  vessel: Vessel;
+  isSelected: boolean;
+  isInfoOpen: boolean;
+  onSelect: () => void;
+  onCloseInfo: () => void;
+}
+
+const VesselMarker: React.FC<VesselMarkerProps> = ({
+  vessel,
+  isSelected,
+  isInfoOpen,
+  onSelect,
+  onCloseInfo
+}) => {
+  const [markerRef, marker] = useAdvancedMarkerRef();
+
+  return (
+    <>
+      <AdvancedMarker
+        ref={markerRef}
+        position={{ lat: vessel.lat, lng: vessel.lng }}
+        title={vessel.name}
+        onClick={onSelect}
+      >
+        <Pin
+          background={isSelected ? '#3b82f6' : '#64748b'}
+          glyphColor="#fff"
+          scale={isSelected ? 1.3 : 1.0}
+        />
+      </AdvancedMarker>
+      {isInfoOpen && marker && (
+        <InfoWindow anchor={marker} onCloseClick={onCloseInfo}>
+          <div className="p-1 font-sans text-slate-800 max-w-[210px]">
+            <p className="font-black text-xs uppercase tracking-wide">{vessel.name}</p>
+            <p className="text-[10px] text-slate-500 font-medium mt-0.5">{vessel.type}</p>
+            <p className="text-[10px] text-blue-600 font-bold mt-1">{vessel.route}</p>
+            <div className="mt-2 border-t border-slate-100 pt-1 flex justify-between gap-3 text-[10px]">
+              <span><strong>Avg HR:</strong> {vessel.avgHeartRate} bpm</span>
+              <span><strong>Fatigue:</strong> {vessel.fatigueIndex}%</span>
+            </div>
+          </div>
+        </InfoWindow>
+      )}
+    </>
+  );
+};
+
+interface GoogleMaritimeMapProps {
+  isDarkMode?: boolean;
+  userEmail?: string;
+}
+
+const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode, userEmail }) => {
+  const [selectedVesselId, setSelectedVesselId] = useState<string>('MV-NEXIS-01');
+  const [openInfoVesselId, setOpenInfoVesselId] = useState<string | null>(null);
+  const [showRoutes, setShowRoutes] = useState<boolean>(true);
+  const contextEmail = useMapsUserEmail();
+  const isSuperAdmin = isSuperAdminAuthorized(userEmail ?? contextEmail);
+
+  const selectedVessel = VESSEL_DATA.find(v => v.id === selectedVesselId) || VESSEL_DATA[0];
 
   const handleVesselSelect = (id: string) => {
     setSelectedVesselId(id);
@@ -290,9 +282,14 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode }) => 
               </svg>
             </div>
             <div>
-              <h3 className={`text-xl font-bold transition-colors ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>
-                NEXIS: Global Maritime Fleet Telemetry
-              </h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className={`text-xl font-bold transition-colors ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>
+                  NEXIS: Global Maritime Fleet Telemetry
+                </h3>
+                <span className="px-2.5 py-0.5 rounded-lg text-[9px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-500 border border-amber-500/25">
+                  {isSuperAdmin ? 'Super Admin Google Maps' : 'Super Admin Key'}: {SUPER_ADMIN_EMAIL}
+                </span>
+              </div>
               <p className={`text-xs font-medium mt-0.5 ${isDarkMode ? 'text-blue-300/40' : 'text-slate-500'}`}>
                 Satellite tracking of deep-sea crews, routes, and vessel health assets
               </p>
@@ -302,7 +299,6 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode }) => 
 
         {/* Global Controls */}
         <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
-          {/* Toggle Shipping Routes */}
           <button
             onClick={() => setShowRoutes(!showRoutes)}
             className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider border transition-all ${
@@ -315,36 +311,6 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode }) => 
           >
             {showRoutes ? '✓ Route Lanes Visible' : 'Route Lanes Hidden'}
           </button>
-
-          {/* Map Technology Switch */}
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800/60 p-1 rounded-xl border border-slate-200/20 shadow-inner">
-            <button
-              onClick={() => {
-                if (hasValidKey) {
-                  setMapMode('google');
-                } else {
-                  setMapMode('google'); // Will trigger setup splash properly
-                }
-              }}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${
-                mapMode === 'google'
-                  ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-600'
-              }`}
-            >
-              Google Maps
-            </button>
-            <button
-              onClick={() => setMapMode('leaflet')}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${
-                mapMode === 'leaflet'
-                  ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-600'
-              }`}
-            >
-              Vector Mode (Simulation)
-            </button>
-          </div>
         </div>
       </div>
 
@@ -451,80 +417,43 @@ const GoogleMaritimeMap: React.FC<GoogleMaritimeMapProps> = ({ isDarkMode }) => 
           </div>
         </div>
 
-        {/* Map Stage Panel (Real Google Map / Leaflet Map Container) */}
+        {/* Map Stage Panel */}
         <div className="xl:col-span-8 flex flex-col gap-6">
           <div className="relative rounded-[2rem] overflow-hidden border dark:border-blue-900/40 border-slate-100 h-[480px] w-full bg-slate-100 dark:bg-[#1a2333] shadow-lg">
-            
-            {/* Real Google Maps Interface */}
-            {mapMode === 'google' && (
-              <>
-                {!hasValidKey ? (
-                  // Elegant inline Google Maps API Key Setup Splash Screen (Strictly following Skill rule 1C)
-                  <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-slate-900 text-white z-10 font-sans">
-                    <div className="max-w-md bg-slate-800/80 backdrop-blur-md p-8 rounded-3xl border border-blue-500/20 shadow-2xl">
-                      <div className="w-16 h-16 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-3xl">
-                        🗺️
-                      </div>
-                      <h2 className="text-lg font-black uppercase tracking-wider text-blue-400 mb-3">Google Maps API Key Required</h2>
-                      <p className="text-xs text-slate-300 font-semibold mb-6 leading-relaxed">
-                        To enable real-time advanced marine tracking, shipping lanes layers, and satellite overlays, configure your Google Maps API Key.
-                      </p>
-                      
-                      <div className="text-left bg-slate-950/60 p-4.5 rounded-2xl border border-slate-800/80 mb-6 text-[11px] leading-relaxed font-mono">
-                        <p className="mb-2 font-sans font-black text-blue-300 uppercase tracking-wider">Instructions:</p>
-                        <p className="mb-1.5"><strong>1.</strong> <a href="https://console.cloud.google.com/google/maps-apis/start?utm_campaign=gmp-code-assist-ais" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Get an API Key</a></p>
-                        <p className="mb-1.5"><strong>2.</strong> Add key as secret in AI Studio:</p>
-                        <ul className="list-disc list-inside pl-1 text-slate-400 space-y-1">
-                          <li>Click <strong>Settings</strong> (⚙️ top-right)</li>
-                          <li>Open <strong>Secrets</strong> panel</li>
-                          <li>Name: <code className="text-white">GOOGLE_MAPS_PLATFORM_KEY</code></li>
-                          <li>Value: <code className="text-white">AIzaSy...</code></li>
-                        </ul>
-                      </div>
-                      
-                      <div className="flex gap-3 justify-center">
-                        <button
-                          onClick={() => setMapMode('leaflet')}
-                          className="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-blue-600 hover:bg-blue-500 text-white shadow-lg transition-colors"
-                        >
-                          Launch Simulated Live Vector Map
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  // REAL Google Maps component using @vis.gl/react-google-maps
-                  <APIProvider apiKey={API_KEY} version="weekly">
-                    <Map
-                      defaultCenter={{ lat: selectedVessel.lat, lng: selectedVessel.lng }}
-                      defaultZoom={3}
-                      mapId="DEMO_MAP_ID"
-                      internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-                      style={{ width: '100%', height: '100%' }}
-                    >
-                      {VESSEL_DATA.map(v => (
-                        <AdvancedMarker
-                          key={v.id}
-                          position={{ lat: v.lat, lng: v.lng }}
-                          title={v.name}
-                          onClick={() => setSelectedVesselId(v.id)}
-                        >
-                          <Pin 
-                            background={selectedVesselId === v.id ? "#3b82f6" : "#64748b"} 
-                            glyphColor="#fff" 
-                            scale={selectedVesselId === v.id ? 1.3 : 1.0}
-                          />
-                        </AdvancedMarker>
-                      ))}
-                    </Map>
-                  </APIProvider>
-                )}
-              </>
-            )}
-
-            {/* Simulated Map Container (Leaflet Mode) */}
-            {mapMode === 'leaflet' && (
-              <div ref={leafletMapRef} className="w-full h-full z-0" />
+            {!hasValidKey ? (
+              <MapsKeyMissingSplash title="Google Maps API Key Required" />
+            ) : (
+              <EnsureMapsProvider>
+                <GoogleMap
+                  id="nexis-maritime-fleet-map"
+                  defaultCenter={{ lat: selectedVessel.lat, lng: selectedVessel.lng }}
+                  defaultZoom={3}
+                  mapId={GMP_DEFAULT_MAP_ID}
+                  colorScheme={isDarkMode ? ColorScheme.DARK : ColorScheme.LIGHT}
+                  gestureHandling="greedy"
+                  internalUsageAttributionIds={[GMP_ATTRIBUTION_ID]}
+                  style={{ width: '100%', height: '100%' }}
+                >
+                  <GoogleMapController
+                    selectedVessel={selectedVessel}
+                    vessels={VESSEL_DATA}
+                    showRoutes={showRoutes}
+                  />
+                  {VESSEL_DATA.map(v => (
+                    <VesselMarker
+                      key={v.id}
+                      vessel={v}
+                      isSelected={selectedVesselId === v.id}
+                      isInfoOpen={openInfoVesselId === v.id}
+                      onSelect={() => {
+                        setSelectedVesselId(v.id);
+                        setOpenInfoVesselId(v.id);
+                      }}
+                      onCloseInfo={() => setOpenInfoVesselId(null)}
+                    />
+                  ))}
+                </GoogleMap>
+              </EnsureMapsProvider>
             )}
 
             {/* Quick Map Legend Overlay */}

@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { MOCK_APPOINTMENTS, MOCK_MEDICATIONS } from '../constants';
 import { getHealthAssistantResponse } from '../services/gemini';
 import { Message, User } from '../types';
+import SuperAdminGoogleMap from './SuperAdminGoogleMap';
 
 interface RightPanelProps {
   user: User;
@@ -155,34 +156,37 @@ const RightPanel: React.FC<RightPanelProps> = ({ user, setActiveTab, mainScrollR
             </section>
           )}
 
-          {/* Tactical Calendar Section */}
-          <section className={`p-5 rounded-[2.5rem] border transition-all duration-500 ${isDarkMode ? 'bg-[#23324a] border-blue-800 shadow-lg' : 'bg-slate-50 border-slate-100 shadow-sm'}`}>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className={`text-[10px] font-black uppercase tracking-[0.2em] ${isDarkMode ? 'text-blue-300/80' : 'text-slate-400'}`}>Health Calendar</h3>
-              <div className={`flex gap-2 p-1 rounded-lg ${isDarkMode ? 'bg-blue-950/40 border border-blue-800' : 'bg-white/10'}`}>
-                <button 
-                  onClick={() => setViewDate(new Date(viewDate.setMonth(viewDate.getMonth() - 1)))}
-                  className="p-1 text-slate-400 hover:text-emerald-500 transition-colors"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
-                </button>
-                <span className={`text-[10px] font-black uppercase min-w-[70px] text-center flex items-center justify-center ${isDarkMode ? 'text-blue-50' : 'text-slate-700'}`}>
-                  {viewDate.toLocaleString('default', { month: 'short', year: 'numeric' })}
-                </span>
-                <button 
-                  onClick={() => setViewDate(new Date(viewDate.setMonth(viewDate.getMonth() + 1)))}
-                  className="p-1 text-slate-400 hover:text-emerald-500 transition-colors"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
-                </button>
+            {/* Compact Super Admin Google Map Widget */}
+            <SuperAdminGoogleMap panelId="rightPanel" user={user} isDarkMode={isDarkMode} compact />
+
+            {/* Tactical Calendar Section */}
+            <section className={`p-5 rounded-[2.5rem] border transition-all duration-500 ${isDarkMode ? 'bg-[#23324a] border-blue-800 shadow-lg' : 'bg-slate-50 border-slate-100 shadow-sm'}`}>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className={`text-[10px] font-black uppercase tracking-[0.2em] ${isDarkMode ? 'text-blue-300/80' : 'text-slate-400'}`}>Health Calendar</h3>
+                <div className={`flex gap-2 p-1 rounded-lg ${isDarkMode ? 'bg-blue-950/40 border border-blue-800' : 'bg-white/10'}`}>
+                  <button 
+                    onClick={() => setViewDate(new Date(viewDate.setMonth(viewDate.getMonth() - 1)))}
+                    className="p-1 text-slate-400 hover:text-emerald-500 transition-colors"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
+                  </button>
+                  <span className={`text-[10px] font-black uppercase min-w-[70px] text-center flex items-center justify-center ${isDarkMode ? 'text-blue-50' : 'text-slate-700'}`}>
+                    {viewDate.toLocaleString('default', { month: 'short', year: 'numeric' })}
+                  </span>
+                  <button 
+                    onClick={() => setViewDate(new Date(viewDate.setMonth(viewDate.getMonth() + 1)))}
+                    className="p-1 text-slate-400 hover:text-emerald-500 transition-colors"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
+                  </button>
+                </div>
               </div>
-            </div>
-            
-            <div className="grid grid-cols-7 gap-1 text-center mb-2">
-              {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => (
-                <span key={d} className={`text-[8px] font-black text-slate-400 opacity-60 ${isDarkMode ? 'text-blue-300' : ''}`}>{d}</span>
-              ))}
-            </div>
+              
+              <div className="grid grid-cols-7 gap-1 text-center mb-2">
+                {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, idx) => (
+                  <span key={`${d}-${idx}`} className={`text-[8px] font-black text-slate-400 opacity-60 ${isDarkMode ? 'text-blue-300' : ''}`}>{d}</span>
+                ))}
+              </div>
             
             <div className="grid grid-cols-7 gap-1">
               {calendarDays.map((day, i) => {
@@ -286,7 +290,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ user, setActiveTab, mainScrollR
           </section>
 
           {/* AI Assistant Section (NEXIS Intelligence) - Collapsible and moved to bottom */}
-          <section className={`p-5 rounded-[2.5rem] border transition-all duration-500 ${isDarkMode ? 'bg-[#23324a] border-blue-800 shadow-[0_10px_30px_rgba(0,0,0,0.3)]' : 'bg-slate-900 border-slate-800 shadow-xl shadow-slate-200'}`}>
+          <section className={`p-5 rounded-[2.5rem] border transition-all duration-500 ${isDarkMode ? 'bg-[#23324a] border-blue-800 shadow-[0_10px_30px_rgba(0,0,0,0.3)]' : 'bg-white border-slate-200 shadow-xl shadow-slate-100'}`}>
             <button 
               onClick={() => setIsNexisIntelligenceCollapsed(!isNexisIntelligenceCollapsed)}
               className="w-full flex items-center justify-between text-left focus:outline-none"
@@ -297,11 +301,11 @@ const RightPanel: React.FC<RightPanelProps> = ({ user, setActiveTab, mainScrollR
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                 </div>
                 <div>
-                    <h3 className="text-xs font-black text-amber-400 uppercase tracking-[0.2em]">NEXIS Intelligence</h3>
-                    <p className={`text-[10px] font-bold uppercase ${isDarkMode ? 'text-blue-300/50' : 'text-slate-400'}`}>Proactive Assistance</p>
+                    <h3 className="text-xs font-black text-amber-500 uppercase tracking-[0.2em]">NEXIS Intelligence</h3>
+                    <p className={`text-[10px] font-bold uppercase ${isDarkMode ? 'text-blue-300/50' : 'text-slate-500'}`}>Proactive Assistance</p>
                 </div>
               </div>
-              <div className={`p-1.5 rounded-xl border ${isDarkMode ? 'border-blue-800 text-blue-300' : 'border-slate-700 text-slate-400'} transition-transform duration-300 ${isNexisIntelligenceCollapsed ? '' : 'rotate-180'}`}>
+              <div className={`p-1.5 rounded-xl border ${isDarkMode ? 'border-blue-800 text-blue-300' : 'border-slate-200 text-slate-500'} transition-transform duration-300 ${isNexisIntelligenceCollapsed ? '' : 'rotate-180'}`}>
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                 </svg>
@@ -317,7 +321,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ user, setActiveTab, mainScrollR
                       key={i}
                       type="button"
                       onClick={() => handleSend(feat.prompt)}
-                      className={`px-3 py-1.5 border hover:bg-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${isDarkMode ? 'bg-blue-900/40 border-blue-800 text-blue-100 shadow-sm' : 'bg-white/5 border-white/10 text-slate-200'}`}
+                      className={`px-3 py-1.5 border rounded-xl text-[9px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${isDarkMode ? 'bg-blue-900/40 border-blue-800 text-blue-100 hover:bg-blue-900/60 shadow-sm' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'}`}
                     >
                       <span>{feat.icon}</span>
                       {feat.label}
@@ -330,7 +334,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ user, setActiveTab, mainScrollR
                   {messages.map(m => (
                     <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                       <div className={`px-3 py-2 rounded-2xl text-[11px] max-w-[90%] leading-relaxed ${
-                        m.role === 'user' ? 'bg-amber-500 text-white font-bold shadow-lg shadow-amber-500/10' : (isDarkMode ? 'bg-[#1a263e] text-blue-50 border border-blue-700 shadow-xl' : 'bg-slate-800 text-slate-300 border border-slate-700 shadow-xl')
+                        m.role === 'user' ? 'bg-amber-500 text-white font-bold shadow-lg shadow-amber-500/10' : (isDarkMode ? 'bg-[#1a263e] text-blue-50 border border-blue-700 shadow-xl' : 'bg-slate-50 text-slate-800 border border-slate-200 shadow-sm')
                       }`}>
                         {m.content}
                       </div>
@@ -353,9 +357,9 @@ const RightPanel: React.FC<RightPanelProps> = ({ user, setActiveTab, mainScrollR
                     value={input}
                     onChange={e => setInput(e.target.value)}
                     placeholder="Ask for help..." 
-                    className={`w-full border-none rounded-xl py-2.5 px-4 text-[11px] placeholder:text-slate-600 focus:ring-2 focus:ring-amber-500/20 transition-all ${isDarkMode ? 'bg-blue-950/50 text-white border border-blue-900/30' : 'bg-slate-800 text-white'}`}
+                    className={`w-full border rounded-xl py-2.5 px-4 text-[11px] placeholder:text-slate-400 focus:ring-2 focus:ring-amber-500/20 transition-all ${isDarkMode ? 'bg-blue-950/50 text-white border-blue-900/30' : 'bg-slate-50 text-slate-800 border-slate-200'}`}
                   />
-                  <button type="submit" className="absolute right-2 top-1.5 p-1 text-amber-500 hover:text-white transition-colors">
+                  <button type="submit" className="absolute right-2 top-1.5 p-1 text-amber-500 hover:text-amber-600 transition-colors">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
                   </button>
                 </form>

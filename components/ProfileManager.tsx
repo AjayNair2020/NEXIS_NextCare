@@ -5,8 +5,9 @@ import { MOCK_PATIENTS, MOCK_MEDICATIONS, MOCK_SECURITY_PROTOCOLS, MOCK_EHR_RECO
 import { GoogleGenAI } from "@google/genai";
 import { getMedicationSafetyReview, optimizeClinicalNote } from '../services/gemini';
 import { UniversalPaymentGateway } from './UniversalPaymentGateway';
+import { BiometricSummaryWidget } from './BiometricSummaryWidget';
 
-const ProfileManager: React.FC = () => {
+const ProfileManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
   const [profiles, setProfiles] = useState<PatientProfile[]>(MOCK_PATIENTS);
   const [medications, setMedications] = useState<Medication[]>(MOCK_MEDICATIONS);
   const [ehrRecords, setEhrRecords] = useState<EHRRecord[]>(MOCK_EHR_RECORDS);
@@ -163,7 +164,7 @@ const ProfileManager: React.FC = () => {
     }
   };
 
-  const isDark = true; 
+  const isDark = isDarkMode; 
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500 pb-20">
@@ -172,12 +173,12 @@ const ProfileManager: React.FC = () => {
           <h2 className={`text-2xl font-bold tracking-tight transition-colors ${isDark ? 'text-blue-50' : 'text-slate-800'}`}>Health Profile Center</h2>
           <p className="text-slate-500">Clinical records, medication adherence, and security protocols.</p>
         </div>
-        <div className="flex bg-white/10 backdrop-blur-md p-1 rounded-2xl shadow-xl border border-blue-800/30 overflow-x-auto">
+        <div className={`flex p-1 rounded-2xl shadow-xl overflow-x-auto border ${isDark ? 'bg-white/10 border-blue-800/30 backdrop-blur-md' : 'bg-slate-100 border-slate-200'}`}>
           {['profiles', 'meds', 'records', 'subscription', 'security'].map(view => (
             <button 
               key={view}
               onClick={() => setActiveView(view as any)}
-              className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeView === view ? 'bg-amber-500 text-white shadow-lg' : 'text-blue-300/60 hover:text-amber-400'}`}
+              className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeView === view ? 'bg-amber-500 text-white shadow-lg' : (isDark ? 'text-blue-300/60 hover:text-amber-400' : 'text-slate-600 hover:text-amber-500')}`}
             >
               {view === 'records' ? 'Medical Records' : view === 'subscription' ? 'Subscription Plans' : view}
             </button>
@@ -185,10 +186,13 @@ const ProfileManager: React.FC = () => {
         </div>
       </div>
 
+      {/* Real-time Aggregated Biometric Stats Summary Widget */}
+      <BiometricSummaryWidget isDarkMode={isDark} />
+
       {activeView === 'profiles' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-in fade-in slide-in-from-top-4">
           {profiles.map(profile => (
-            <div key={profile.id} className="bg-[#23324a] rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.2)] border border-blue-800 hover:shadow-2xl hover:-translate-y-1 transition-all overflow-hidden group">
+            <div key={profile.id} className={`rounded-2xl shadow-xl border hover:shadow-2xl hover:-translate-y-1 transition-all overflow-hidden group ${isDark ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-200'}`}>
               <div className="p-6">
                 <div className="flex justify-between items-start mb-4">
                   <div className="w-12 h-12 bg-amber-500/20 border border-amber-500/30 rounded-xl flex items-center justify-center text-amber-500 font-bold text-xl ring-4 ring-amber-500/5">
@@ -198,19 +202,19 @@ const ProfileManager: React.FC = () => {
                     <span className="bg-amber-100/10 text-amber-500 border border-amber-500/30 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Primary</span>
                   )}
                 </div>
-                <h3 className="text-lg font-bold text-blue-50 mb-1">{profile.fullName}</h3>
-                <p className="text-sm text-blue-300/60 mb-4">{calculateAge(profile.dob)} years old • {profile.bloodType} Blood Type</p>
-                <div className="space-y-3 pt-4 border-t border-blue-800/50 text-sm text-blue-200/80">
+                <h3 className={`text-lg font-bold mb-1 ${isDark ? 'text-blue-50' : 'text-slate-800'}`}>{profile.fullName}</h3>
+                <p className={`text-sm mb-4 ${isDark ? 'text-blue-300/60' : 'text-slate-500'}`}>{calculateAge(profile.dob)} years old • {profile.bloodType} Blood Type</p>
+                <div className={`space-y-3 pt-4 border-t text-sm ${isDark ? 'border-blue-800/50 text-blue-200/80' : 'border-slate-100 text-slate-600'}`}>
                   <div className="flex items-center gap-3"><svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2v10a2 2 0 002 2z" /></svg>{profile.email}</div>
                 </div>
               </div>
-              <div className="bg-[#1b263b] px-6 py-4 flex gap-3 border-t border-blue-800">
-                <button onClick={() => handleEdit(profile)} className="flex-1 bg-[#23324a] border border-blue-700 text-blue-100 py-2 rounded-lg text-sm font-semibold hover:bg-amber-600 transition-all shadow-sm">Edit Details</button>
+              <div className={`px-6 py-4 flex gap-3 border-t ${isDark ? 'bg-[#1b263b] border-blue-800' : 'bg-slate-50 border-slate-100'}`}>
+                <button onClick={() => handleEdit(profile)} className={`flex-1 py-2 rounded-lg text-sm font-semibold hover:bg-amber-600 transition-all shadow-sm border ${isDark ? 'bg-[#23324a] border-blue-700 text-blue-100' : 'bg-white border-slate-200 text-slate-700'}`}>Edit Details</button>
               </div>
             </div>
           ))}
-          <button onClick={handleAdd} className="border-2 border-dashed border-blue-800 rounded-2xl p-6 flex flex-col items-center justify-center text-blue-500/40 hover:border-amber-500/40 hover:text-amber-500 transition-all group bg-[#23324a]/20">
-            <div className="w-12 h-12 bg-blue-900/20 rounded-full flex items-center justify-center mb-3 group-hover:bg-amber-950/20 transition-colors"><svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg></div>
+          <button onClick={handleAdd} className={`border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center transition-all group ${isDark ? 'border-blue-800 text-blue-500/40 bg-[#23324a]/20 hover:border-amber-500/40 hover:text-amber-500' : 'border-slate-300 text-slate-400 bg-slate-50 hover:border-amber-500 hover:text-amber-600'}`}>
+            <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-3 transition-colors ${isDark ? 'bg-blue-900/20 group-hover:bg-amber-950/20' : 'bg-slate-100 group-hover:bg-amber-50'}`}><svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg></div>
             <p className="font-semibold text-sm">Add New Member</p>
           </button>
         </div>
@@ -569,6 +573,49 @@ const ProfileManager: React.FC = () => {
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {activeView === 'security' && (
+        <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
+          <div className="flex items-center justify-between">
+            <h3 className={`text-sm font-black uppercase tracking-widest ${isDark ? 'text-blue-300/60' : 'text-slate-500'}`}>
+              Platform Security Protocols & Cryptographic Assurances
+            </h3>
+            <span className="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full text-[10px] font-black uppercase tracking-wider">
+              System Hardened • 100% Compliant
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {MOCK_SECURITY_PROTOCOLS.map(proto => (
+              <div 
+                key={proto.id}
+                className={`p-6 rounded-3xl border shadow-xl flex flex-col justify-between ${
+                  isDark ? 'bg-[#23324a] border-blue-800' : 'bg-white border-slate-200'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-500">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                      </svg>
+                    </span>
+                    <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                      {proto.status}
+                    </span>
+                  </div>
+                  <h4 className={`text-base font-bold mb-1 ${isDark ? 'text-blue-50' : 'text-slate-800'}`}>{proto.name}</h4>
+                  <p className={`text-xs leading-relaxed ${isDark ? 'text-blue-200/60' : 'text-slate-500'}`}>{proto.description}</p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-blue-900/30 flex justify-between items-center text-[10px]">
+                  <span className={isDark ? 'text-blue-300/40' : 'text-slate-400'}>Standard: <strong className="font-bold text-blue-200">{proto.standard}</strong></span>
+                  <span className="text-emerald-400 font-bold uppercase tracking-wider">Verified</span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>

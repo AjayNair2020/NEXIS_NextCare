@@ -5,6 +5,7 @@ import { DynamicRACI, Role } from '../types';
 interface RBACManagerProps {
   raciConfig: DynamicRACI;
   onUpdateRACI: (config: DynamicRACI) => void;
+  isDarkMode?: boolean;
 }
 
 const ROLES: Role[] = ['SUPER_ADMIN', 'CLINICAL_LEAD', 'LOGISTICS_CHIEF', 'PATIENT'];
@@ -16,7 +17,7 @@ const MODULES: { id: keyof DynamicRACI; label: string; desc: string }[] = [
   { id: 'operations', label: 'Operations', desc: 'Real-time supply chain and fleet tracking.' },
   { id: 'strategy', label: 'AI Optimizer', desc: 'Advanced simulation for resource reallocation.' },
   { id: 'map', label: 'Health Map', desc: 'Spatial intelligence and epidemiological views.' },
-  { id: 'taxonomy', label: 'Knowledge Hub', desc: 'Hierarchical medical encyclopedia.' },
+  { id: 'taxonomy', label: 'Knowledge Hub', desc: 'Knowledge database with semantic taxonomy.' },
   { id: 'profile', label: 'Health Profile', desc: 'Personal records and medication compliance.' },
   { id: 'rbac', label: 'RBAC Admin', desc: 'Security console for system-wide access control.' },
   { id: 'planning', label: 'Strategic Planning', desc: 'Geospatial health BI and regional modeling.' },
@@ -25,7 +26,7 @@ const MODULES: { id: keyof DynamicRACI; label: string; desc: string }[] = [
   { id: 'preventiveHealth', label: 'Preventive Ecosystem', desc: 'Wellness monitoring and proactive maintenance.' },
 ];
 
-const RBACManager: React.FC<RBACManagerProps> = ({ raciConfig, onUpdateRACI }) => {
+const RBACManager: React.FC<RBACManagerProps> = ({ raciConfig, onUpdateRACI, isDarkMode }) => {
   const togglePermission = (moduleId: keyof DynamicRACI, role: Role) => {
     if (moduleId === 'rbac' && role === 'SUPER_ADMIN') return;
 
@@ -66,7 +67,7 @@ const RBACManager: React.FC<RBACManagerProps> = ({ raciConfig, onUpdateRACI }) =
     onUpdateRACI(newConfig);
   };
 
-  const isDark = true;
+  const isDark = isDarkMode;
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 pb-20">

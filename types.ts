@@ -35,6 +35,108 @@ export interface RACIMapping {
   agenticAssets: Role[];
   marineCare: Role[];
   teleMedicine: Role[];
+  healthCertificate: Role[];
+  phyCheckCert: Role[];
+  phygitalCert: Role[];
+  labTestReport: Role[];
+}
+
+export type CertificateType = 'phyCheck' | 'phygital' | 'labReport';
+
+export type CertificateStatus = 'requested' | 'data_collection' | 'in_review' | 'certified' | 'rejected';
+
+export type FitnessOutcome = 'FIT_UNRESTRICTED' | 'FIT_WITH_LIMITATIONS' | 'TEMPORARILY_UNFIT' | 'PERMANENTLY_UNFIT';
+
+export interface HealthCertificateRecord {
+  id: string;
+  certificateNumber: string;
+  type: CertificateType;
+  title: string;
+  status: CertificateStatus;
+  requestDate: string;
+  issueDate?: string;
+  expiryDate?: string;
+  priority: 'ROUTINE' | 'EXPEDITED' | 'EMERGENCY';
+  
+  // Patient / Seafarer details
+  patient: {
+    id: string;
+    fullName: string;
+    dob: string;
+    age: number;
+    gender: string;
+    nationality: string;
+    seamanBookOrId: string;
+    rankOrRole: string;
+    vesselOrCompany: string;
+    photoUrl?: string;
+  };
+
+  // Purpose / Scope
+  purpose: string;
+  issuingAuthority: string;
+
+  // Data Collection details
+  dataCollection: {
+    collectedAt?: string;
+    collectedBy?: string;
+    vitals?: {
+      bloodPressure: string;
+      heartRate: number;
+      spo2: number;
+      tempCelsius: number;
+      bmi: number;
+      heightCm: number;
+      weightKg: number;
+      respiratoryRate: number;
+      fastingBloodSugarMgDl: number;
+    };
+    physicalExam?: {
+      visualAcuityRight: string;
+      visualAcuityLeft: string;
+      colorVision: 'Normal' | 'Defective' | 'Pending';
+      hearingAcuity: 'Normal' | 'Impaired' | 'Aided';
+      cardiovascular: 'Normal' | 'Murmur Detected' | 'Investigating';
+      respiratory: 'Clear' | 'Wheeze' | 'Rales';
+      musculoskeletal: 'Full ROM' | 'Restricted' | 'Pain Reported';
+      neurological: 'Intact Reflexes' | 'Abnormal';
+      skinAndHygiene: 'Normal' | 'Lesions' | 'Dermatitis';
+      dentalFitness: 'Satisfactory' | 'Urgent Treatment Required';
+    };
+    phygitalSecurity?: {
+      nfcChipUid: string;
+      cryptographicHash: string;
+      ledgerBlockHeight: number;
+      blockchainTx: string;
+      publicSignerKey: string;
+      qrVerificationUrl: string;
+      biometricHash: string;
+      securityFeatures: string[];
+    };
+    labPanels?: {
+      panelName: string;
+      testName: string;
+      result: string;
+      unit: string;
+      referenceRange: string;
+      flag: 'NORMAL' | 'LOW' | 'HIGH' | 'CRITICAL';
+    }[];
+    notes?: string;
+  };
+
+  // Medical Reviews
+  medicalReview: {
+    reviewerName?: string;
+    reviewerRole?: string;
+    reviewerLicense?: string;
+    reviewDate?: string;
+    fitnessOutcome?: FitnessOutcome;
+    restrictions?: string[];
+    clinicalFindingsSummary?: string;
+    recommendations?: string[];
+    approved: boolean;
+    digitalSignatureHash?: string;
+  };
 }
 
 export interface ProgramTask {

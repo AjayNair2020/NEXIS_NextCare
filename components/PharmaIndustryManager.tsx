@@ -311,6 +311,18 @@ const PharmaIndustryManager: React.FC<PharmaIndustryManagerProps> = ({ isDarkMod
            </div>
         </div>
       )}
+
+      {activeSection !== 'scm' && (
+        <div className={`rounded-[3rem] border shadow-sm overflow-hidden h-[420px] relative transition-colors ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
+          <div className="absolute top-6 left-6 z-[20]">
+            <div className="bg-white/95 backdrop-blur px-5 py-2.5 rounded-2xl shadow-lg border border-slate-100">
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Regional Pharma Telemetry</p>
+              <h3 className="text-xs font-black text-slate-800 uppercase italic">Google Maps Distribution Network</h3>
+            </div>
+          </div>
+          <HealthMap variant="operations" isDarkMode={isDarkMode} />
+        </div>
+      )}
     </div>
   );
 };

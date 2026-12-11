@@ -19,7 +19,8 @@ interface InsuranceCheck {
   deductible: string;
 }
 
-const MarineCareManager: React.FC = () => {
+const MarineCareManager: React.FC<{ isDarkMode?: boolean }> = ({ isDarkMode }) => {
+  const isDark = isDarkMode;
   const [activeTab, setActiveTab] = useState<'ports' | 'treatments' | 'fatigue' | 'preventive' | 'wellness' | 'emergency'>('ports');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [insuranceId, setInsuranceId] = useState('');
@@ -198,20 +199,20 @@ const MarineCareManager: React.FC = () => {
       {/* Header Banner */}
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 px-4">
         <div>
-          <h2 className="text-3xl font-black tracking-tight text-slate-800 uppercase italic flex items-center gap-3">
+          <h2 className={`text-3xl font-black tracking-tight uppercase italic flex items-center gap-3 transition-colors ${isDark ? 'text-blue-50' : 'text-slate-800'}`}>
             <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 8a3 3 0 100-6 3 3 0 000 6zm0 0v10m-6-6a6 6 0 0012 0m-9 10h6" />
             </svg>
             MarineCARE Operations
           </h2>
-          <p className="text-slate-500 font-medium">Sovereign maritime health ecosystem for deep-sea crews, harbor stations, and emergency port coordination.</p>
+          <p className={`${isDark ? 'text-blue-200/60' : 'text-slate-500'} font-medium`}>Sovereign maritime health ecosystem for deep-sea crews, harbor stations, and emergency port coordination.</p>
         </div>
 
         {/* Tab Navigation (Vertical Pulldown Menu) */}
         <div className="relative shrink-0 z-30">
           <button
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="flex items-center justify-between gap-4 px-5 py-3.5 bg-white hover:bg-slate-50 text-slate-800 rounded-2xl border border-slate-100 shadow-xl min-w-[260px] text-xs font-black uppercase tracking-widest transition-all focus:outline-none"
+            className={`flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl shadow-xl min-w-[260px] text-xs font-black uppercase tracking-widest transition-all focus:outline-none border ${isDark ? 'bg-[#1b263b] border-blue-800 text-blue-50 hover:bg-[#23324a]' : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-100'}`}
           >
             <div className="flex items-center gap-2.5">
               <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">

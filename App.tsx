@@ -20,13 +20,50 @@ import AgenticAiPLM from './components/AgenticAiPLM';
 import AgenticAiAssetManagement from './components/AgenticAiAssetManagement';
 import MarineCareManager from './components/MarineCareManager';
 import TeleMedicineManager from './components/TeleMedicineManager';
+import HealthCertificateManager from './components/HealthCertificateManager';
 import RightPanel from './components/RightPanel';
 import LandingPage from './components/LandingPage';
 import FloatingChatBot from './components/FloatingChatBot';
+import SuperAdminGoogleMap from './components/SuperAdminGoogleMap';
+import { MapsProviderRoot } from './components/MapsProviderWrapper';
 import { User, DynamicRACI } from './types';
 import { INITIAL_RACI } from './constants';
 // @ts-ignore
 import maritimeBg from './src/assets/images/maritime_collage_bg_1783251133035.jpg';
+
+interface SearchableModule {
+  id: string;
+  name: string;
+  category: string;
+  keywords: string[];
+  description: string;
+}
+
+const SEARCHABLE_MODULES: SearchableModule[] = [
+  { id: 'dashboard', name: 'Clinical Command Dashboard', category: 'Clinical', keywords: ['dashboard', 'telemetry', 'home', 'main', 'overview', 'vitals'], description: 'Real-time seafarer telemetry & clinical status' },
+  { id: 'marineCare', name: 'MarineCARE Seafarer Wellness', category: 'Clinical', keywords: ['marine', 'care', 'wellness', 'seafarer', 'maritime', 'vessel'], description: 'Integrated maritime health intelligence pipeline' },
+  { id: 'teleMedicine', name: 'TeleMedicine Consultations', category: 'Clinical', keywords: ['telemedicine', 'consult', 'video', 'doctor', 'symptoms', 'remote'], description: 'Mobile patient profiles and remote care' },
+  { id: 'healthCertificate', name: 'Health Certificate Hub', category: 'Certificates', keywords: ['certificate', 'phycheck', 'phygital', 'lab', 'stcw', 'ilo', 'fitness'], description: 'Physical examinations, verifiable NFC credentials, & lab reports' },
+  { id: 'phyCheckCert', name: 'PhyCheck & Medical Fitness', category: 'Certificates', keywords: ['certificate', 'phycheck', 'physical', 'fitness', 'stcw', 'ilo', 'exam'], description: 'Physical fitness & mandatory STCW/ILO reviews' },
+  { id: 'phygitalCert', name: 'Phygital NFC Health Passports', category: 'Certificates', keywords: ['phygital', 'passport', 'nfc', 'blockchain', 'qr', 'zkp', 'card'], description: 'NFC-enabled sovereign health credential' },
+  { id: 'labTestReport', name: 'Lab Test Pathology Reports', category: 'Certificates', keywords: ['lab', 'pathology', 'blood', 'toxicology', 'specimen', 'test'], description: 'Specimen diagnostics and authenticated reports' },
+  { id: 'assistant', name: 'AI Clinical Copilot & Assistant', category: 'Intelligence', keywords: ['ai', 'assistant', 'copilot', 'diagnostics', 'triage', 'chat'], description: 'Interactive medical guidance and triage' },
+  { id: 'operations', name: 'Field Operations & Dispatch', category: 'Operations', keywords: ['operations', 'logistics', 'dispatch', 'emergency', 'spatial'], description: 'Global emergency coordination & live dispatch' },
+  { id: 'planning', name: 'Strategic Planning & Roster', category: 'Operations', keywords: ['planning', 'strategy', 'capacity', 'forecast', 'roster'], description: 'Resource optimization & stress forecasts' },
+  { id: 'pharmaIndustry', name: 'Pharma MES/ERP Production', category: 'Operations', keywords: ['pharma', 'mes', 'erp', 'inventory', 'drugs', 'batches'], description: 'Production batches & pharmaceutical inventory' },
+  { id: 'orcHita', name: 'ORC.HITA Governance & Compliance', category: 'Governance', keywords: ['governance', 'orchita', 'compliance', 'ledger', 'audit'], description: 'Decentralized compliance & regulatory auditing' },
+  { id: 'agenticPlm', name: 'Agentic Product Lifecycle (PLM)', category: 'Governance', keywords: ['plm', 'agentic', 'lifecycle', 'validation', 'models'], description: 'Medical device & clinical software PLM' },
+  { id: 'agenticAssets', name: 'Agentic SAM / HAM Hardware Assets', category: 'Governance', keywords: ['assets', 'hardware', 'software', 'sam', 'ham', 'servers'], description: 'Sovereign compute cluster & asset tracker' },
+  { id: 'strategy', name: 'Operational AI Optimizer', category: 'Governance', keywords: ['optimizer', 'cost', 'latency', 'budget', 'resource'], description: 'Heuristic-driven resource allocation' },
+  { id: 'map', name: 'Interactive Health GIS Map', category: 'Intelligence', keywords: ['map', 'gis', 'geography', 'hotspots', 'vessels', 'ports'], description: 'Global maritime fleet and medical locations' },
+  { id: 'supplyChain', name: 'Supply Chain & Maritime SCM', category: 'Logistics', keywords: ['supply', 'chain', 'scm', 'cargo', 'cold chain'], description: 'Maritime logistics & inventory audits' },
+  { id: 'appointments', name: 'Appointments & Consult Agenda', category: 'Clinical', keywords: ['appointments', 'agenda', 'calendar', 'doctor', 'schedule'], description: 'Patient consultations & clinical schedules' },
+  { id: 'taxonomy', name: 'Medical Knowledge Taxonomy', category: 'Clinical', keywords: ['taxonomy', 'knowledge', 'icd', 'protocols', 'library'], description: 'Clinical ontology & diagnostic reference' },
+  { id: 'preventiveHealth', name: 'Preventive Health & Screening', category: 'Clinical', keywords: ['preventive', 'risk', 'screening', 'proactive'], description: 'Early risk scoring & screening protocols' },
+  { id: 'profile', name: 'Health Profile & Biometrics', category: 'Account', keywords: ['profile', 'biometrics', 'records', 'ehr', 'vitals', 'settings'], description: 'Aggregated biometric vitals & medical records' },
+  { id: 'priceModel', name: 'Price Model & RACI Studio', category: 'Administration', keywords: ['pricing', 'model', 'subscription', 'plans', 'billing'], description: 'Cost projections & plan tier management' },
+  { id: 'rbac', name: 'RACI Security Console', category: 'Administration', keywords: ['rbac', 'raci', 'permissions', 'roles', 'access', 'security'], description: 'Sovereign permission matrix & role mappings' },
+];
 
 const App: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
@@ -38,6 +75,47 @@ const App: React.FC = () => {
   const [isGISBotOpen, setIsGISBotOpen] = useState(false);
   const mainScrollRef = useRef<HTMLElement | null>(null);
   const [isAlertActive, setIsAlertActive] = useState(false);
+  const [isMapsQuotaExceeded, setIsMapsQuotaExceeded] = useState(false);
+
+  // Global Search Navigation State
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchSelectedIndex, setSearchSelectedIndex] = useState(0);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const searchContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const handleQuotaExceeded = () => setIsMapsQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
+    return () => window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
+  }, []);
+
+  // Keyboard shortcut (⌘K or Ctrl+K) for global navigation search
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        setIsSearchOpen(true);
+      }
+      if (e.key === 'Escape') {
+        setIsSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Close search dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setIsSearchOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const triggerAlert = () => {
     setIsAlertActive(true);
@@ -58,15 +136,98 @@ const App: React.FC = () => {
 
   const toggleGISBot = () => setIsGISBotOpen(prev => !prev);
 
+  const mapsQuotaBanner = isMapsQuotaExceeded ? (
+    <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+      <span>
+        Google Maps Platform quota reached. If you are the app owner, visit{' '}
+        <a
+          href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline font-semibold text-amber-950 hover:text-amber-800"
+        >
+          maps developer site
+        </a>{' '}
+        for instructions to update your account.
+      </span>
+    </div>
+  ) : null;
+
   if (!user) {
-    return <LandingPage onLogin={handleLogin} />;
+    return (
+      <>
+        {mapsQuotaBanner}
+        <LandingPage onLogin={handleLogin} />
+      </>
+    );
   }
 
-  // Permission Check
-  const hasAccess = (tab: string) => {
+  // Permission Check with parent group resolution and safe fallback
+  const hasAccess = (tab: string): boolean => {
+    if (tab === 'healthCertificate') {
+      return (
+        (raciConfig.healthCertificate ? raciConfig.healthCertificate.includes(user.role) : false) ||
+        (raciConfig.phyCheckCert ? raciConfig.phyCheckCert.includes(user.role) : false) ||
+        (raciConfig.phygitalCert ? raciConfig.phygitalCert.includes(user.role) : false) ||
+        (raciConfig.labTestReport ? raciConfig.labTestReport.includes(user.role) : false)
+      );
+    }
+    if (tab === 'healthOpsHub') {
+      return (
+        (raciConfig.healthOpsHub ? raciConfig.healthOpsHub.includes(user.role) : false) ||
+        (raciConfig.operations ? raciConfig.operations.includes(user.role) : false) ||
+        (raciConfig.planning ? raciConfig.planning.includes(user.role) : false) ||
+        (raciConfig.pharmaIndustry ? raciConfig.pharmaIndustry.includes(user.role) : false)
+      );
+    }
+    if (tab === 'healthGovernance') {
+      return (
+        (raciConfig.healthGovernance ? raciConfig.healthGovernance.includes(user.role) : false) ||
+        (raciConfig.orcHita ? raciConfig.orcHita.includes(user.role) : false) ||
+        (raciConfig.agenticPlm ? raciConfig.agenticPlm.includes(user.role) : false) ||
+        (raciConfig.agenticAssets ? raciConfig.agenticAssets.includes(user.role) : false) ||
+        (raciConfig.strategy ? raciConfig.strategy.includes(user.role) : false) ||
+        (raciConfig.map ? raciConfig.map.includes(user.role) : false) ||
+        (raciConfig.supplyChain ? raciConfig.supplyChain.includes(user.role) : false)
+      );
+    }
     const roles = raciConfig[tab as keyof DynamicRACI];
-    return roles?.includes(user.role);
+    return roles ? roles.includes(user.role) : true;
   };
+
+  // Filtered searchable modules for the current user
+  const filteredSearchModules = SEARCHABLE_MODULES.filter(m => {
+    if (!hasAccess(m.id)) return false;
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase().trim();
+    return (
+      m.name.toLowerCase().includes(q) ||
+      m.category.toLowerCase().includes(q) ||
+      m.description.toLowerCase().includes(q) ||
+      m.keywords.some(k => k.toLowerCase().includes(q))
+    );
+  }).slice(0, 8);
+
+  const handleSelectModule = (id: string) => {
+    setActiveTab(id);
+    setSearchQuery('');
+    setIsSearchOpen(false);
+  };
+
+  const getBreadcrumbParent = (tab: string) => {
+    if (['phyCheckCert', 'phygitalCert', 'labTestReport'].includes(tab)) {
+      return { id: 'healthCertificate', label: 'Health Certificate' };
+    }
+    if (['operations', 'planning', 'pharmaIndustry'].includes(tab)) {
+      return { id: 'healthOpsHub', label: 'Health Ops Hub' };
+    }
+    if (['orcHita', 'agenticPlm', 'agenticAssets', 'strategy', 'map', 'supplyChain'].includes(tab)) {
+      return { id: 'healthGovernance', label: 'Health Governance' };
+    }
+    return null;
+  };
+
+  const breadcrumbParent = getBreadcrumbParent(activeTab);
 
   const renderContent = () => {
     if (!hasAccess(activeTab)) {
@@ -93,37 +254,47 @@ const App: React.FC = () => {
 
     switch (activeTab) {
       case 'dashboard':
-        return <Dashboard isDarkMode={isDarkMode} />;
+        return <Dashboard isDarkMode={isDarkMode} user={user} />;
       case 'assistant':
-        return <HealthAssistant />;
+        return (
+          <div className="space-y-8">
+            <HealthAssistant isDarkMode={isDarkMode} />
+            <SuperAdminGoogleMap panelId="assistant" user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
       case 'profile':
-        return <ProfileManager />;
+        return (
+          <div className="space-y-8">
+            <ProfileManager isDarkMode={isDarkMode} />
+            <SuperAdminGoogleMap panelId="profile" user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
       case 'appointments':
-        return <AppointmentManager />;
+        return <AppointmentManager isDarkMode={isDarkMode} />;
       case 'operations':
         return (
           <div className="space-y-8 h-full">
-            <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-100 shadow-sm mb-4">
+            <div className={`flex items-center justify-between p-4 rounded-2xl border ${isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 shadow-sm'} mb-4`}>
                <div>
-                  <h3 className="text-sm font-black uppercase tracking-widest text-slate-800">Operational Spatial Feed</h3>
-                  <p className="text-[10px] text-slate-400 font-bold">Syncing regional logistics with secondary analyzer.</p>
+                  <h3 className={`text-sm font-black uppercase tracking-widest ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>Operational Spatial Feed</h3>
+                  <p className={`text-[10px] ${isDarkMode ? 'text-slate-400' : 'text-slate-400'} font-bold`}>Syncing regional logistics with secondary analyzer.</p>
                </div>
                <button 
                 onClick={toggleGISBot}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg ${isGISBotOpen ? 'bg-amber-600 text-white shadow-amber-600/30' : 'bg-amber-50 text-white shadow-amber-500/20 hover:bg-amber-600'}`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg ${isGISBotOpen ? 'bg-amber-600 text-white shadow-amber-600/30' : (isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700' : 'bg-amber-50 text-amber-600 border border-amber-100 shadow-amber-500/20 hover:bg-amber-600 hover:text-white')}`}
                >
                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
                  {isGISBotOpen ? 'Minimize GeoBot' : 'Launch GeoBot Analyzer'}
                </button>
             </div>
-            <OperationsManager />
-            <div className="h-[400px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-               <HealthMap variant="operations" isAnalyzerOpen={isGISBotOpen} onToggleAnalyzer={toggleGISBot} />
+            <OperationsManager isDarkMode={isDarkMode} />
+            <div className={`h-[400px] rounded-2xl overflow-hidden border ${isDarkMode ? 'border-slate-800' : 'border-slate-200 shadow-sm'}`}>
+               <HealthMap variant="operations" isAnalyzerOpen={isGISBotOpen} onToggleAnalyzer={toggleGISBot} isDarkMode={isDarkMode} userEmail={user.email} />
             </div>
           </div>
         );
       case 'strategy':
-        return <OperationalOptimizer />;
+        return <OperationalOptimizer isDarkMode={isDarkMode} />;
       case 'planning':
         return <PlanningManager isDarkMode={isDarkMode} />;
       case 'supplyChain':
@@ -131,39 +302,127 @@ const App: React.FC = () => {
       case 'pharmaIndustry':
         return <PharmaIndustryManager isDarkMode={isDarkMode} />;
       case 'preventiveHealth':
-        return <PreventiveHealthManager isDarkMode={isDarkMode} />;
+        return (
+          <div className="space-y-8">
+            <PreventiveHealthManager isDarkMode={isDarkMode} />
+            <SuperAdminGoogleMap panelId="preventiveHealth" user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
       case 'map':
-        return <HealthMap isAnalyzerOpen={isGISBotOpen} onToggleAnalyzer={toggleGISBot} />;
+        return <HealthMap isAnalyzerOpen={isGISBotOpen} onToggleAnalyzer={toggleGISBot} isDarkMode={isDarkMode} userEmail={user.email} />;
       case 'taxonomy':
-        return <TaxonomyExplorer />;
+        return (
+          <div className="space-y-8">
+            <TaxonomyExplorer isDarkMode={isDarkMode} />
+            <SuperAdminGoogleMap panelId="taxonomy" user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
       case 'marineCare':
-        return <MarineCareManager />;
+        return (
+          <div className="space-y-8">
+            <MarineCareManager isDarkMode={isDarkMode} />
+            <SuperAdminGoogleMap panelId="marineCare" user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
       case 'teleMedicine':
-        return <TeleMedicineManager />;
+        return (
+          <div className="space-y-8">
+            <TeleMedicineManager isDarkMode={isDarkMode} />
+            <SuperAdminGoogleMap panelId="teleMedicine" user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
+      case 'healthCertificate':
+      case 'phyCheckCert':
+      case 'phygitalCert':
+      case 'labTestReport':
+        return (
+          <div className="space-y-8">
+            <HealthCertificateManager 
+              isDarkMode={isDarkMode} 
+              activeSubTab={activeTab} 
+              onSelectSubTab={(tab) => setActiveTab(tab)}
+              user={user}
+            />
+            <SuperAdminGoogleMap panelId={activeTab} user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
       case 'priceModel':
         return (
-          <PriceModelManager 
-            user={user} 
-            setUser={setUser} 
-            raciConfig={raciConfig} 
-            onUpdateRACI={setRaciConfig} 
-            isDarkMode={isDarkMode}
-          />
+          <div className="space-y-8">
+            <PriceModelManager 
+              user={user} 
+              setUser={setUser} 
+              raciConfig={raciConfig} 
+              onUpdateRACI={setRaciConfig} 
+              isDarkMode={isDarkMode}
+            />
+            <SuperAdminGoogleMap panelId="priceModel" user={user} isDarkMode={isDarkMode} />
+          </div>
         );
       case 'rbac':
-        return <RBACManager raciConfig={raciConfig} onUpdateRACI={setRaciConfig} />;
+        return (
+          <div className="space-y-8">
+            <RBACManager raciConfig={raciConfig} onUpdateRACI={setRaciConfig} isDarkMode={isDarkMode} />
+            <SuperAdminGoogleMap panelId="rbac" user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
       case 'orcHita':
-        return <OrcHitaGovernance />;
+        return (
+          <div className="space-y-8">
+            <OrcHitaGovernance isDarkMode={isDarkMode} />
+            <SuperAdminGoogleMap panelId="orcHita" user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
+      case 'healthOpsHub':
+        return (
+          <div className="space-y-8 h-full">
+            <div className={`flex items-center justify-between p-4 rounded-2xl border ${isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 shadow-sm'} mb-4`}>
+               <div>
+                  <h3 className={`text-sm font-black uppercase tracking-widest ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>Operational Spatial Feed</h3>
+                  <p className={`text-[10px] ${isDarkMode ? 'text-slate-400' : 'text-slate-400'} font-bold`}>Syncing regional logistics with secondary analyzer.</p>
+               </div>
+               <button 
+                onClick={toggleGISBot}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg ${isGISBotOpen ? 'bg-amber-600 text-white shadow-amber-600/30' : (isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700' : 'bg-amber-50 text-amber-600 border border-amber-100 shadow-amber-500/20 hover:bg-amber-600 hover:text-white')}`}
+               >
+                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+                 {isGISBotOpen ? 'Minimize GeoBot' : 'Launch GeoBot Analyzer'}
+               </button>
+            </div>
+            <OperationsManager isDarkMode={isDarkMode} />
+            <div className={`h-[400px] rounded-2xl overflow-hidden border ${isDarkMode ? 'border-slate-800' : 'border-slate-200 shadow-sm'}`}>
+               <HealthMap variant="operations" isAnalyzerOpen={isGISBotOpen} onToggleAnalyzer={toggleGISBot} isDarkMode={isDarkMode} userEmail={user.email} />
+            </div>
+          </div>
+        );
+      case 'healthGovernance':
+        return (
+          <div className="space-y-8">
+            <OrcHitaGovernance isDarkMode={isDarkMode} />
+            <SuperAdminGoogleMap panelId="healthGovernance" user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
       case 'agenticPlm':
-        return <AgenticAiPLM />;
+        return (
+          <div className="space-y-8">
+            <AgenticAiPLM isDarkMode={isDarkMode} />
+            <SuperAdminGoogleMap panelId="agenticPlm" user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
       case 'agenticAssets':
-        return <AgenticAiAssetManagement />;
+        return (
+          <div className="space-y-8">
+            <AgenticAiAssetManagement isDarkMode={isDarkMode} />
+            <SuperAdminGoogleMap panelId="agenticAssets" user={user} isDarkMode={isDarkMode} />
+          </div>
+        );
       default:
-        return <Dashboard isDarkMode={isDarkMode} />;
+        return <Dashboard isDarkMode={isDarkMode} user={user} />;
     }
   };
 
   return (
+    <MapsProviderRoot userEmail={user.email}>
     <div className={`min-h-screen flex overflow-hidden transition-all duration-500 ${isDarkMode ? 'bg-slate-950' : 'bg-slate-50'} ${isAlertActive ? 'ring-[12px] ring-rose-500/20' : ''}`}>
       <Sidebar 
         activeTab={activeTab} 
@@ -179,7 +438,7 @@ const App: React.FC = () => {
       {/* Main Workspace */}
       <main 
         ref={mainScrollRef}
-        className={`flex-1 ${isSidebarCollapsed ? 'ml-20' : 'ml-64'} ${isRightPanelCollapsed ? 'mr-12' : 'mr-80'} p-8 h-screen overflow-y-auto custom-scrollbar relative transition-all duration-500`}
+        className={`flex-1 ${isSidebarCollapsed ? 'ml-20' : 'ml-64'} ${isRightPanelCollapsed ? 'mr-12' : 'mr-80'} h-screen overflow-y-auto custom-scrollbar relative transition-all duration-500`}
       >
         {isAlertActive && (
           <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[100] animate-in slide-in-from-top duration-300">
@@ -190,30 +449,147 @@ const App: React.FC = () => {
           </div>
         )}
 
-        <div className="max-w-5xl mx-auto pb-32">
-          {/* Top Bar */}
-          <div className={`flex items-center justify-between mb-8 sticky top-0 backdrop-blur-md z-[60] py-2 transition-colors ${isDarkMode ? 'bg-slate-950/80' : 'bg-slate-50/80'}`}>
-            <div className="flex items-center gap-4">
-              <div className={`w-10 h-10 rounded-xl shadow-sm border flex items-center justify-center transition-colors ${isDarkMode ? 'bg-slate-900 border-slate-800 text-slate-500' : 'bg-white border-slate-200 text-slate-400'}`}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        {mapsQuotaBanner}
+
+        {/* Top Bar - Extended Full Width */}
+        <div className="w-full px-8 md:px-12 py-4 sticky top-0 backdrop-blur-md z-[60] transition-all duration-300 border-b relative overflow-hidden group border-blue-900/40 bg-gradient-to-r from-blue-950 via-indigo-950 to-blue-900">
+          {/* Background Collage Image with blue gradient - overlay removed */}
+          <div className="absolute inset-0 z-0 overflow-hidden">
+            <img 
+              src={maritimeBg} 
+              alt="NEXIS Maritime Seafarer Collage Search Bar" 
+              className="w-full h-full object-cover filter contrast-[1.15] brightness-[0.85] mix-blend-overlay opacity-65 group-hover:scale-[1.02] transition-all duration-700"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+
+          <div className="relative z-10 flex items-center justify-between">
+            {/* Search Input Box with Interactive Dropdown */}
+            <div ref={searchContainerRef} className="relative flex items-center gap-4 flex-1 max-w-md">
+              <div className={`flex items-center gap-3 px-4 py-2 rounded-xl border w-full transition-all duration-300 ${
+                isDarkMode 
+                  ? 'bg-slate-900/95 border-slate-800/90 focus-within:border-amber-500/80 focus-within:ring-2 focus-within:ring-amber-500/10 shadow-inner' 
+                  : 'bg-white border-slate-200/90 focus-within:border-amber-500/80 focus-within:ring-2 focus-within:ring-amber-500/10 shadow-sm'
+              }`}>
+                <svg className={`w-4 h-4 shrink-0 transition-colors ${isDarkMode ? 'text-amber-500' : 'text-amber-600'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
+                <input 
+                  ref={searchInputRef}
+                  type="text" 
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setIsSearchOpen(true);
+                    setSearchSelectedIndex(0);
+                  }}
+                  onFocus={() => setIsSearchOpen(true)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowDown') {
+                      e.preventDefault();
+                      setSearchSelectedIndex(prev => Math.min(prev + 1, filteredSearchModules.length - 1));
+                    } else if (e.key === 'ArrowUp') {
+                      e.preventDefault();
+                      setSearchSelectedIndex(prev => Math.max(prev - 1, 0));
+                    } else if (e.key === 'Enter' && filteredSearchModules.length > 0) {
+                      e.preventDefault();
+                      handleSelectModule(filteredSearchModules[searchSelectedIndex].id);
+                    } else if (e.key === 'Escape') {
+                      setIsSearchOpen(false);
+                    }
+                  }}
+                  placeholder="Global System Search... (⌘K)"
+                  className={`bg-transparent border-none focus:ring-0 text-xs font-bold w-full placeholder:text-slate-400 focus:outline-none transition-colors ${
+                    isDarkMode ? 'text-slate-100' : 'text-slate-900'
+                  }`}
+                />
+                {searchQuery && (
+                  <button 
+                    onClick={() => { setSearchQuery(''); setIsSearchOpen(false); }}
+                    className="text-slate-400 hover:text-slate-200 p-0.5"
+                  >
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                  </button>
+                )}
+                <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[9px] font-mono text-slate-400 bg-black/20 rounded border border-white/10 shrink-0">⌘K</kbd>
               </div>
-              <input 
-                type="text" 
-                placeholder="Global System Search..."
-                className={`bg-transparent border-none focus:ring-0 text-sm font-medium w-64 placeholder:text-slate-400 transition-colors ${isDarkMode ? 'text-slate-100' : 'text-slate-600'}`}
-              />
+
+              {/* Autocomplete / Navigation Dropdown */}
+              {isSearchOpen && (
+                <div className={`absolute top-full left-0 right-0 mt-2 rounded-2xl shadow-2xl border backdrop-blur-xl z-50 overflow-hidden animate-in fade-in-50 slide-in-from-top-2 duration-200 ${
+                  isDarkMode ? 'bg-slate-900/98 border-blue-900/50 text-slate-100' : 'bg-white/98 border-slate-200 text-slate-800'
+                }`}>
+                  <div className="p-2 border-b border-white/5 flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-slate-400 px-3">
+                    <span>Navigation Quick Jump</span>
+                    <span>{filteredSearchModules.length} destinations</span>
+                  </div>
+                  <div className="max-h-80 overflow-y-auto custom-scrollbar p-1">
+                    {filteredSearchModules.length === 0 ? (
+                      <div className="py-6 text-center text-xs text-slate-400">
+                        No destinations found matching "{searchQuery}"
+                      </div>
+                    ) : (
+                      filteredSearchModules.map((item, idx) => (
+                        <button
+                          key={item.id}
+                          onClick={() => handleSelectModule(item.id)}
+                          onMouseEnter={() => setSearchSelectedIndex(idx)}
+                          className={`w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors ${
+                            idx === searchSelectedIndex
+                              ? (isDarkMode ? 'bg-blue-600/30 text-amber-300' : 'bg-amber-50 text-amber-900')
+                              : (isDarkMode ? 'hover:bg-white/5' : 'hover:bg-slate-50')
+                          }`}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2">
+                              <span className="text-xs font-black truncate">{item.name}</span>
+                              <span className={`text-[9px] px-1.5 py-0.5 rounded font-black uppercase tracking-widest ${
+                                item.category === 'Clinical' ? 'bg-emerald-500/20 text-emerald-400' :
+                                item.category === 'Certificates' ? 'bg-amber-500/20 text-amber-400' :
+                                item.category === 'Operations' ? 'bg-blue-500/20 text-blue-400' :
+                                item.category === 'Governance' ? 'bg-purple-500/20 text-purple-400' :
+                                'bg-slate-500/20 text-slate-400'
+                              }`}>
+                                {item.category}
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-slate-400 truncate mt-0.5">{item.description}</p>
+                          </div>
+                          <svg className="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
             
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
+              {/* AI Assistant Label Button */}
+              <button 
+                onClick={() => setActiveTab('assistant')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all duration-300 group ${
+                  activeTab === 'assistant' 
+                    ? 'bg-amber-500 border-amber-400 text-white shadow-[0_10px_25px_rgba(245,158,11,0.2)]' 
+                    : (isDarkMode ? 'bg-slate-900/95 border-slate-800 text-amber-500 hover:bg-slate-800' : 'bg-white border-slate-200 text-amber-500 hover:bg-amber-50/50')
+                }`}
+                title="AI Assistant"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+                <span className="text-[10px] font-black uppercase tracking-widest">AI Assistant</span>
+              </button>
+
               {/* GIS Analyzer Link in Header */}
               <button 
                 onClick={toggleGISBot}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-all duration-300 group ${
                   isGISBotOpen 
                     ? 'bg-amber-500 border-amber-400 text-white shadow-[0_10px_25px_rgba(245,158,11,0.2)]' 
-                    : (isDarkMode ? 'bg-slate-900 border-slate-800 text-amber-500 hover:bg-slate-800' : 'bg-white border-slate-200 text-amber-500 hover:bg-amber-50')
+                    : (isDarkMode ? 'bg-slate-900/95 border-slate-800 text-amber-500 hover:bg-slate-800' : 'bg-white border-slate-200 text-amber-500 hover:bg-amber-50/50')
                 }`}
                 title="Toggle Spatial Intelligence Analyzer"
               >
@@ -228,7 +604,7 @@ const App: React.FC = () => {
                 onClick={() => setIsDarkMode(!isDarkMode)}
                 className={`p-2.5 rounded-xl border transition-all duration-300 group ${
                   isDarkMode 
-                    ? 'bg-slate-900 border-slate-800 text-amber-400 hover:bg-slate-800 shadow-[0_0_15px_rgba(251,191,36,0.1)]' 
+                    ? 'bg-slate-900/95 border-slate-800 text-amber-400 hover:bg-slate-800 shadow-[0_0_15px_rgba(251,191,36,0.1)]' 
                     : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50 shadow-sm'
                 }`}
                 title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
@@ -244,38 +620,46 @@ const App: React.FC = () => {
                 )}
               </button>
 
-              <div className="flex items-center gap-3 pl-4">
+              {/* User Profile Navigation Link */}
+              <button 
+                onClick={() => setActiveTab('profile')}
+                className={`flex items-center gap-3 px-4 py-1.5 rounded-xl border transition-all duration-300 group hover:scale-[1.02] cursor-pointer text-left ${
+                  activeTab === 'profile'
+                    ? 'bg-amber-500/15 border-amber-500 text-amber-400 ring-2 ring-amber-500/20 shadow-md'
+                    : (isDarkMode ? 'bg-slate-900/95 border-slate-800/90 hover:border-blue-700/80 shadow-inner' : 'bg-white border-slate-200/90 hover:border-slate-300 shadow-sm')
+                }`}
+                title="View & Edit Health Profile"
+              >
                 <div className="text-right">
-                  <p className={`text-xs font-bold transition-colors ${isDarkMode ? 'text-slate-100' : 'text-slate-800'}`}>{user.fullName}</p>
+                  <p className={`text-xs font-black transition-colors ${isDarkMode ? 'text-slate-100 group-hover:text-amber-400' : 'text-slate-900 group-hover:text-amber-600'}`}>{user.fullName}</p>
                   <div className="flex items-center justify-end gap-1.5">
-                    <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div>
-                    <p className="text-[9px] text-emerald-600 font-black uppercase tracking-widest">{user.role.replace('_', ' ')}</p>
+                    <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></div>
+                    <p className={`text-[9px] font-black uppercase tracking-widest ${isDarkMode ? 'text-emerald-400' : 'text-emerald-700'}`}>{user.role.replace('_', ' ')}</p>
                   </div>
                 </div>
-                <div className="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-white font-black text-xs shadow-lg border border-white/10">
+                <div className="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-white font-black text-xs shadow-lg border border-white/10 shrink-0 group-hover:bg-amber-500 transition-colors">
                   {user.fullName.split(' ').map(n => n[0]).join('')}
                 </div>
-              </div>
+              </button>
             </div>
           </div>
+        </div>
 
-          {/* Premium Application Header/Title Banner Area */}
-          <div className={`relative mb-8 rounded-[2rem] overflow-hidden shadow-2xl border transition-all duration-300 h-44 flex flex-col justify-end p-8 group ${
-            isDarkMode ? 'border-blue-950/40 bg-slate-950' : 'border-slate-200/80 bg-slate-900'
-          }`}>
-            {/* Background Collage Image */}
-            <div className="absolute inset-0 z-0 overflow-hidden">
-              <img 
-                src={maritimeBg} 
-                alt="NEXIS Maritime Seafarer Collage Header" 
-                className="w-full h-full object-cover opacity-60 filter contrast-[1.05] brightness-[0.7] group-hover:scale-[1.02] transition-transform duration-700"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-            </div>
+        {/* Premium Application Header/Title Banner Area (Extended Full Width border-to-border across vertical panels) */}
+        <div className={`relative overflow-hidden border-b transition-all duration-500 h-44 flex flex-col justify-end pb-8 group border-blue-900/40 bg-gradient-to-r from-blue-950 via-indigo-950 to-blue-900 ${isSidebarCollapsed ? '-ml-20' : '-ml-64'} ${isRightPanelCollapsed ? '-mr-12' : '-mr-80'}`}>
+          {/* Background Collage Image with blue gradient - overlay removed */}
+          <div className="absolute inset-0 z-0 overflow-hidden">
+            <img 
+              src={maritimeBg} 
+              alt="NEXIS Maritime Seafarer Collage Header" 
+              className="w-full h-full object-cover mix-blend-overlay opacity-65 filter contrast-[1.15] brightness-[0.85] group-hover:scale-[1.01] transition-transform duration-700"
+              referrerPolicy="no-referrer"
+            />
+          </div>
 
-            {/* Header Content */}
-            <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          {/* Header Content Wrapper compensating for negative margins to maintain grid alignment */}
+          <div className={`relative z-10 w-full transition-all duration-500 ${isSidebarCollapsed ? 'pl-20' : 'pl-64'} ${isRightPanelCollapsed ? 'pr-12' : 'pr-80'}`}>
+            <div className="px-8 md:px-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-amber-500 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-amber-500/20 ring-4 ring-amber-500/15 shrink-0 transition-transform group-hover:scale-105 duration-300">
                   <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -283,16 +667,53 @@ const App: React.FC = () => {
                   </svg>
                 </div>
                 <div>
+                  {/* Interactive Breadcrumb Navigation */}
+                  {activeTab !== 'dashboard' && (
+                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-blue-200/80 mb-1.5">
+                      <button 
+                        onClick={() => setActiveTab('dashboard')} 
+                        className="hover:text-amber-400 transition-colors flex items-center gap-1 cursor-pointer"
+                        title="Return to Clinical Command Dashboard"
+                      >
+                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                        <span>Dashboard</span>
+                      </button>
+                      <span className="text-white/40">/</span>
+                      {breadcrumbParent && (
+                        <>
+                          <button 
+                            onClick={() => setActiveTab(breadcrumbParent.id)} 
+                            className="hover:text-amber-400 transition-colors cursor-pointer"
+                          >
+                            {breadcrumbParent.label}
+                          </button>
+                          <span className="text-white/40">/</span>
+                        </>
+                      )}
+                      <span className="text-amber-400 font-black">
+                        {(() => {
+                          const item = SEARCHABLE_MODULES.find(m => m.id === activeTab);
+                          return item ? item.name : activeTab;
+                        })()}
+                      </span>
+                    </div>
+                  )}
                   <h1 className="text-2xl md:text-3xl font-black tracking-tighter uppercase italic text-white mb-1 drop-shadow-md">
                     NEXIS: {(() => {
                       switch (activeTab) {
                         case 'dashboard': return 'Clinical Command';
                         case 'marineCare': return 'MarineCARE';
                         case 'teleMedicine': return 'TeleMedicine';
+                        case 'healthCertificate': return 'Health Certificate';
+                        case 'phyCheckCert': return 'PhyCheck & Cert';
+                        case 'phygitalCert': return 'Phygital Certificate';
+                        case 'labTestReport': return 'Lab Test Report';
                         case 'assistant': return 'AI Assistant';
+                        case 'healthOpsHub': return 'Health Ops Hub';
                         case 'operations': return 'Operations';
                         case 'planning': return 'Planning';
                         case 'pharmaIndustry': return 'Pharma Control';
+                        case 'healthGovernance': return 'Health Governance';
                         case 'orcHita': return 'Governance';
                         case 'agenticPlm': return 'Agentic PLM';
                         case 'agenticAssets': return 'Agentic Assets';
@@ -315,10 +736,16 @@ const App: React.FC = () => {
                         case 'dashboard': return 'Real-time telemetry, predictive briefings, and seafarer monitoring';
                         case 'marineCare': return 'Integrated seafarer wellness program and health intelligence pipeline';
                         case 'teleMedicine': return 'Mobile patient profiles, symptomatic analysis, wearable vitals, and medical history';
+                        case 'healthCertificate': return 'Physical examinations, verifiable phygital tokens, laboratory diagnostic reports, and clinical certifications';
+                        case 'phyCheckCert': return 'Physical fitness evaluations, biometric data collection, clinical reviews, and STCW/ILO certifications';
+                        case 'phygitalCert': return 'Sovereign NFC-enabled digital health passports, cryptographic proofs, and tamper-proof verification';
+                        case 'labTestReport': return 'Laboratory pathology panels, toxicology screening, specimen diagnostics, and authenticated reports';
                         case 'assistant': return 'Secure medical diagnostics and automated consultation support';
+                        case 'healthOpsHub': return 'Global regional logistics, strategic operations, and pharmaceutical production control';
                         case 'operations': return 'Global regional logistics and emergency response coordination';
                         case 'planning': return 'Roster optimizations, system lineage, and long-term forecasts';
                         case 'pharmaIndustry': return 'Supply-chain integrations, asset compliance, and batch trackers';
+                        case 'healthGovernance': return 'Sovereign compliance, agentic PLM, asset orchestration, and protocol lineage';
                         case 'orcHita': return 'Decentralized compliance, regulatory audits, and protocol frameworks';
                         case 'agenticPlm': return 'Clinical product lifecycle management and automated validation';
                         case 'agenticAssets': return 'Software and Hardware asset management under sovereign orchestration';
@@ -343,7 +770,10 @@ const App: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
 
+        {/* Content Area with perfect padding and max-width column centering */}
+        <div className="max-w-5xl mx-auto px-8 md:px-12 pt-8 pb-32">
           <div className={isDarkMode ? 'dark-theme-content' : ''}>
             {renderContent()}
           </div>
@@ -351,10 +781,12 @@ const App: React.FC = () => {
 
         {/* Global GeoBot Analyzer Window */}
         <div 
+          style={{
+            left: isSidebarCollapsed ? '100px' : '260px',
+            right: isRightPanelCollapsed ? '60px' : '340px',
+          }}
           className={`fixed bottom-0 z-[100] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            isGISBotOpen 
-              ? `left-[${isSidebarCollapsed ? '100px' : '260px'}] right-[${isRightPanelCollapsed ? '60px' : '340px'}] h-[60vh]` 
-              : `left-[${isSidebarCollapsed ? '100px' : '260px'}] right-[${isRightPanelCollapsed ? '60px' : '340px'}] h-0`
+            isGISBotOpen ? 'h-[60vh]' : 'h-0'
           } px-8`}
         >
           {isGISBotOpen && (
@@ -381,13 +813,15 @@ const App: React.FC = () => {
                     <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest italic">Latent telemetry stream active</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button 
-                      onClick={() => window.open('https://geobots.xyz/', '_blank')}
+                    <a 
+                      href="https://geobots.xyz/"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:bg-white/5 transition-all border border-white/10"
                       title="Open in Full Window"
                     >
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-                    </button>
+                    </a>
                     <button 
                       onClick={toggleGISBot}
                       className="w-10 h-10 rounded-xl flex items-center justify-center text-rose-400 hover:bg-rose-500/10 transition-all border border-rose-500/20"
@@ -426,6 +860,7 @@ const App: React.FC = () => {
       {/* Persistent AI Chatbot */}
       <FloatingChatBot isDarkMode={isDarkMode} />
     </div>
+    </MapsProviderRoot>
   );
 };
 

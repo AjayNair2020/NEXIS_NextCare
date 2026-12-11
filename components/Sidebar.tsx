@@ -26,14 +26,24 @@ interface MenuItem {
 const ROLES: Role[] = ['SUPER_ADMIN', 'CLINICAL_LEAD', 'LOGISTICS_CHIEF', 'PATIENT'];
 
 const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogout, raciConfig, isDarkMode, isCollapsed, setIsCollapsed }) => {
-  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set(['healthOpsHub', 'healthGovernance']));
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set(['healthCertificate', 'healthOpsHub', 'healthGovernance']));
   const [isProfileExpanded, setIsProfileExpanded] = useState(true);
 
   const menuItems: MenuItem[] = [
     { id: 'dashboard', label: 'Dashboard', status: 'active', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
     { id: 'marineCare', label: 'MarineCARE', status: 'active', icon: 'M12 8a3 3 0 100-6 3 3 0 000 6zm0 0v10m-6-6a6 6 0 0012 0m-9 10h6' },
     { id: 'teleMedicine', label: 'TeleMedicine', status: 'active', icon: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z' },
-    { id: 'assistant', label: 'AI Assistant', status: 'active', icon: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z' },
+    { 
+      id: 'healthCertificate', 
+      label: 'Health Certificate', 
+      status: 'active', 
+      icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+      subItems: [
+        { id: 'phyCheckCert', label: 'PhyCheck & Certificate', status: 'active', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4' },
+        { id: 'phygitalCert', label: 'Phygital Certificate', status: 'active', icon: 'M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z' },
+        { id: 'labTestReport', label: 'Lab Test Report', status: 'active', icon: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z' },
+      ]
+    },
     { 
       id: 'healthOpsHub', 
       label: 'Health Ops Hub', 
@@ -73,32 +83,63 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogo
     setExpandedGroups(next);
   };
 
-  const checkAccess = (id: string) => {
+  const checkAccess = (id: string, subItems?: MenuItem[]): boolean => {
     const roles = raciConfig[id as keyof DynamicRACI];
-    return roles?.includes(user.role);
+    const directAccess = roles ? roles.includes(user.role) : false;
+    if (subItems && subItems.length > 0) {
+      const anySubHasAccess = subItems.some(sub => checkAccess(sub.id, sub.subItems));
+      return directAccess || anySubHasAccess;
+    }
+    return directAccess;
   };
 
   const renderMenuItem = (item: MenuItem, isSubItem: boolean = false) => {
-    if (!checkAccess(item.id)) return null;
+    if (!checkAccess(item.id, item.subItems)) return null;
 
     const hasSubItems = item.subItems && item.subItems.length > 0;
     const isExpanded = expandedGroups.has(item.id);
-    const isActive = activeTab === item.id || (hasSubItems && item.subItems?.some(s => s.id === activeTab));
+    const isExactActive = activeTab === item.id;
+    const isChildActive = !!(hasSubItems && item.subItems?.some(s => s.id === activeTab));
+    const isActive = isExactActive || isChildActive;
 
     return (
       <div key={item.id} className="w-full">
         <button
           onClick={() => {
-            if (hasSubItems) toggleGroup(item.id);
-            else setActiveTab(item.id);
+            if (hasSubItems) {
+              if (!expandedGroups.has(item.id)) {
+                setExpandedGroups(prev => new Set([...prev, item.id]));
+              }
+              const firstAllowedSub = item.subItems?.find(s => checkAccess(s.id));
+              if (!item.subItems?.some(s => s.id === activeTab)) {
+                if (firstAllowedSub) {
+                  setActiveTab(firstAllowedSub.id);
+                } else {
+                  setActiveTab(item.id);
+                }
+              } else {
+                toggleGroup(item.id);
+              }
+            } else {
+              setActiveTab(item.id);
+            }
           }}
+          title={isCollapsed ? item.label : undefined}
           className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 group relative ${
-            activeTab === item.id
+            isExactActive
               ? (isDarkMode ? 'bg-blue-600/30 text-blue-100 font-bold border border-blue-500/30' : 'bg-amber-50 text-amber-700 font-bold shadow-sm')
-              : (isDarkMode ? 'text-blue-400 hover:bg-white/5 hover:text-blue-50' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700')
+              : isChildActive
+                ? (isDarkMode ? 'bg-blue-900/25 text-amber-300 font-semibold border border-amber-500/25' : 'bg-amber-50/60 text-amber-800 font-semibold')
+                : (isDarkMode ? 'text-blue-400 hover:bg-white/5 hover:text-blue-50' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700')
           } ${isCollapsed ? 'justify-center' : ''} ${isSubItem ? 'pl-8 py-1.5' : ''}`}
         >
-          <div className={`p-1.5 rounded-lg transition-colors shrink-0 relative ${activeTab === item.id ? 'bg-amber-500 text-white shadow-lg' : (isDarkMode ? 'bg-[#1a263e] text-blue-400' : 'bg-slate-100 text-slate-400')}`}>
+          <div className={`p-1.5 rounded-lg transition-colors shrink-0 relative ${
+            isExactActive 
+              ? 'bg-amber-500 text-white shadow-lg' 
+              : isChildActive 
+                ? 'bg-amber-500/80 text-white shadow-md' 
+                : (isDarkMode ? 'bg-[#1a263e] text-blue-400 group-hover:text-blue-300' : 'bg-slate-100 text-slate-400 group-hover:text-slate-600')
+          }`}>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={item.icon} />
             </svg>
@@ -145,12 +186,16 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, user, onLogo
           <div className={`absolute inset-0 bg-gradient-to-t ${isDarkMode ? 'from-[#111d2b] via-[#111d2b]/85 to-transparent' : 'from-white via-white/85 to-transparent'}`}></div>
         </div>
 
-        <div className={`relative z-10 flex items-center gap-3 w-full ${isCollapsed ? 'justify-center' : 'justify-start'}`}>
-          <div className="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center text-white shadow-lg shrink-0 ring-4 ring-amber-500/10 transition-transform hover:scale-110">
+        <div 
+          onClick={() => setActiveTab('dashboard')}
+          className={`relative z-10 flex items-center gap-3 w-full cursor-pointer group/logo ${isCollapsed ? 'justify-center' : 'justify-start'}`}
+          title="Return to Clinical Command Dashboard"
+        >
+          <div className="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center text-white shadow-lg shrink-0 ring-4 ring-amber-500/10 transition-transform group-hover/logo:scale-110">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
           </div>
           {!isCollapsed && (
-            <h1 className={`text-xl font-black tracking-tighter uppercase italic transition-all duration-300 ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>NEXIS: MarineCare+</h1>
+            <h1 className={`text-xl font-black tracking-tighter uppercase italic transition-all duration-300 group-hover/logo:text-amber-500 ${isDarkMode ? 'text-blue-50' : 'text-slate-800'}`}>NEXIS: MarineCare+</h1>
           )}
         </div>
       </div>
